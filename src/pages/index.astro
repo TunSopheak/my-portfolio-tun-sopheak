@@ -133,8 +133,8 @@ const heroSocials = visible(socials).filter((s) => s.featured);
         <!-- Solar system -->
         <div class="hero-in flex justify-center xl:justify-end" style="--i:2">
           <div class="solar" aria-hidden="true">
-            <div class="sun-glow"></div>
-            <div class="sun-core"></div>
+            <!-- turning sphere of dots behind the photo (scripts/particle-sphere.ts) -->
+            <canvas data-sphere class="particle-sphere"></canvas>
 
             {rings.map((planets, ring) => (
               <div class:list={["orbit-ring", ring === 0 ? "orbit-ring--outer" : "orbit-ring--inner"]}>
@@ -446,6 +446,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
 
 <script>
   import { getLang } from "../scripts/ui";
+  import "../scripts/particle-sphere";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

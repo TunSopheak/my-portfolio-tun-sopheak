@@ -288,30 +288,16 @@ html[lang="km"] :is(.chip, .text-[11px]) {
 @media (min-width: 1024px) { .solar { --size: 340px; } }
 @media (min-width: 1280px) { .solar { --size: 430px; } }
 
-.sun-glow,
-.sun-core {
+/* Sphere of dots: bigger than the solar system, under the orbit (z 10) and the photo (z 20) */
+.particle-sphere {
   position: absolute;
   top: 50%;
   left: 50%;
-  border-radius: 50%;
-  pointer-events: none;
+  z-index: 5;
+  width: 140%;
+  height: 140%;
   translate: -50% -50%;
-}
-.sun-glow {
-  width: 135%;
-  height: 135%;
-  background: radial-gradient(circle, rgb(251 191 36 / 0.28), rgb(251 191 36 / 0.1) 45%, transparent 70%);
-  animation: pulse 4s ease-in-out infinite alternate;
-}
-.sun-core {
-  width: 80%;
-  height: 80%;
-  background: radial-gradient(circle, rgb(251 191 36 / 0.35), transparent 65%);
-  animation: pulse 3s ease-in-out infinite alternate-reverse;
-}
-@keyframes pulse {
-  from { scale: 0.92; opacity: 0.7; }
-  to   { scale: 1.08; opacity: 1; }
+  pointer-events: none;
 }
 @keyframes spin {
   to { rotate: 360deg; }
@@ -435,8 +421,6 @@ html[lang="km"] :is(.chip, .text-[11px]) {
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .orbit-ring,
   .planet img,
-  .sun-glow,
-  .sun-core,
   .sparkle,
   .cursor-blink {
     animation: none !important;
