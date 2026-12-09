@@ -10,16 +10,15 @@ interface Props {
   allTags?: boolean;
   /** Show the project type as a badge on the thumbnail. */
   showType?: boolean;
-  index?: number;
 }
-const { project, allTags = false, showType = false, index = 0 } = Astro.props;
+const { project, allTags = false, showType = false } = Astro.props;
 const km = project.km ?? {};
 const comingSoon = project.status === "coming-soon";
 const tags = allTags ? project.tags : project.tags.slice(0, 3);
 ---
 
-<article class="card group reveal flex flex-col overflow-hidden" style={`--d:${(index % 3) * 90}ms`}>
-  <CardThumb src={project.image} alt={project.title} badge={showType}>
+<article class="card group reveal flex flex-col overflow-hidden">
+  <CardThumb src={project.image} alt={project.title} altKm={km.title} badge={showType}>
     <span slot="badge"><T en={project.type} km={km.type} /></span>
   </CardThumb>
 
@@ -49,10 +48,10 @@ const tags = allTags ? project.tags : project.tags.slice(0, 3);
         </a>
       )}
       {project.github && (
-        <a href={project.github} target="_blank" rel="noopener noreferrer" class="text-sm text-text-muted transition hover:text-primary">GitHub</a>
+        <a href={project.github} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm text-text-muted transition hover:text-primary">GitHub</a>
       )}
       {project.liveDemo && !comingSoon && (
-        <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" class="text-sm text-text-muted transition hover:text-primary">
+        <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm text-text-muted transition hover:text-primary">
           <T en="Live Demo" km="សាកល្បងផ្ទាល់" />
         </a>
       )}

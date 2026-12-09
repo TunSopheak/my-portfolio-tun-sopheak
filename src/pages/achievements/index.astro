@@ -4,9 +4,15 @@ import BackLink from "../../components/BackLink.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import AchievementCard from "../../components/AchievementCard.astro";
 import { achievements } from "../../data/achievements";
+import { visible } from "../../lib/visible";
 ---
 
-<BaseLayout title="All Achievements — Tun Sopheak" description="Certificates, awards and recognitions earned by Tun Sopheak.">
+<BaseLayout
+  title="All Achievements — Tun Sopheak"
+  titleKm="សមិទ្ធផលទាំងអស់ — ទុន សុភ័ក្ខ"
+  description="Certificates, awards and recognitions earned by Tun Sopheak."
+  descriptionKm="វិញ្ញាបនបត្រ ពានរង្វាន់ និងការទទួលស្គាល់ ដែល ទុន សុភ័ក្ខ ទទួលបាន។"
+>
   <section class="section min-h-screen bg-soft-bg">
     <div class="container-x">
       <BackLink href="/#achievements" en="Back to Home" km="ត្រឡប់ទៅទំព័រដើម" />
@@ -19,7 +25,7 @@ import { achievements } from "../../data/achievements";
       />
 
       <div class="card-grid">
-        {achievements.map((achievement, i) => <AchievementCard achievement={achievement} index={i} />)}
+        {visible(achievements).map((achievement) => <AchievementCard achievement={achievement} />)}
       </div>
     </div>
   </section>

@@ -14,8 +14,11 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
     "@emailjs/browser": "^4.4.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/kantumruy-pro": "^5.3.1",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.2.9",
+    "motion": "^15.0.2",
     "resend": "^6.20.0",
     "tailwindcss": "^4.3.3"
   }

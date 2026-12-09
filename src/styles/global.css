@@ -1,5 +1,38 @@
 @import "tailwindcss";
 
+/* ============================================================
+   0. FONTS  (self-hosted from @fontsource-variable, no Google request)
+   Only Latin for Inter and only Khmer letters for Kantumruy Pro, so the
+   browser takes Inter for English and Kantumruy Pro for Khmer in one line.
+   ============================================================ */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Khmer letters draw smaller than Latin at the same font-size; size-adjust makes
+   "ខ្ញុំប្រើ Spring Boot" look like one size. */
+@font-face {
+  font-family: "Kantumruy Pro";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 700;
+  src: url("@fontsource-variable/kantumruy-pro/files/kantumruy-pro-khmer-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
+  size-adjust: 108%;
+}
+
 /* `dark:` follows the .dark class set by the theme toggle (not just the OS setting) */
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -53,7 +86,7 @@
 }
 
 @theme {
-  /* Inter for Latin, Kantumruy Pro for Khmer (the browser picks per glyph) */
+  /* Inter for Latin, Kantumruy Pro for Khmer (the browser picks per glyph, see section 0) */
   --font-sans: "Inter", "Kantumruy Pro", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -109,6 +142,11 @@ html[lang="km"] .uppercase {
 html[lang="km"] :is(.tracking-wide, .tracking-wider) {
   letter-spacing: normal;
 }
+/* Khmer under 12px is hard to read: lift the tiny labels a little */
+html[lang="km"] :is(.chip, .text-[11px]) {
+  font-size: 0.75rem;
+}
+/* Numbers: Arabic digits (0-9) in both languages for counts, years and dates. */
 
 /* ============================================================
    4. COMPONENT CLASSES
@@ -117,8 +155,9 @@ html[lang="km"] :is(.tracking-wide, .tracking-wider) {
   .section {
     @apply py-16 md:py-24;
   }
+  /* z-index 1 keeps all page content above the fixed Angkor watermark */
   .container-x {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+    @apply relative z-[1] mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
   }
 
   /* Card: solid surface, soft shadow, lifts on hover */
@@ -172,19 +211,12 @@ html[lang="km"] :is(.tracking-wide, .tracking-wider) {
 }
 
 /* ============================================================
-   5. SCROLL REVEAL  (content stays visible without JS)
+   5. SCROLL REVEAL  (start state only; scripts/motion.ts animates it in.
+      Content stays visible without JS and with "reduce motion".)
    ============================================================ */
 .js .reveal {
   opacity: 0;
   transform: translate3d(0, 24px, 0);
-  transition: opacity 0.7s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: var(--d, 0ms);
-  will-change: opacity, transform;
-}
-.js .reveal.in {
-  opacity: 1;
-  transform: none;
-  will-change: auto;
 }
 
 /* Scroll progress bar (driven by ui.ts through transform only) */
@@ -252,7 +284,9 @@ html[lang="km"] :is(.tracking-wide, .tracking-wider) {
 }
 @media (min-width: 640px)  { .solar { --size: 290px; } }
 @media (min-width: 768px)  { .solar { --size: 360px; } }
-@media (min-width: 1024px) { .solar { --size: 430px; } }
+/* 1024-1279: the column is narrow, keep the outer planets inside it */
+@media (min-width: 1024px) { .solar { --size: 340px; } }
+@media (min-width: 1280px) { .solar { --size: 430px; } }
 
 .sun-glow,
 .sun-core {
@@ -292,12 +326,6 @@ html[lang="km"] :is(.tracking-wide, .tracking-wider) {
 }
 .orbit-ring--outer { --rad: var(--r-outer); --pl: var(--p-outer); --dur: 40s; }
 .orbit-ring--inner { --rad: var(--r-inner); --pl: var(--p-inner); --dur: 22s; }
-
-/* Hover the system to freeze it so an icon can be inspected */
-.solar:hover .orbit-ring,
-.solar:hover .planet img {
-  animation-play-state: paused;
-}
 
 .planet {
   position: absolute;
@@ -372,12 +400,12 @@ html[lang="km"] :is(.tracking-wide, .tracking-wider) {
 }
 
 /* ONE Angkor Wat line drawing for the whole site: fixed at the bottom of the screen on every page,
-   very faint, above section backgrounds but never over clicks. Hidden while the hero is on screen. */
+   very faint, above section backgrounds but always below the text. Hidden while the hero is on screen. */
 #angkor-watermark {
   position: fixed;
   bottom: 0;
   left: 50%;
-  z-index: 5;
+  z-index: 0;
   width: min(34rem, 92vw);
   translate: -50% 0;
   color: var(--primary);
@@ -421,7 +449,8 @@ html[lang="km"] :is(.tracking-wide, .tracking-wider) {
    ============================================================ */
 .nav-link {
   position: relative;
-  padding: 0.25rem 0;
+  display: inline-block;
+  padding: 0.7rem 0; /* 44px tall to tap */
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-secondary);
@@ -432,7 +461,7 @@ html[lang="km"] :is(.tracking-wide, .tracking-wider) {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -4px;
+  bottom: 0.45rem;
   height: 2px;
   background: var(--primary);
   transform: scaleX(0);
@@ -457,8 +486,8 @@ html[lang="km"] :is(.tracking-wide, .tracking-wider) {
   background: var(--surface);
 }
 .lang-seg button {
-  min-width: 2.4rem;
-  height: 2rem;
+  min-width: 2.75rem;
+  height: 2.75rem; /* 44px tap target */
   padding: 0 0.65rem;
   border-radius: 9999px;
   font-size: 0.78rem;

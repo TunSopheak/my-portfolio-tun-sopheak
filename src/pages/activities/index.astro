@@ -4,9 +4,15 @@ import BackLink from "../../components/BackLink.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import ActivityCard from "../../components/ActivityCard.astro";
 import { activities } from "../../data/activities";
+import { visible } from "../../lib/visible";
 ---
 
-<BaseLayout title="All Activities — Tun Sopheak" description="Leadership, volunteering and community activities of Tun Sopheak.">
+<BaseLayout
+  title="All Activities — Tun Sopheak"
+  titleKm="សកម្មភាពទាំងអស់ — ទុន សុភ័ក្ខ"
+  description="Leadership, volunteering and community activities of Tun Sopheak."
+  descriptionKm="សកម្មភាពដឹកនាំ ការងារស្ម័គ្រចិត្ត និងសកម្មភាពសហគមន៍របស់ ទុន សុភ័ក្ខ។"
+>
   <section class="section min-h-screen bg-soft-bg">
     <div class="container-x">
       <BackLink href="/#activities" en="Back to Home" km="ត្រឡប់ទៅទំព័រដើម" />
@@ -19,7 +25,7 @@ import { activities } from "../../data/activities";
       />
 
       <div class="card-grid">
-        {activities.map((activity, i) => <ActivityCard activity={activity} index={i} />)}
+        {visible(activities).map((activity) => <ActivityCard activity={activity} />)}
       </div>
     </div>
   </section>

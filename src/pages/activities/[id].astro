@@ -3,16 +3,22 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import BackLink from "../../components/BackLink.astro";
 import T from "../../components/T.astro";
 import { activities } from "../../data/activities";
+import { visible } from "../../lib/visible";
 
 export function getStaticPaths() {
-  return activities.map((activity) => ({ params: { id: activity.id }, props: { activity } }));
+  return visible(activities).map((activity) => ({ params: { id: activity.id }, props: { activity } }));
 }
 
 const { activity } = Astro.props;
 const km = activity.km ?? {};
 ---
 
-<BaseLayout title={`${activity.title} — Activities`} description={activity.description}>
+<BaseLayout
+  title={`${activity.title} — Activities`}
+  titleKm={`${km.title ?? activity.title} — សកម្មភាព`}
+  description={activity.description}
+  descriptionKm={km.description}
+>
   <section class="section min-h-screen bg-soft-bg">
     <div class="container-x max-w-4xl">
       <BackLink href="/activities/" en="Back to All Activities" km="ត្រឡប់ទៅសកម្មភាពទាំងអស់" />
@@ -29,6 +35,8 @@ const km = activity.km ?? {};
         <img
           src={activity.image}
           alt={activity.title}
+          data-alt-en={activity.title}
+          data-alt-km={km.title ?? activity.title}
           width="1200"
           height="750"
           decoding="async"
@@ -46,7 +54,7 @@ const km = activity.km ?? {};
           <div class="grid grid-cols-2 gap-4 md:grid-cols-3">
             {activity.images.map((img) => (
               <div class="card group overflow-hidden">
-                <img src={img} alt={`${activity.title} photo`} loading="lazy" decoding="async" class="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.parentElement.remove()" />
+                <img src={img} alt={`${activity.title} photo`} data-alt-en={`${activity.title} photo`} data-alt-km={`រូបថត ${km.title ?? activity.title}`} loading="lazy" decoding="async" class="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.parentElement.remove()" />
               </div>
             ))}
           </div>

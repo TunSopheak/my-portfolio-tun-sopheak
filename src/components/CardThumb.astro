@@ -4,11 +4,13 @@
 interface Props {
   src: string;
   alt: string;
+  /** Khmer alt text; falls back to `alt` */
+  altKm?: string;
   eager?: boolean;
   /** Set true and pass <span slot="badge"> to overlay a label in the top-right corner. */
   badge?: boolean;
 }
-const { src, alt, eager = false, badge = false } = Astro.props;
+const { src, alt, altKm, eager = false, badge = false } = Astro.props;
 ---
 
 <div class="relative aspect-[16/10] shrink-0 overflow-hidden bg-primary/5">
@@ -20,6 +22,8 @@ const { src, alt, eager = false, badge = false } = Astro.props;
   <img
     src={src}
     alt={alt}
+    data-alt-en={alt}
+    data-alt-km={altKm ?? alt}
     width="640"
     height="400"
     loading={eager ? "eager" : "lazy"}

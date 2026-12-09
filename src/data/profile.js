@@ -6,14 +6,18 @@ export const email = "sopheaktun.tsp@gmail.com";
 
 export const cvFile = "/assets/files/Tun_Sopheak - Curriculum_Vitae - Full_Stack_Developer.pdf";
 
-/** `featured` links also appear as icon buttons in the hero and contact section. */
+/** `label` is a product name and stays English; `labelKm` is set only when it needs Khmer.
+ *  `featured` links also appear as icon buttons in the hero and contact section. */
 export const socials = [
   { id: "github", label: "GitHub", href: "https://github.com/TunSopheak", icon: "github", featured: true },
   { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/tun-sopheak", icon: "linkedin", featured: true },
-  { id: "email", label: "Email", href: `mailto:${email}`, icon: "mail", featured: true },
+  { id: "email", label: "Email", labelKm: "អ៊ីមែល", href: `mailto:${email}`, icon: "mail", featured: true },
   { id: "facebook", label: "Facebook", href: "https://www.facebook.com/Mr.TunSopheak", icon: "facebook" },
   { id: "telegram", label: "Telegram", href: "https://t.me/TUN_SOPHEAK", icon: "telegram" },
 ];
+
+/** The small badge on the About photo (owner can change the words here) */
+export const photoBadge = { en: "Mr. Sterling", km: "Mr. Sterling" };
 
 export const location = {
   en: "Phnom Penh, Cambodia",
@@ -21,4 +25,5 @@ export const location = {
   href: "https://www.google.com/maps/search/Phnom+Penh,+Cambodia",
 };
 
-export const footerTech = ["Java", "Spring Boot", "Python", "PostgreSQL", "Astro"];
+/** Footer "Tech Stack": same as the "Core Stack" on the GitHub profile */
+export const footerTech = ["Java", "Spring Boot", "PostgreSQL", "Docker", "Git"];

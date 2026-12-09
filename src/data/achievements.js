@@ -7,28 +7,45 @@ import { FILE_IDS, getDrivePdfUrl } from '../config/assets';
  * @type {Achievement[]}
  */
 export const achievements = [
-  // {
-  //   id: "childs-dream-scholarship",
-  //   title: "Full Scholarship – Child's Dream Cambodia",
-  //   description:
-  //     "Awarded a full 4-year scholarship to pursue a Bachelor of Science in Computer Science at the Royal University of Phnom Penh (RUPP), funded by Child's Dream Cambodia Organisation.",
-  //   year: "2023-2027",
-  //   type: "Scholarship",
-  //   image: "/assets/images/achievements/scholarship.jpg",
-  //   // No certificate yet → shows "Certificate Pending"
-  //   tags: ["Scholarship", "Education", "RUPP"],
-  // },
-  // {
-  //   id: "video-competition-2024",
-  //   title: "Video Competition Award",
-  //   description:
-  //     "Recognized for outstanding participation in a video competition, demonstrating creativity, technical skills, and storytelling ability.",
-  //   year: "2024",
-  //   type: "Competition",
-  //   image: "/assets/images/achievements/video-competition.png",
-  //   certificate: "/assets/images/achievements/Video Competition.jpg",
-  //   tags: ["Video", "Creativity", "Competition"],
-  // },
+  // Hidden by the owner (was commented out). Set show: true to put it back on the site.
+  {
+    id: "childs-dream-scholarship",
+    show: false,
+    title: "Full Scholarship – Child's Dream Cambodia",
+    description:
+      "Awarded a full 4-year scholarship to pursue a Bachelor of Science in Computer Science at the Royal University of Phnom Penh (RUPP), funded by Child's Dream Cambodia Organisation.",
+    year: "2023-2027",
+    type: "Scholarship",
+    image: "/assets/images/achievements/scholarship.jpg",
+    // No certificate yet → shows "Certificate Pending"
+    tags: ["Scholarship", "Education", "RUPP"],
+    km: {
+      title: "អាហារូបករណ៍ពេញលេញ – Child's Dream Cambodia",
+      description:
+        "ទទួលបានអាហារូបករណ៍ពេញលេញរយៈពេល 4 ឆ្នាំ ដើម្បីបន្តការសិក្សាថ្នាក់បរិញ្ញាបត្រវិទ្យាសាស្ត្រកុំព្យូទ័រ នៅសាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ (RUPP) ឧបត្ថម្ភដោយអង្គការ Child's Dream Cambodia។",
+      type: "អាហារូបករណ៍",
+      tags: ["អាហារូបករណ៍", "ការសិក្សា", "RUPP"],
+    },
+  },
+  {
+    id: "video-competition-2024",
+    show: false,
+    title: "Video Competition Award",
+    description:
+      "Recognized for outstanding participation in a video competition, demonstrating creativity, technical skills, and storytelling ability.",
+    year: "2024",
+    type: "Competition",
+    image: "/assets/images/achievements/video-competition.png",
+    certificate: "/assets/images/achievements/Video Competition.jpg",
+    tags: ["Video", "Creativity", "Competition"],
+    km: {
+      title: "ពានរង្វាន់ប្រកួតវីដេអូ",
+      description:
+        "ទទួលបានការទទួលស្គាល់ចំពោះការចូលរួមយ៉ាងឆ្នើមក្នុងការប្រកួតវីដេអូ ដែលបង្ហាញពីភាពច្នៃប្រឌិត ជំនាញបច្ចេកទេស និងសមត្ថភាពនិទានរឿង។",
+      type: "ការប្រកួត",
+      tags: ["វីដេអូ", "ភាពច្នៃប្រឌិត", "ការប្រកួត"],
+    },
+  },
   {
     id: "student-council-president-2023",
     title: "President of Student Council – '3 Good' Movement",

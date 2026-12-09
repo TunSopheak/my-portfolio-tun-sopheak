@@ -5,13 +5,19 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import BackToTop from "../components/BackToTop.astro";
+import T from "../components/T.astro";
+import interUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import khmerUrl from "@fontsource-variable/kantumruy-pro/files/kantumruy-pro-khmer-wght-normal.woff2?url";
 
 // ============================================================
 // PROPS
 // ============================================================
 export interface Props {
   title?: string;
+  /** Khmer title and description, used when the visitor switches to ខ្មែរ */
+  titleKm?: string;
   description?: string;
+  descriptionKm?: string;
   image?: string;
   url?: string;
   type?: "website" | "article" | "profile" | "portfolio";
@@ -24,7 +30,9 @@ export interface Props {
 
 const {
   title = "Tun Sopheak — Backend Developer Portfolio",
+  titleKm = "ទុន សុភ័ក្ខ — អ្នកអភិវឌ្ឍ Backend",
   description = "Personal developer portfolio of mine (TUN Sopheak), an aspiring Backend Developer and Computer Science student at RUPP, Cambodia.",
+  descriptionKm = "គេហទំព័របង្ហាញស្នាដៃរបស់ ទុន សុភ័ក្ខ អ្នកអភិវឌ្ឍ Backend និងជានិស្សិតវិទ្យាសាស្ត្រកុំព្យូទ័រ នៅ RUPP ប្រទេសកម្ពុជា។",
   image = "/assets/images/tun-sopheak-profile.jpg",
   url = Astro.url.href,
   type = "website",
@@ -40,6 +48,8 @@ const {
 // ============================================================
 const siteTitle = "Tun Sopheak";
 const fullTitle = title.includes(siteTitle) ? title : `${title} | ${siteTitle}`;
+const siteTitleKm = "ទុន សុភ័ក្ខ";
+const fullTitleKm = titleKm.includes(siteTitleKm) ? titleKm : `${titleKm} | ${siteTitleKm}`;
 const canonicalURL = url;
 const ogImage = image.startsWith("http") ? image : `https://tun-sopheak-portfolio.vercel.app${image}`;
 
@@ -107,21 +117,24 @@ const structuredData = {
     </script>
 
     <!-- ============================================================
-    FONTS: Inter (Latin) + Kantumruy Pro (Khmer)
+    FONTS: self-hosted, see global.css section 0. Preload the one this visitor needs first.
     ============================================================ -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap"
-    />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <script is:inline define:vars={{ khmerUrl }}>
+      // Khmer visitors also get the Khmer font early
+      if (document.documentElement.lang === "km") {
+        var l = document.createElement("link");
+        l.rel = "preload"; l.as = "font"; l.type = "font/woff2"; l.crossOrigin = ""; l.href = khmerUrl;
+        document.head.appendChild(l);
+      }
+    </script>
 
     <!-- ============================================================
     TITLE & DESCRIPTION
     ============================================================ -->
-    <title>{fullTitle}</title>
+    <title data-title-en={fullTitle} data-title-km={fullTitleKm}>{fullTitle}</title>
     <meta name="title" content={fullTitle} />
-    <meta name="description" content={description} />
+    <meta name="description" content={description} data-content-en={description} data-content-km={descriptionKm} />
 
     <!-- ============================================================
     GOOGLE SEARCH CONSOLE VERIFICATION
@@ -212,7 +225,7 @@ const structuredData = {
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-on-primary"
     >
-      Skip to content
+      <T en="Skip to content" km="រំលងទៅមាតិកា" />
     </a>
     <div id="scroll-progress" aria-hidden="true"></div>
     <span id="angkor-watermark" class="angkor-line" aria-hidden="true"></span>
@@ -225,6 +238,7 @@ const structuredData = {
 
     <script>
       import "../scripts/ui";
+      import "../scripts/motion";
     </script>
   </body>
 </html>

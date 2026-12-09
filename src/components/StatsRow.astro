@@ -1,0 +1,21 @@
+---
+import StatItem from "./StatItem.astro";
+import { stats } from "../data/stats";
+import { visible } from "../lib/visible";
+import { counts } from "../lib/sections";
+
+// Turn `from: "projects"` into the real number from the data
+const items = visible(stats).map((stat) => ({
+  ...stat,
+  value: stat.from ? counts[stat.from] ?? 0 : stat.value,
+}));
+
+// 2 columns until the About card is wide enough (lg), then 3 or 4 in one row
+const cols = items.length >= 4 ? "lg:grid-cols-4" : items.length === 3 ? "lg:grid-cols-3" : "";
+---
+
+{items.length > 0 && (
+  <dl class:list={["stats-row mt-6 grid grid-cols-2 border-t border-border pt-4 text-center", cols]}>
+    {items.map((item) => <StatItem label={item.label} value={item.value} />)}
+  </dl>
+)}

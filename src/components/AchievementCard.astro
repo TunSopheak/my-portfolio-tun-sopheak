@@ -6,14 +6,13 @@ import type { Achievement } from "../data/types";
 
 interface Props {
   achievement: Achievement;
-  index?: number;
 }
-const { achievement, index = 0 } = Astro.props;
+const { achievement } = Astro.props;
 const km = achievement.km ?? {};
 ---
 
-<article class="card group reveal flex flex-col overflow-hidden" style={`--d:${(index % 3) * 90}ms`}>
-  <CardThumb src={achievement.image} alt={achievement.title} badge>
+<article class="card group reveal flex flex-col overflow-hidden">
+  <CardThumb src={achievement.image} alt={achievement.title} altKm={km.title} badge>
     <span slot="badge"><T en={achievement.type} km={km.type} /></span>
   </CardThumb>
 

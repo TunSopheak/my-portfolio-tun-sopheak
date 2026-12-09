@@ -4,16 +4,22 @@ import BackLink from "../../components/BackLink.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import { projects } from "../../data/projects";
+import { visible } from "../../lib/visible";
 ---
 
-<BaseLayout title="All Projects — Tun Sopheak" description="All software projects by Tun Sopheak: backend systems, web apps and mobile apps.">
+<BaseLayout
+  title="All Projects — Tun Sopheak"
+  titleKm="គម្រោងទាំងអស់ — ទុន សុភ័ក្ខ"
+  description="All software projects by Tun Sopheak: backend systems, web apps and mobile apps."
+  descriptionKm="គម្រោងកម្មវិធីទាំងអស់របស់ ទុន សុភ័ក្ខ៖ ប្រព័ន្ធ Backend កម្មវិធីគេហទំព័រ និងកម្មវិធីទូរសព្ទ។"
+>
   <section class="section min-h-screen bg-soft-bg">
     <div class="container-x">
       <BackLink href="/#projects" en="Back to Home" km="ត្រឡប់ទៅទំព័រដើម" />
       <SectionHeading as="h1" en="All Projects" km="គម្រោងទាំងអស់" />
 
       <div class="card-grid">
-        {projects.map((project, i) => <ProjectCard project={project} allTags showType index={i} />)}
+        {visible(projects).map((project) => <ProjectCard project={project} allTags showType />)}
       </div>
     </div>
   </section>

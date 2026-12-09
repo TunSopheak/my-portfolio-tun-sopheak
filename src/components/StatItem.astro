@@ -1,0 +1,19 @@
+---
+import T from "./T.astro";
+
+// One stat: a label and a value. A number counts up when it scrolls into view
+// (scripts/motion.ts); a text value is shown as it is.
+interface Props {
+  label: { en: string; km: string };
+  value: number | { en: string; km: string };
+}
+const { label, value } = Astro.props;
+---
+
+<!-- <dt> (label) comes first in the HTML, as required; flex-col-reverse shows the value on top -->
+<div class="flex flex-col-reverse items-center px-2 py-3">
+  <dt class="mt-1 text-xs font-medium uppercase tracking-wider text-text-muted"><T en={label.en} km={label.km} /></dt>
+  <dd class="whitespace-nowrap text-2xl font-bold text-primary xl:text-3xl">
+    {typeof value === "number" ? <span data-count={value}>{value}</span> : <T en={value.en} km={value.km} />}
+  </dd>
+</div>

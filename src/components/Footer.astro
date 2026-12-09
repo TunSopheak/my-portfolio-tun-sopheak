@@ -1,12 +1,14 @@
 ---
 import T from "./T.astro";
 import Icon from "./Icon.astro";
-import { navItems } from "../data/nav";
+import { navLinks } from "../lib/sections";
+import { visible } from "../lib/visible";
 import { socials, location, footerTech } from "../data/profile";
 
 const year = new Date().getFullYear();
 const heading = "mb-4 text-sm font-semibold uppercase tracking-wider text-text-primary";
-const link = "inline-flex items-center gap-2.5 py-0.5 transition-colors hover:text-primary";
+// links are 44px tall on touch screens, compact on desktop
+const link = "inline-flex min-h-11 min-w-11 items-center gap-2.5 transition-colors hover:text-primary lg:min-h-0 lg:py-0.5";
 ---
 
 <footer class="bg-soft-bg pb-8 pt-12">
@@ -25,10 +27,10 @@ const link = "inline-flex items-center gap-2.5 py-0.5 transition-colors hover:te
       </div>
 
       <!-- Quick links -->
-      <nav aria-label="Footer">
+      <nav aria-label="Footer" data-aria-en="Footer" data-aria-km="បាតទំព័រ">
         <h3 class={heading}><T en="Quick Links" km="តំណភ្ជាប់រហ័ស" /></h3>
-        <ul class="space-y-2 text-sm text-text-secondary">
-          {navItems.map((item) => (
+        <ul class="text-sm text-text-secondary lg:space-y-2">
+          {navLinks.map((item) => (
             <li><a href={`/#${item.id}`} class={link}><T en={item.en} km={item.km} /></a></li>
           ))}
         </ul>
@@ -45,11 +47,11 @@ const link = "inline-flex items-center gap-2.5 py-0.5 transition-colors hover:te
       <!-- Connect -->
       <div>
         <h3 class={heading}><T en="Connect" km="ទំនាក់ទំនង" /></h3>
-        <ul class="space-y-2 text-sm text-text-secondary">
-          {socials.map((s) => (
+        <ul class="text-sm text-text-secondary lg:space-y-2">
+          {visible(socials).map((s) => (
             <li>
               <a href={s.href} target={s.id === "email" ? undefined : "_blank"} rel="noopener noreferrer" class={link}>
-                <Icon name={s.icon} class="h-4 w-4 shrink-0" />{s.label}
+                <Icon name={s.icon} class="h-4 w-4 shrink-0" /><T en={s.label} km={s.labelKm ?? s.label} />
               </a>
             </li>
           ))}
@@ -67,7 +69,7 @@ const link = "inline-flex items-center gap-2.5 py-0.5 transition-colors hover:te
         <img src="/assets/images/khmer/flag-of-cambodia.svg" alt="" width="24" height="15" loading="lazy" class="flag-kh" />
         <T en="Made in Cambodia" km="ផលិតក្នុងប្រទេសកម្ពុជា" />
       </p>
-      <p class="text-sm text-text-muted">&copy; {year} <T en="Tun Sopheak" km="ទុន សុភ័ក្ខ" />. <T en="All rights reserved." km="រក្សាសិទ្ធិគ្រប់យ៉ាង។" /></p>
+      <p class="text-sm text-text-muted">&copy; {year} <T en="Tun Sopheak. All rights reserved." km="ទុន សុភ័ក្ខ។ រក្សាសិទ្ធិគ្រប់យ៉ាង។" /></p>
     </div>
   </div>
 

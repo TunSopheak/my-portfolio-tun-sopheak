@@ -4,6 +4,8 @@
 
 export interface Activity {
   id: string;
+  /** false hides the item but keeps it in the file */
+  show?: boolean;
   title: string;
   description: string;
   year: string;
@@ -17,6 +19,7 @@ export interface Activity {
 
 export interface Project {
   id: string;
+  show?: boolean;
   title: string;
   description: string;
   year: string;
@@ -36,6 +39,7 @@ export interface Project {
 
 export interface Achievement {
   id: string;
+  show?: boolean;
   title: string;
   description: string;
   year: string;

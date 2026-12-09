@@ -1,7 +1,8 @@
 // src/scripts/ui.ts
 // Site-wide behaviour, loaded once from BaseLayout:
 //   • language switch (EN / ខ្មែរ)      • dark / light theme
-//   • scroll-reveal animation          • back-to-top button
+//   • smooth scroll, progress bar      • back-to-top button
+// Reveal and count-up animations live in scripts/motion.ts.
 // The *initial* theme and language are applied earlier by the inline script in
 // BaseLayout's <head>, so there is no flash on load.
 
@@ -26,14 +27,19 @@ export const getLang = (): Lang => (root.lang === "km" ? "km" : "en");
 // ---------------------------------------------------------------
 // Language
 // ---------------------------------------------------------------
-/** Swap attributes that can't hold two <span>s (placeholders, aria-labels). */
+/** Swap attributes that can't hold two <span>s: data-ph-en/km -> placeholder, and so on. */
+const ATTRS: Record<string, string> = { ph: "placeholder", aria: "aria-label", alt: "alt", content: "content" };
+
 function applyAttributes(lang: Lang): void {
-  document.querySelectorAll<HTMLInputElement>("[data-ph-en]").forEach((el) => {
-    el.placeholder = (lang === "km" ? el.dataset.phKm : el.dataset.phEn) ?? "";
-  });
-  document.querySelectorAll<HTMLElement>("[data-aria-en]").forEach((el) => {
-    el.setAttribute("aria-label", (lang === "km" ? el.dataset.ariaKm : el.dataset.ariaEn) ?? "");
-  });
+  for (const [key, attr] of Object.entries(ATTRS)) {
+    document.querySelectorAll<HTMLElement>(`[data-${key}-en]`).forEach((el) => {
+      const value = lang === "km" ? el.dataset[key + "Km"] : el.dataset[key + "En"];
+      el.setAttribute(attr, value ?? "");
+    });
+  }
+  // the tab title
+  const title = document.querySelector<HTMLElement>("title[data-title-km]");
+  if (title) document.title = (lang === "km" ? title.dataset.titleKm : title.dataset.titleEn) ?? document.title;
 }
 
 function setLang(lang: Lang): void {
@@ -62,26 +68,6 @@ document.addEventListener("click", (event) => {
   const dark = root.classList.toggle("dark");
   store.set("theme", dark ? "dark" : "light");
 });
-
-// ---------------------------------------------------------------
-// Scroll reveal
-// ---------------------------------------------------------------
-const revealEls = document.querySelectorAll<HTMLElement>(".reveal");
-if ("IntersectionObserver" in window) {
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("in");
-        io.unobserve(entry.target);
-      }
-    },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
-  );
-  revealEls.forEach((el) => io.observe(el));
-} else {
-  revealEls.forEach((el) => el.classList.add("in"));
-}
 
 // ---------------------------------------------------------------
 // Smooth scrolling: eased, scaled to the distance, cancelled when the user scrolls

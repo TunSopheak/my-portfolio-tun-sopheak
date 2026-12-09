@@ -4,10 +4,11 @@ import BackLink from "../../components/BackLink.astro";
 import T from "../../components/T.astro";
 import Icon from "../../components/Icon.astro";
 import { projects } from "../../data/projects";
+import { visible } from "../../lib/visible";
 
 // One page is generated for every project in data/projects.js
 export function getStaticPaths() {
-  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+  return visible(projects).map((project) => ({ params: { id: project.id }, props: { project } }));
 }
 
 const { project } = Astro.props;
@@ -16,7 +17,12 @@ const h2 = "mb-4 inline-block border-b border-border pb-3 text-2xl font-bold tex
 const label = "mb-1 text-xs font-semibold uppercase tracking-wider text-text-muted";
 ---
 
-<BaseLayout title={`${project.title} — Tun Sopheak`} description={project.description}>
+<BaseLayout
+  title={`${project.title} — Tun Sopheak`}
+  titleKm={`${km.title ?? project.title} — ទុន សុភ័ក្ខ`}
+  description={project.description}
+  descriptionKm={km.description}
+>
   <section class="section min-h-screen bg-soft-bg">
     <div class="container-x">
       <BackLink href="/projects/" en="Back to All Projects" km="ត្រឡប់ទៅគម្រោងទាំងអស់" />
@@ -33,7 +39,7 @@ const label = "mb-1 text-xs font-semibold uppercase tracking-wider text-text-mut
           <div class="absolute inset-0 grid place-items-center text-sm font-medium text-text-muted">
             <T en="Project image coming soon" km="រូបភាពគម្រោងនឹងដាក់បង្ហាញឆាប់ៗនេះ" />
           </div>
-          <img src={project.image} alt={project.title} width="1200" height="750" decoding="async" class="relative h-full w-full object-cover" onerror="this.remove()" />
+          <img src={project.image} alt={project.title} data-alt-en={project.title} data-alt-km={km.title ?? project.title} width="1200" height="750" decoding="async" class="relative h-full w-full object-cover" onerror="this.remove()" />
         </div>
 
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-3 lg:gap-16">
@@ -81,7 +87,7 @@ const label = "mb-1 text-xs font-semibold uppercase tracking-wider text-text-mut
               <div>
                 <p class={label}><T en="Live Site" km="គេហទំព័រផ្ទាល់" /></p>
                 {project.liveDemo ? (
-                  <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
+                  <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary hover:underline">
                     <Icon name="external" class="h-4 w-4" />
                     <T en="Visit Live Site" km="ចូលមើលគេហទំព័រ" />
                   </a>
@@ -93,7 +99,7 @@ const label = "mb-1 text-xs font-semibold uppercase tracking-wider text-text-mut
               <div>
                 <p class={label}><T en="Source Code" km="កូដប្រភព" /></p>
                 {project.github ? (
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-text-secondary transition hover:text-primary">
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 text-sm text-text-secondary transition hover:text-primary">
                     <Icon name="github" class="h-4 w-4" />
                     <T en="View on GitHub" km="មើលនៅ GitHub" />
                   </a>

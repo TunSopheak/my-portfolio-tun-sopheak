@@ -62,7 +62,7 @@ const fields = [
     <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
   </div>
 
-  <button type="submit" class="btn btn-primary w-full !py-3.5 text-base">
+  <button type="submit" class="btn btn-primary w-full !py-3.5 text-base disabled:cursor-wait disabled:opacity-70">
     <Icon name="send" class="h-4 w-4" />
     <span data-label><T en="Send Message" km="ផ្ញើសារ" /></span>
   </button>
@@ -144,7 +144,9 @@ const fields = [
     }
 
     const original = label.innerHTML;
+    // sending state: button locked so the message is not sent twice
     button.disabled = true;
+    form.setAttribute("aria-busy", "true");
     label.textContent = t("sending");
 
     try {
@@ -165,6 +167,7 @@ const fields = [
       showToast(t("failTitle"), t("failBody"), false);
     } finally {
       button.disabled = false;
+      form.removeAttribute("aria-busy");
       label.innerHTML = original;
     }
   });
