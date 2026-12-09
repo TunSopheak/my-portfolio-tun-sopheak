@@ -1,61 +1,109 @@
-
 # Tun Sopheak — Personal Developer Portfolio
 
-A modern, responsive personal portfolio built with **Astro** and **Tailwind CSS**.  
-It features a sleek glassmorphism UI, a fully functional contact form with EmailJS integration, dynamic project routing, and an automatic dark/light mode toggle.
+A fast, bilingual (**English / ខ្មែរ**) portfolio built with **Astro** and **Tailwind CSS**, with a Khmer-inspired design, dark/light mode and a working contact form.
 
 **Live Site:** [tun-sopheak-portfolio.vercel.app](https://tun-sopheak-portfolio.vercel.app/)
 
 ---
 
-## 🚀 Key Features
+## Key Features
 
-- **Glassmorphism UI** – A modern, translucent design language consistent across all sections.
-- **Dynamic Projects** – Data-driven project cards that automatically generate individual detail pages (`src/pages/projects/[id].astro`).
-- **Functional Contact Form** – Uses EmailJS to send messages directly to the developer's inbox without requiring a backend server.
-- **Dark/Light Mode** – Toggleable theme that persists via localStorage and detects the user's system preference.
-- **Scroll Spy Navbar** – Automatically highlights the active navigation section as the user scrolls.
-- **Responsive Design** – Fully optimized for mobile, tablet, and desktop screens.
-
----
-
-## 🛠️ Tech Stack
-
-| Category     | Technologies                                |
-|--------------|---------------------------------------------|
-| **Frontend** | Astro, Tailwind CSS, TypeScript             |
-| **Backend**  | Java, Spring Boot, Python, FastAPI, Node.js |
-| **Database** | PostgreSQL, SQL, Prisma                     |
-| **Tools**    | Git, GitHub, Docker, Vercel                 |
-| **Email**    | EmailJS                                     |
+- **English / ខ្មែរ switch** – every visible text has both languages; the choice is remembered, and `?lang=km` in a URL opens the Khmer version.
+- **Clean, Khmer-inspired design** – a photo of Angkor in the hero, Angkor Wat and the Cambodian flag in the footer, with generous white space.
+- **Data-driven content** – projects, activities, achievements, skills and education live in `src/data/`; pages are generated from them.
+- **Contact form** – EmailJS (no backend), with a honeypot against spam and safe toast messages.
+- **Smooth motion** – eased in-page scrolling, scroll progress bar, staggered reveal and hero entrance; all off with `prefers-reduced-motion`.
+- **Dark / light mode** – saved in localStorage, follows the OS by default, no flash on load.
+- **Fast on phones** – small WebP images, self-hosted icons, a still hero image (no video), and animations that only use `transform` and `opacity`.
+- **Responsive & accessible** – mobile-first, 44px touch targets, keyboard-friendly menu, skip link, `prefers-reduced-motion` support.
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
-public/
-├── assets/
-│   ├── images/          # Project images, profile photos
-│   └── files/           # CV, certificates (PDF)
-└── favicon.ico
+public/assets/
+├── images/            # photos, project screenshots (+ optimized .webp copies)
+├── icons/tech/        # self-hosted skill logos (SVG)
+├── icons/education/   # education timeline icons
+└── files/ videos/     # CV, hero video
 src/
-├── components/          # Reusable UI components (Header, Footer, BackToTop)
-├── config/              # Configuration (Google Drive File IDs, etc.)
-├── data/                # Data files (projects.js, activities.js, achievements.js)
-├── layouts/             # Main layout wrapper (BaseLayout.astro)
-├── pages/               # Page routes (index, projects/[id], activities/[id])
-└── styles/              # Global CSS with light/dark theme variables
-astro.config.mjs
-package.json
-tsconfig.json
+├── components/        # T, Icon, SectionHeading, ProjectCard, SkillCard, ContactForm…
+├── data/              # projects, activities, achievements, skills, education, nav, profile, types
+├── layouts/           # BaseLayout (SEO, fonts, theme + language init)
+├── pages/             # index, projects/[id], activities/[id], achievements
+├── scripts/ui.ts      # language, theme, scroll-reveal, back-to-top
+└── styles/global.css  # theme tokens, component classes, hero animation
+scripts/optimize-images.mjs
 ```
 
 ---
 
-## 🧞 Commands
+## Everyday tasks
 
-All commands are run from the root of the project:
+| I want to…                     | Edit                                                                           |
+|--------------------------------|---------------------------------------------------------------------------------|
+| Add a project / activity       | `src/data/projects.js` / `activities.js` – add an object, with an optional `km` block |
+| Add a skill                    | `src/data/skills.js` – add `{ name, icon }` (drop the SVG into `public/assets/icons/tech/`) |
+| Change colours                 | `src/styles/global.css` – the tokens at the top (`:root` and `.dark`)           |
+| Change links / email / CV      | `src/data/profile.js`                                                           |
+| Add a menu item                | `src/data/nav.js`                                                               |
+| Translate a text               | `<T en="Hello" km="សួស្តី" />` (missing `km` falls back to English)             |
+
+**Images:** put the original in `public/assets/images/…`, run `node scripts/optimize-images.mjs`, and point the data file to the generated `.webp`. Originals are never touched.
+
+### Environment variables
+
+Create `.env` (never commit it):
+
+```env
+PUBLIC_EMAILJS_SERVICE_ID=...
+PUBLIC_EMAILJS_TEMPLATE_ID=...
+PUBLIC_EMAILJS_PUBLIC_KEY=...
+```
+
+---
+
+## How the language switch works
+
+1. Every text is written as `<T en="…" km="…" />`. The component renders **both** languages as two `<span>`s.
+2. CSS hides the one that does not match `<html lang>` (`global.css`, section 3), so there is no layout jump and it works even before JavaScript loads.
+3. A tiny inline script in `BaseLayout.astro` sets `lang` (and the theme) **before first paint** from `localStorage`, or from `?lang=km` / `?lang=en` in the URL.
+4. `src/scripts/ui.ts` handles the EN / ខ្មែរ buttons and swaps attributes that cannot hold two spans (placeholders, `aria-label`) via `data-ph-en/km` and `data-aria-en/km`.
+5. Content in `src/data/*.js` has an optional `km` block; anything missing falls back to English.
+
+Khmer typography rules (taller line-height, no uppercase / letter-spacing) are applied automatically when `lang="km"`.
+
+---
+
+## Deployment (Vercel)
+
+- Push to GitHub; Vercel builds with `npm run build` and serves `dist/`.
+- Add the three `PUBLIC_EMAILJS_*` variables in **Vercel → Project → Settings → Environment Variables**. Without them the contact form shows a friendly "not set up" message instead of failing.
+- Pull requests get a preview URL, so a branch can be checked before merging into `main`.
+- The sitemap is generated at build time from `site` in `astro.config.mjs`.
+
+---
+
+## To-do / known items
+
+- [ ] Add `public/assets/images/projects/julnow.jpg` (the card currently shows a placeholder).
+- [ ] Have a native speaker give the Khmer translations a final read.
+- [ ] Re-take the "Portfolio" project screenshot to show the new design.
+- [ ] Decide what the "Mr. Sterling" badge in the About section should say.
+
+---
+
+## Tech Stack
+
+| Category     | Technologies                                |
+|--------------|---------------------------------------------|
+| **Frontend** | Astro, Tailwind CSS 4, TypeScript           |
+| **Email**    | EmailJS                                     |
+| **Hosting**  | Vercel                                      |
+| **Fonts**    | Inter, Kantumruy Pro (Khmer)                |
+
+## Commands
 
 | Command           | Action                                      |
 |-------------------|---------------------------------------------|
@@ -66,7 +114,7 @@ All commands are run from the root of the project:
 
 ---
 
-## 📬 Connect with Me
+## Connect with Me
 
 - **Email:** [sopheaktun.tsp@gmail.com](mailto:sopheaktun.tsp@gmail.com)
 - **GitHub:** [github.com/TunSopheak](https://github.com/TunSopheak)
@@ -76,8 +124,8 @@ All commands are run from the root of the project:
 
 ---
 
-## 📝 License
+## License
 
 This project is open source and available under the [MIT License](LICENSE).
 
-Designed & Developed with ❤️ by **Tun Sopheak**.
+Designed & Developed by **Tun Sopheak**.
