@@ -21,9 +21,9 @@ const fields = [
   </div>
 
   {fields.map((f) => (
-    <div class="relative">
+    <div class="group relative">
       <label for={f.id} class="sr-only"><T en={f.en} km={f.km} /></label>
-      <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-text-muted">
+      <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary">
         <Icon name={f.icon} class="h-5 w-5" />
       </span>
       <input
@@ -41,9 +41,9 @@ const fields = [
     </div>
   ))}
 
-  <div class="relative">
+  <div class="group relative">
     <label for="message" class="sr-only"><T en="Your Message" km="សាររបស់អ្នក" /></label>
-    <span class="pointer-events-none absolute left-4 top-4 text-text-muted"><Icon name="chat" class="h-5 w-5" /></span>
+    <span class="pointer-events-none absolute left-4 top-4 text-text-muted group-focus-within:text-primary"><Icon name="chat" class="h-5 w-5" /></span>
     <textarea
       id="message"
       name="message"

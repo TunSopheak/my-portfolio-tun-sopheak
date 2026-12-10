@@ -101,7 +101,7 @@ Khmer typography rules (taller line-height, no uppercase / letter-spacing) are a
 | **Frontend** | Astro, Tailwind CSS 4, TypeScript           |
 | **Email**    | EmailJS                                     |
 | **Hosting**  | Vercel                                      |
-| **Fonts**    | Inter, Kantumruy Pro (Khmer)                |
+| **Fonts**    | Inter, Space Grotesk, Battambang (Khmer)    |
 
 ## Commands
 

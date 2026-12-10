@@ -73,7 +73,7 @@ function createSphere(canvas: HTMLCanvasElement): void {
         const sprite = document.createElement("canvas");
         sprite.width = sprite.height = side;
         const c = sprite.getContext("2d")!;
-        c.font = `500 ${side * 0.8}px "Kantumruy Pro", sans-serif`;
+        c.font = `400 ${side * 0.8}px "Battambang", sans-serif`;
         c.textAlign = "center";
         c.textBaseline = "middle";
         c.fillStyle = `rgb(${colour})`;
@@ -167,7 +167,7 @@ function createSphere(canvas: HTMLCanvasElement): void {
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
 
   // wait for the Khmer font (it is only downloaded when a Khmer letter is used), then start
-  document.fonts.load('600 24px "Kantumruy Pro"', LETTERS.join("")).then(() => {
+  document.fonts.load('400 24px "Battambang"', LETTERS.join("")).then(() => {
     buildSprites();
     resize();
   });
