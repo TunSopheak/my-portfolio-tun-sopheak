@@ -63,7 +63,12 @@ const fields = [
   </div>
 
   <button type="submit" class="btn btn-primary w-full !py-3.5 text-base disabled:cursor-wait disabled:opacity-70">
-    <Icon name="send" class="h-4 w-4" />
+    <span data-send-icon><Icon name="send" class="h-4 w-4" /></span>
+    <!-- turning circle, shown only while the message is being sent -->
+    <svg data-spinner class="hidden h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" opacity="0.3" />
+      <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+    </svg>
     <span data-label><T en="Send Message" km="ផ្ញើសារ" /></span>
   </button>
 </form>
@@ -80,6 +85,7 @@ const fields = [
     okBody: { en: "Thank you for reaching out. I'll get back to you soon.", km: "អរគុណដែលបានទាក់ទងមក។ ខ្ញុំនឹងឆ្លើយតបទៅអ្នកវិញក្នុងពេលឆាប់ៗនេះ។" },
     failTitle: { en: "Couldn't send", km: "មិនអាចផ្ញើបានទេ" },
     failBody: { en: "Please check your connection and try again.", km: "សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិតរបស់អ្នក រួចព្យាយាមម្តងទៀត។" },
+    rejected: { en: "The email service refused the message. Please email me directly.", km: "សេវាផ្ញើអ៊ីមែលបានបដិសេធសារនេះ។ សូមផ្ញើអ៊ីមែលមកខ្ញុំដោយផ្ទាល់។" },
     invalid: { en: "Please fill in every field with a valid email.", km: "សូមបំពេញគ្រប់ប្រអប់ ហើយប្រើអាសយដ្ឋានអ៊ីមែលដែលត្រឹមត្រូវ។" },
     notConfigured: { en: "The contact form isn't set up yet. Please email me directly.", km: "ទម្រង់ទំនាក់ទំនងមិនទាន់អាចប្រើបានទេ។ សូមផ្ញើអ៊ីមែលមកខ្ញុំដោយផ្ទាល់។" },
   } as const;
@@ -119,6 +125,12 @@ const fields = [
   const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
   const label = button?.querySelector<HTMLElement>("[data-label]");
 
+  /** Swap the send icon for the turning circle (and back). */
+  function setSpinner(on: boolean): void {
+    button?.querySelector("[data-spinner]")?.classList.toggle("hidden", !on);
+    button?.querySelector("[data-send-icon]")?.classList.toggle("hidden", on);
+  }
+
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!button || !label) return;
@@ -148,6 +160,7 @@ const fields = [
     button.disabled = true;
     form.setAttribute("aria-busy", "true");
     label.textContent = t("sending");
+    setSpinner(true);
 
     try {
       await emailjs.send(
@@ -163,9 +176,13 @@ const fields = [
       );
       showToast(t("okTitle"), t("okBody"), true);
       form.reset();
-    } catch {
-      showToast(t("failTitle"), t("failBody"), false);
+    } catch (error) {
+      // EmailJS answers with { status, text }; no status means the request never arrived
+      console.error("EmailJS error:", error);
+      const status = (error as { status?: number }).status;
+      showToast(t("failTitle"), status ? `${t("rejected")} (${status})` : t("failBody"), false);
     } finally {
+      setSpinner(false);
       button.disabled = false;
       form.removeAttribute("aria-busy");
       label.innerHTML = original;
