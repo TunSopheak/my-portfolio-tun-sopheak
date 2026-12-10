@@ -108,8 +108,15 @@ document.addEventListener("click", (event) => {
   event.preventDefault();
   const offset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
   smoothScrollTo(target.getBoundingClientRect().top + window.scrollY - offset);
-  history.pushState(null, "", url.hash);
   target.focus({ preventScroll: true });
+});
+
+// Keep "#section" out of the address bar. A shared link like /#contact still
+// lands on that section first, then the address is cleaned up.
+window.addEventListener("load", () => {
+  if (!location.hash) return;
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  history.replaceState(null, "", location.pathname + location.search);
 });
 
 // ---------------------------------------------------------------
