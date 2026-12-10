@@ -27,24 +27,37 @@ import { navLinks } from "../lib/sections";
         ))}
       </ul>
 
-      <!-- Language switch -->
-      <div class="lang-seg" role="group" aria-label="Language" data-aria-en="Language" data-aria-km="ភាសា">
-        <button type="button" data-set-lang="en" lang="en">EN</button>
-        <button type="button" data-set-lang="km" lang="km">ខ្មែរ</button>
-      </div>
+      <!-- language and theme sit close together as one pair -->
+      <div class="flex items-center gap-1">
+        <!-- Language switch: only the current flag, click to pick (clicks handled in scripts/ui.ts) -->
+        <details id="lang-menu" class="lang-menu relative">
+          <summary aria-label="Change language" data-aria-en="Change language" data-aria-km="ប្តូរភាសា">
+            <img data-l="km" src="/assets/images/khmer/flag-of-cambodia.svg" alt="" width="22" height="15" class="lang-flag" />
+            <img data-l="en" src="/assets/images/flag-uk.svg" alt="" width="22" height="15" class="lang-flag" />
+          </summary>
+          <div class="lang-list">
+            <button type="button" data-set-lang="km" lang="km">
+              <img src="/assets/images/khmer/flag-of-cambodia.svg" alt="" width="22" height="15" class="lang-flag" />ខ្មែរ
+            </button>
+            <button type="button" data-set-lang="en" lang="en">
+              <img src="/assets/images/flag-uk.svg" alt="" width="22" height="15" class="lang-flag" />English
+            </button>
+          </div>
+        </details>
 
-      <!-- Theme -->
-      <button
-        type="button"
-        data-theme-toggle
-        data-aria-en="Toggle dark mode"
-        data-aria-km="ប្តូរម៉ូតងងឹត/ភ្លឺ"
-        aria-label="Toggle dark mode"
-        class="grid h-11 w-11 place-items-center rounded-full text-text-secondary transition hover:bg-primary/10 hover:text-primary"
-      >
-        <Icon name="sun" class="hidden h-5 w-5 dark:block" />
-        <Icon name="moon" class="h-5 w-5 dark:hidden" />
-      </button>
+        <!-- Theme -->
+        <button
+          type="button"
+          data-theme-toggle
+          data-aria-en="Toggle dark mode"
+          data-aria-km="ប្តូរម៉ូតងងឹត/ភ្លឺ"
+          aria-label="Toggle dark mode"
+          class="grid h-11 w-11 place-items-center rounded-full text-text-secondary transition hover:bg-primary/10 hover:text-primary"
+        >
+          <Icon name="sun" class="hidden h-5 w-5 dark:block" />
+          <Icon name="moon" class="h-5 w-5 dark:hidden" />
+        </button>
+      </div>
 
       <!-- Mobile menu button -->
       <button
@@ -127,6 +140,16 @@ import { navLinks } from "../lib/sections";
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && menu?.getAttribute("data-open") === "true") setMenu(false);
   });
+  // Language list: close it after a choice, on a click outside, or with Escape
+  const langMenu = document.querySelector<HTMLDetailsElement>("#lang-menu");
+  document.addEventListener("click", (e) => {
+    const target = e.target as Element;
+    if (!langMenu?.contains(target) || target.closest("[data-set-lang]")) langMenu?.removeAttribute("open");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") langMenu?.removeAttribute("open");
+  });
+
   // Rotating a phone / resizing to desktop must not leave the page scroll-locked
   window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => {
     if (e.matches) setMenu(false);
