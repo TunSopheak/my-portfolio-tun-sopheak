@@ -5,6 +5,7 @@
 // motion stops for prefers-reduced-motion, while the tab is hidden, and while the
 // canvas is not displayed (e.g. the mobile-only hero canvas on desktop).
 //   data-density="1800"  → pixels² per dot (smaller = more dots)
+//   data-hover           → also draw lines from the mouse to nearby dots
 
 const root = document.documentElement;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -25,6 +26,7 @@ function createNetwork(canvas: HTMLCanvasElement): void {
   let w = 0;
   let h = 0;
   let rgb = readRgb();
+  let mouse: { x: number; y: number } | null = null;
   let raf = 0;
 
   function draw(): void {
@@ -40,6 +42,17 @@ function createNetwork(canvas: HTMLCanvasElement): void {
         ctx!.beginPath();
         ctx!.moveTo(a.x, a.y);
         ctx!.lineTo(b.x, b.y);
+        ctx!.stroke();
+      }
+    }
+    if (mouse) {
+      for (const d of dots) {
+        const dist = Math.hypot(d.x - mouse.x, d.y - mouse.y);
+        if (dist > LINK_DIST) continue;
+        ctx!.strokeStyle = `rgba(${rgb},${0.7 * (1 - dist / LINK_DIST)})`;
+        ctx!.beginPath();
+        ctx!.moveTo(mouse.x, mouse.y);
+        ctx!.lineTo(d.x, d.y);
         ctx!.stroke();
       }
     }
@@ -89,6 +102,15 @@ function createNetwork(canvas: HTMLCanvasElement): void {
     }));
     if (reduceMotion) draw();
     else start();
+  }
+
+  // the canvas ignores the mouse (pointer-events: none), so listen on its parent
+  if (canvas.dataset.hover !== undefined && !reduceMotion) {
+    canvas.parentElement?.addEventListener("pointermove", (event) => {
+      const box = canvas.getBoundingClientRect();
+      mouse = { x: event.clientX - box.left, y: event.clientY - box.top };
+    });
+    canvas.parentElement?.addEventListener("pointerleave", () => (mouse = null));
   }
 
   new ResizeObserver(resize).observe(canvas);
