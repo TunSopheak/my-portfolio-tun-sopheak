@@ -1,5 +1,5 @@
 // src/scripts/particle-sphere.ts
-// A slowly turning sphere of small Khmer letters (ក to អ) behind the profile photo in the hero
+// A slowly turning sphere of bold Khmer letters (ក to អ) behind the profile photo in the hero
 // (<canvas data-sphere>). Drawn with canvas 2D, no library. Each letter is drawn once into a tiny
 // picture and copied many times, so it stays fast. Letters in front are bigger and brighter,
 // letters at the back are small and dim, which gives the depth. Colours follow the light / dark theme.
@@ -10,14 +10,28 @@ const root = document.documentElement;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-// four colours per theme, from the bright one to the deep one
+// four colours per theme, from the bright one to the deep one.
+// Light theme uses deep browns so the letters stay clear on the bright photo.
+// glow = soft light around each letter, haze = soft light behind the whole sphere.
 const PALETTE = {
-  dark: ["255,226,140", "251,191,36", "245,140,30", "234,88,12"],
-  light: ["190,95,12", "180,83,9", "146,64,14", "120,53,15"],
+  dark: {
+    colours: ["255,240,180", "253,224,71", "251,191,36", "245,158,11"],
+    glow: "251,191,36",
+    haze: ["251,191,36,0.22", "251,191,36,0.08"],
+  },
+  light: {
+    colours: ["146,64,14", "124,45,18", "154,52,18", "100,40,12"],
+    glow: "255,255,255",
+    haze: ["255,250,240,0.75", "251,191,36,0.16"],
+  },
 };
 
 // the 33 Khmer consonants, ក to អ
 const LETTERS = "កខគឃងចឆជឈញដឋឌឍណតថទធនបផពភមយរលវសហឡអ".split("");
+
+// the letter fills about 55% of its small picture, the rest is room for the glow
+const GLYPH_SPACE = 1;
+const GLYPH_FILL = 0.55;
 
 type Dot = { x: number; y: number; z: number; color: number; letter: number };
 
@@ -55,6 +69,7 @@ function createSphere(canvas: HTMLCanvasElement): void {
   let dots: Dot[] = [];
   let sprites: HTMLCanvasElement[][] = []; // sprites[colour][letter]
   let size = 0;
+  let haze = PALETTE.light.haze;
   let spin = Math.random() * Math.PI * 2; // turning around the vertical axis
   let tiltX = 0.35; // the sphere leans a little, like in the picture
   let aim = { x: 0, y: 0 }; // where the pointer wants the sphere to lean
@@ -63,21 +78,25 @@ function createSphere(canvas: HTMLCanvasElement): void {
   let raf = 0;
   let visible = true;
 
-  /** Draw every letter once, in every colour, into its own small canvas. */
+  /** Draw every letter once, in every colour, into its own small canvas (bold, with a soft glow). */
   function buildSprites(): void {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const side = Math.round(28 * dpr);
-    const palette = PALETTE[root.classList.contains("dark") ? "dark" : "light"];
-    sprites = palette.map((colour) =>
+    const side = Math.round(GLYPH_SPACE * 40 * dpr);
+    const theme = PALETTE[root.classList.contains("dark") ? "dark" : "light"];
+    haze = theme.haze;
+    sprites = theme.colours.map((colour) =>
       LETTERS.map((letter) => {
         const sprite = document.createElement("canvas");
         sprite.width = sprite.height = side;
         const c = sprite.getContext("2d")!;
-        c.font = `400 ${side * 0.8}px "Battambang", sans-serif`;
+        c.font = `700 ${side * 0.55}px "Battambang", sans-serif`;
         c.textAlign = "center";
         c.textBaseline = "middle";
+        c.shadowColor = `rgba(${theme.glow},0.9)`;
+        c.shadowBlur = side * 0.1;
         c.fillStyle = `rgb(${colour})`;
         c.fillText(letter, side / 2, side / 2);
+        c.fillText(letter, side / 2, side / 2); // twice, so the glow is strong enough
         return sprite;
       }),
     );
@@ -91,9 +110,17 @@ function createSphere(canvas: HTMLCanvasElement): void {
     const pitch = tiltX + lean.y;
     const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
     const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
-    const base = Math.max(0.9, radius / 170);
+    const base = Math.max(0.8, radius / 220);
 
     ctx!.clearRect(0, 0, size, size);
+    // soft light behind the sphere (also keeps the letters clear on a busy background)
+    const glow = ctx!.createRadialGradient(centre, centre, 0, centre, centre, radius * 1.2);
+    glow.addColorStop(0, `rgba(${haze[0]})`);
+    glow.addColorStop(0.6, `rgba(${haze[1]})`);
+    glow.addColorStop(1, "rgba(255,255,255,0)");
+    ctx!.fillStyle = glow;
+    ctx!.fillRect(0, 0, size, size);
+
     for (const d of dots) {
       // turn around Y, then lean around X
       const x1 = d.x * cosY + d.z * sinY;
@@ -101,8 +128,8 @@ function createSphere(canvas: HTMLCanvasElement): void {
       const y2 = d.y * cosP - z1 * sinP;
       const z2 = d.y * sinP + z1 * cosP;
       const depth = Math.max(0, Math.min(1, (z2 + 1) / 2)); // 0 = back, 1 = front
-      const letter = (5 + 6.5 * depth) * base; // size on screen in px
-      ctx!.globalAlpha = 0.15 + 0.85 * Math.pow(depth, 1.5);
+      const letter = ((8 + 8 * depth) * base) / GLYPH_FILL; // letter size (and its glow room) on screen in px
+      ctx!.globalAlpha = 0.25 + 0.75 * Math.pow(depth, 1.3);
       ctx!.drawImage(sprites[d.color][d.letter], centre + x1 * radius - letter / 2, centre + y2 * radius - letter / 2, letter, letter);
     }
     ctx!.globalAlpha = 1;
@@ -134,8 +161,8 @@ function createSphere(canvas: HTMLCanvasElement): void {
     if (!size) return stop();
     canvas.width = canvas.height = Math.round(size * dpr);
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-    // fewer letters on phones
-    dots = makeDots(window.innerWidth < 640 ? 260 : 650);
+    // fewer, bigger letters read better than many tiny ones (and fewer again on phones)
+    dots = makeDots(window.innerWidth < 640 ? 190 : 460);
     if (reduceMotion) draw();
     else start();
   }
@@ -167,7 +194,7 @@ function createSphere(canvas: HTMLCanvasElement): void {
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
 
   // wait for the Khmer font (it is only downloaded when a Khmer letter is used), then start
-  document.fonts.load('400 24px "Battambang"', LETTERS.join("")).then(() => {
+  document.fonts.load('700 24px "Battambang"', LETTERS.join("")).then(() => {
     buildSprites();
     resize();
   });
