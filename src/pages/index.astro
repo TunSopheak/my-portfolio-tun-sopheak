@@ -48,14 +48,11 @@ const sparkleStyle = (s: Record<string, string>) =>
 const heroSocials = visible(socials).filter((s) => s.featured);
 ---
 
-<BaseLayout title="Tun Sopheak" titleKm="ទុន សុភ័ក្ខ">
+<BaseLayout title="TUN Sopheak" titleKm="ទុន សុភ័ក្ខ">
   <!-- ============================================ -->
   <!-- HERO                                         -->
   <!-- ============================================ -->
   <section id="hero" class="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden py-12 md:py-16">
-    <!-- Background: the Angkor photo (slow zoom, transform only) from tablet size up; on phones the same
-         animated dot-and-line network as the header is shown instead (scripts/network.ts).
-         The old looping video (khmer-tech-bg.mp4) is no longer used here. -->
     <div class="pointer-events-none absolute inset-0 -z-20 overflow-hidden" aria-hidden="true">
       <img
         src="/assets/images/khmer-bg.webp"
@@ -74,7 +71,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
       <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <!-- Text -->
         <div class="hero-in rounded-2xl border border-border bg-surface/80 p-6 text-center shadow-lg backdrop-blur-md md:p-8 lg:text-left" style="--i:0">
-          <div class="mb-5 flex justify-center lg:justify-start">
+          <div class="mb-5 flex justify-center lg:justify-center">
             <span class="inline-flex items-center gap-2 rounded-full border border-green-400/50 bg-green-500/10 px-4 py-1.5 text-sm font-medium text-green-700 dark:text-green-300">
               <span class="h-2.5 w-2.5 animate-pulse rounded-full bg-green-500"></span>
               <T en="Open to Work" km="Open to Work" />
@@ -95,14 +92,13 @@ const heroSocials = visible(socials).filter((s) => s.featured);
             />
           </p>
           <p class="mt-4 flex items-center justify-center gap-2 text-sm text-text-muted lg:justify-start">
-            <img src="/assets/images/khmer/flag-of-cambodia.svg" alt="" width="24" height="15" class="flag-kh shrink-0" />
             <T
               en="Computer Science Student at RUPP · Phnom Penh, Cambodia"
               km="និស្សិតផ្នែកវិទ្យាសាស្ត្រកុំព្យូទ័រ នៅសាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ · ភ្នំពេញ ប្រទេសកម្ពុជា"
             />
           </p>
 
-          <div class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
+          <div class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-center">
             <a href="#projects" class="btn btn-primary group/btn !px-7 !py-3">
               <T en="View Projects" km="ទស្សនៈកិច្ចគម្រោង" />
               <Icon name="arrow" class="h-5 w-5 transition-transform group-hover/btn:translate-x-1" />
@@ -113,7 +109,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
             </a>
           </div>
 
-          <div class="mt-8 flex items-center justify-center gap-2 lg:justify-start">
+          <div class="mt-8 flex items-center justify-center gap-2 lg:justify-center">
             {heroSocials.map((s) => (
               <a
                 href={s.href}
