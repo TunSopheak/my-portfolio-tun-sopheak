@@ -127,12 +127,47 @@ const header = document.getElementById("site-header");
 const backToTop = document.getElementById("back-to-top");
 let ticking = false;
 
+// Back-to-top appears while scrolling DOWN (far enough from the top) and hides when scrolling back UP.
+// It also hides when the page is still for a moment, and right after it is used.
+const SHOW_AFTER = 500; // px from the top before it can appear
+const DOWN_DISTANCE = 40; // px scrolled downwards before it appears (so a tiny wobble does not trigger it)
+const IDLE_MS = 2500; // hides after this long without scrolling
+let lastY = window.scrollY;
+let downRun = 0;
+let hideTimer = 0;
+let suppress = false; // true while the page is scrolling to the top after a click
+let hovered = false;
+
+function setBackToTop(show: boolean): void {
+  if (backToTop) backToTop.dataset.show = String(show);
+}
+function armIdleHide(): void {
+  clearTimeout(hideTimer);
+  hideTimer = window.setTimeout(() => (hovered ? armIdleHide() : setBackToTop(false)), IDLE_MS);
+}
+
 function onScroll(): void {
   const y = window.scrollY;
   const max = document.documentElement.scrollHeight - window.innerHeight;
   progress?.style.setProperty("--p", String(max > 0 ? Math.min(y / max, 1) : 0));
   if (header) header.dataset.scrolled = String(y > 8);
-  if (backToTop) backToTop.dataset.show = String(y > 500);
+
+  const delta = y - lastY;
+  lastY = y;
+  if (y <= SHOW_AFTER) {
+    suppress = false;
+    downRun = 0;
+    setBackToTop(false);
+  } else if (delta < 0) {
+    downRun = 0; // scrolling up: hide it
+    setBackToTop(false);
+  } else if (delta > 0 && !suppress) {
+    downRun += delta;
+    if (downRun >= DOWN_DISTANCE) {
+      setBackToTop(true);
+      armIdleHide();
+    }
+  }
   ticking = false;
 }
 window.addEventListener(
@@ -146,7 +181,13 @@ window.addEventListener(
   { passive: true },
 );
 window.addEventListener("resize", onScroll, { passive: true });
-backToTop?.addEventListener("click", () => smoothScrollTo(0));
+backToTop?.addEventListener("click", () => {
+  suppress = true;
+  setBackToTop(false);
+  smoothScrollTo(0);
+});
+backToTop?.addEventListener("pointerenter", () => (hovered = true));
+backToTop?.addEventListener("pointerleave", () => (hovered = false));
 onScroll();
 
 // The Angkor watermark is hidden while the hero is on screen (home page only)
