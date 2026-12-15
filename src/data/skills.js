@@ -14,17 +14,32 @@
  */
 export const skillGroups = [
   {
+    id: "languages",
+    en: "Programming Languages",
+    km: "ភាសាសរសេរកូដ",
+    items: [
+      { name: "Java", icon: "java" },
+      { name: "Python", icon: "python" },
+      { name: "C", icon: "c" },
+      { name: "C++", icon: "cplusplus" },
+      { name: "C#", icon: "csharp" },
+      { name: "PHP", icon: "php" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "Dart", icon: "dart" },
+    ],
+  },
+  {
     id: "backend",
     en: "Backend",
     km: "Backend",
     items: [
-      { name: "Java", icon: "java" },
-      { name: "Spring Boot", icon: "spring" },
-      { name: "Python", icon: "python" },
+      { name: "Spring Boot", icon: "springboot" },
+      { name: "CakePHP", icon: "cakephp" },
+      { name: "Laravel", icon: "laravel" },
       { name: "FastAPI", icon: "fastapi" },
       { name: "Node.js", icon: "nodejs" },
       { name: "REST APIs", icon: "rest-api" },
-      { name: "PHP", icon: "php" },
     ],
   },
   {
@@ -33,6 +48,7 @@ export const skillGroups = [
     km: "មូលដ្ឋានទិន្នន័យ",
     items: [
       { name: "PostgreSQL", icon: "postgresql" },
+      { name: "MySQL", icon: "mysql" },
       { name: "SQL Server", icon: "microsoftsqlserver" },
       { name: "Prisma", icon: "prisma" },
     ],
@@ -44,9 +60,8 @@ export const skillGroups = [
     items: [
       { name: "HTML", icon: "html5" },
       { name: "CSS", icon: "css3" },
-      { name: "JavaScript", icon: "javascript" },
-      { name: "TypeScript", icon: "typescript" },
       { name: "React", icon: "react" },
+      { name: "Bootstrap", icon: "bootstrap" },
       { name: "Tailwind", icon: "tailwindcss" },
       { name: "Astro", icon: "astro" },
     ],
@@ -62,6 +77,9 @@ export const skillGroups = [
       { name: "Figma", icon: "figma" },
       { name: "VS Code", icon: "vscode" },
       { name: "Postman", icon: "postman" },
+      { name: "Vercel", icon: "vercel", mono: true },
+      { name: "Netlify", icon: "netlify" },
+      { name: "Render", icon: "render", mono: true },
     ],
   },
   {
@@ -69,17 +87,7 @@ export const skillGroups = [
     en: "Mobile",
     km: "កម្មវិធីទូរសព្ទ",
     items: [
-      { name: "Dart", icon: "dart" },
       { name: "Flutter", icon: "flutter" },
-    ],
-  },
-  {
-    id: "exploring",
-    en: "Exploring",
-    km: "កំពុងស្វែងយល់",
-    accent: "gold",
-    items: [
-      { name: "Vercel", icon: "vercel", mono: true },
     ],
   },
 ];
@@ -89,11 +97,11 @@ export const skillGroups = [
  * `ring` 0 = outer (slow), 1 = inner (fast). Angles are spread evenly per ring.
  */
 export const orbitSkills = [
-  { name: "Java", icon: "java", ring: 0 },
   { name: "PostgreSQL", icon: "postgresql", ring: 0 },
   { name: "Git", icon: "git", ring: 0 },
-  { name: "Spring Boot", icon: "spring", ring: 1 },
-  { name: "Docker", icon: "docker", ring: 1 },
+  { name: "Docker", icon: "docker", ring: 0 },
+  { name: "Java", icon: "java", ring: 1 },
+  { name: "Spring Boot", icon: "springboot", ring: 1 },
   // were in the orbit before; kept here in case they come back
   { name: "Python", icon: "python", ring: 1, show: false },
   { name: "Node.js", icon: "nodejs", ring: 1, show: false },

@@ -127,7 +127,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
         </div>
 
         <!-- Solar system -->
-        <div class="hero-in flex justify-center xl:justify-end" style="--i:2">
+        <div class="hero-in order-first flex justify-center lg:order-none xl:justify-end" style="--i:0">
           <div class="solar" aria-hidden="true">
             <!-- turning sphere of dots behind the photo (scripts/particle-sphere.ts) -->
             <canvas data-sphere class="particle-sphere"></canvas>
@@ -199,7 +199,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
           <StatsRow />
         </div>
 
-        <div class="reveal flex w-full shrink-0 justify-center md:w-5/12 md:justify-end">
+        <div class="reveal order-first flex w-full shrink-0 justify-center md:order-none md:w-5/12 md:justify-end">
           <div class="group relative w-full max-w-sm md:max-w-full">
             <img
               src="/assets/images/sopheak-dream-img.webp"
@@ -210,7 +210,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
               height="800"
               loading="lazy"
               decoding="async"
-              class="h-auto w-full rounded-2xl object-cover object-top shadow-xl ring-2 ring-primary/20 transition duration-300 group-hover:ring-4 group-hover:ring-primary/40"
+              class="h-auto w-full rounded-2xl object-cover object-top shadow-xl ring-2 ring-primary/20 transition duration-500 group-hover:ring-4 group-hover:ring-primary/40"
             />
             <div class="absolute -bottom-4 right-4 flex items-center gap-2.5 rounded-full border border-border bg-surface px-4 py-2 shadow-xl">
               <span class="text-sm font-semibold text-text-primary"><T en={photoBadge.en} km={photoBadge.km} /></span>

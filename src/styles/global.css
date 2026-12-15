@@ -201,24 +201,27 @@ html[lang="km"] :is(.chip, .text-[11px]) {
     border: 1px solid var(--border);
     border-radius: 1rem;
     box-shadow: var(--shadow);
-    transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.3s ease, border-color 0.3s ease;
+    transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.5s ease, border-color 0.5s ease;
   }
-  .card:hover {
-    translate: 0 -4px;
-    border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
-    box-shadow: var(--shadow-hover);
+  /* hover lift only where there is a real mouse; on touch screens a tap would leave the card "stuck" lifted */
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover {
+      translate: 0 -3px;
+      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+      box-shadow: var(--shadow-hover);
+    }
   }
 
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium transition-all duration-300 cursor-pointer;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium transition-all duration-500 ease-out cursor-pointer active:scale-[0.97];
   }
   .btn-primary {
-    @apply bg-primary text-on-primary hover:bg-primary-hover hover:-translate-y-0.5;
+    @apply bg-primary text-on-primary hover:bg-primary-hover hover:-translate-y-px;
     box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 28%, transparent);
   }
   .btn-outline {
-    @apply border-2 border-primary text-primary hover:bg-primary/10 hover:-translate-y-0.5;
+    @apply border-2 border-primary text-primary hover:bg-primary/10 hover:-translate-y-px;
   }
   .btn-muted {
     @apply bg-text-primary/5 text-text-muted cursor-not-allowed;
@@ -317,14 +320,25 @@ html[lang="km"] :is(.chip, .text-[11px]) {
 /* ---------- Solar system: everything scales from --size ---------- */
 .solar {
   --size: 230px;
-  --r-outer: calc(var(--size) * 0.58);
-  --r-inner: calc(var(--size) * 0.42);
+  --r-outer: calc(var(--size) * 0.66);
+  --r-inner: calc(var(--size) * 0.46);
   --p-outer: clamp(38px, calc(var(--size) * 0.125), 54px);
   --p-inner: clamp(32px, calc(var(--size) * 0.107), 46px);
   position: relative;
   width: var(--size);
   height: var(--size);
   flex-shrink: 0;
+}
+/* phones: a little smaller so the outer icons stay on screen (they sit outside the box) */
+@media (max-width: 639px) {
+  .solar { --size: 210px; --p-outer: 34px; --p-inner: 28px; --r-inner: calc(var(--size) * 0.48); }
+}
+/* the outer icons stick out of the box: keep that space free so they never touch the text next to it */
+@media (max-width: 1023px) {
+  .solar {
+    margin-block: calc(var(--size) * 0.16 + var(--p-outer) / 2);
+    margin-top: calc((var(--size) * 0.16 + var(--p-outer) / 2) * 0.4); /* the photo comes first on phones, the header is right above */
+  }
 }
 @media (min-width: 640px)  { .solar { --size: 290px; } }
 @media (min-width: 768px)  { .solar { --size: 360px; } }
@@ -372,10 +386,12 @@ html[lang="km"] :is(.chip, .text-[11px]) {
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.12);
   pointer-events: auto;
   transform: rotate(var(--a)) translateX(var(--rad));
-  transition: box-shadow 0.3s ease;
+  transition: box-shadow 0.5s ease;
 }
-.planet:hover {
-  box-shadow: 0 0 28px rgb(251 191 36 / 0.6), 0 6px 18px rgb(0 0 0 / 0.15);
+@media (hover: hover) and (pointer: fine) {
+  .planet:hover {
+    box-shadow: 0 0 22px rgb(251 191 36 / 0.5), 0 6px 18px rgb(0 0 0 / 0.15);
+  }
 }
 /* Counter-rotate so logos always stay upright while orbiting */
 .planet img {

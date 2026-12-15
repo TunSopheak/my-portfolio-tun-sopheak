@@ -8,7 +8,7 @@
 import { animate, inView, stagger } from "motion";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const spring = { type: "spring", stiffness: 200, damping: 18 } as const;
+const spring = { type: "spring", stiffness: 60, damping: 20 } as const; // soft, no bounce
 
 // ---------------------------------------------------------------
 // Reveal on scroll
@@ -51,7 +51,7 @@ function heroParallax(): void {
     // -1 … 1 from the centre of the hero
     const dx = (event.clientX - box.left) / box.width - 0.5;
     const dy = (event.clientY - box.top) / box.height - 0.5;
-    animate(solar, { x: dx * 24, y: dy * 24 }, spring);
+    animate(solar, { x: dx * 14, y: dy * 14 }, spring);
   });
   hero.addEventListener("pointerleave", () => animate(solar, { x: 0, y: 0 }, spring));
 }

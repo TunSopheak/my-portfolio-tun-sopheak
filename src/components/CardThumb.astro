@@ -28,7 +28,7 @@ const { src, alt, altKm, eager = false, badge = false } = Astro.props;
     height="400"
     loading={eager ? "eager" : "lazy"}
     decoding="async"
-    class="relative h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+    class="relative h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
     onerror="this.remove()"
   />
   {badge && (
