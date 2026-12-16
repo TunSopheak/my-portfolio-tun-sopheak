@@ -60,11 +60,6 @@ document.addEventListener("click", (event) => {
 // ---------------------------------------------------------------
 document.addEventListener("click", (event) => {
   if (!(event.target as Element).closest("[data-theme-toggle]")) return;
-  // fade colours for a moment instead of snapping (skipped for reduced motion)
-  if (!reduceMotion) {
-    root.classList.add("theme-anim");
-    window.setTimeout(() => root.classList.remove("theme-anim"), 400);
-  }
   const dark = root.classList.toggle("dark");
   store.set("theme", dark ? "dark" : "light");
 });

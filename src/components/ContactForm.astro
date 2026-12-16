@@ -76,7 +76,8 @@ const fields = [
 <div id="toast-region" class="pointer-events-none fixed right-4 top-20 z-[70] flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2" role="status" aria-live="polite"></div>
 
 <script>
-  import emailjs from "@emailjs/browser";
+  // loaded on demand: starts downloading when the visitor first touches the form
+  const loadEmailjs = () => import("@emailjs/browser").then((m) => m.default);
   import { getLang } from "../scripts/ui";
 
   const MESSAGES = {
@@ -131,6 +132,7 @@ const fields = [
     button?.querySelector("[data-send-icon]")?.classList.toggle("hidden", on);
   }
 
+  form?.addEventListener("focusin", () => void loadEmailjs(), { once: true });
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!button || !label) return;
@@ -163,6 +165,7 @@ const fields = [
     setSpinner(true);
 
     try {
+      const emailjs = await loadEmailjs();
       await emailjs.send(
         serviceId,
         templateId,
