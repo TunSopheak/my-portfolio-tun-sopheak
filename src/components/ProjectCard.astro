@@ -30,7 +30,7 @@ const tags = allTags ? project.tags : project.tags.slice(0, 3);
       <p class="mt-1 text-sm font-medium text-primary">{project.year}</p>
     </div>
 
-    <p class="text-justify [text-justify:inter-character] flex-1 text-sm leading-relaxed text-text-secondary">
+    <p class="body-justify flex-1 text-sm leading-relaxed text-text-secondary">
       <T en={project.description} km={km.description} />
     </p>
 
@@ -38,21 +38,23 @@ const tags = allTags ? project.tags : project.tags.slice(0, 3);
       {tags.map((tag) => <span class="chip">{tag}</span>)}
     </div>
 
-    <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 pt-3">
+    <div class="mt-2 flex items-center justify-center gap-3 pt-3">
       {comingSoon ? (
-        <span class="btn btn-muted"><T en="Coming Soon" km="ឆាប់ៗនេះ" /></span>
+        <span class="btn btn-muted !px-7 !py-3"><T en="Coming Soon" km="ឆាប់ៗនេះ" /></span>
       ) : (
-        <a href={`/projects/${project.id}`} class="btn btn-primary group/btn">
+        <a href={`/projects/${project.id}`} class="btn btn-primary group/btn !px-7 !py-3">
           <T en="View Details" km="មើលលម្អិត" />
-          <Icon name="arrow" class="h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
+          <Icon name="arrow" class="h-5 w-5 transition-transform group-hover/btn:translate-x-1" />
         </a>
       )}
       {project.github && (
-        <a href={project.github} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm text-text-muted transition hover:text-primary">GitHub</a>
+        <a href={project.github} target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="GitHub" title="GitHub">
+          <Icon name="github" class="h-5 w-5" />
+        </a>
       )}
       {project.liveDemo && !comingSoon && (
-        <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm text-text-muted transition hover:text-primary">
-          <T en="Live Demo" km="សាកល្បងផ្ទាល់" />
+        <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="Live Demo" data-aria-en="Live Demo" data-aria-km="សាកល្បងផ្ទាល់" title="Live Demo">
+          <Icon name="external" class="h-5 w-5" />
         </a>
       )}
     </div>

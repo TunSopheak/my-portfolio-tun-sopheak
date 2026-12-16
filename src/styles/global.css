@@ -223,6 +223,21 @@ html[lang="km"] :is(.chip, .text-[11px]) {
   .btn-outline {
     @apply border-2 border-primary text-primary hover:bg-primary/10 hover:-translate-y-px;
   }
+  /* English: justify between words (hyphenate to avoid wide gaps).
+     Khmer has no spaces, so it spreads between characters instead. */
+  .body-justify {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+  }
+  html[lang="km"] .body-justify {
+    text-justify: inter-character;
+    hyphens: manual;
+  }
+
+  .btn-icon {
+    @apply grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border text-text-secondary transition hover:-translate-y-px hover:border-primary hover:bg-primary/10 hover:text-primary;
+  }
   .btn-muted {
     @apply bg-text-primary/5 text-text-muted cursor-not-allowed;
   }

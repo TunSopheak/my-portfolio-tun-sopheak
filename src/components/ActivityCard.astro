@@ -22,7 +22,7 @@ const km = activity.km ?? {};
       <p class="mt-1 text-sm font-medium text-primary">{activity.year}</p>
     </div>
 
-    <p class="text-justify [text-justify:inter-character] flex-1 text-sm leading-relaxed text-text-secondary">
+    <p class="body-justify flex-1 text-sm leading-relaxed text-text-secondary">
       <T en={activity.description} km={km.description} />
     </p>
 
@@ -32,10 +32,10 @@ const km = activity.km ?? {};
       ))}
     </div>
 
-    <div class="mt-2 pt-3">
-      <a href={`/activities/${activity.id}`} class="btn btn-primary group/btn">
+    <div class="mt-2 flex justify-center pt-3">
+      <a href={`/activities/${activity.id}`} class="btn btn-primary group/btn !px-7 !py-3">
         <T en="View Details" km="មើលលម្អិត" />
-        <Icon name="arrow" class="h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
+        <Icon name="arrow" class="h-5 w-5 transition-transform group-hover/btn:translate-x-1" />
       </a>
     </div>
   </div>
