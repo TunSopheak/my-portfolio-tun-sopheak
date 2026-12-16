@@ -10,40 +10,44 @@ export const projects = [
   {
     id: "julnow",
     status: "coming-soon",
-    title: "Julnow - E-commerce Platform",
+    show: true,
+    title: "JulNow - Rental Marketplace",
     description:
-      "A mobile-first e-commerce platform built with Flutter, currently in active development. The goal is to provide a seamless shopping experience with a clean, intuitive UI and secure backend integration.",
+      "A rental marketplace app for Cambodia, covering Rental, Stay and Travel. Built with Flutter and a Spring Boot backend, and currently in active development.",
     year: "2026",
     type: "Mobile App (In Development)",
-    image: "/assets/images/projects/julnow.jpg",
-    tags: ["Flutter", "Dart", "Firebase", "REST APIs"],
+    image: "/assets/images/projects/julnow.png",
+    tags: ["Flutter", "Dart", "Spring Boot", "PostgreSQL", "Figma"],
     github: null,
     liveDemo: null,
     overview:
-      "A comprehensive mobile application built from the ground up using Flutter. This project focuses on mobile-first user experience, real-time data synchronization, and cross-platform performance.",
+      "A team project where owners list their properties and services, and tenants find and book them in one app. It covers UX/UI design in Figma, a Flutter mobile app, a Spring Boot backend API, and an Admin Web for managing the platform.",
     features: [
-      "User authentication and profile management",
-      "Real-time product catalog and search",
-      "Shopping cart and order tracking",
-      "Secure payment integration and checkout flow",
+      "Three categories: Rental, Stay and Travel",
+      "Separate experiences for Owners and Tenants",
+      "Listing search and booking",
+      "Monthly subscription plans for owners",
+      "Admin web dashboard to manage users and listings",
     ],
     km: {
-      title: "Julnow - វេទិកាលក់ទំនិញអនឡាញ",
+      title: "JulNow - ទីផ្សារជួលក្នុងស្រុក",
       description:
-        "វេទិកាលក់ទំនិញអនឡាញសម្រាប់ទូរសព្ទដៃ សាងសង់ដោយ Flutter ហើយកំពុងស្ថិតក្នុងដំណាក់កាលអភិវឌ្ឍ។ គោលដៅគឺផ្តល់បទពិសោធន៍ទិញទំនិញដ៏រលូន ជាមួយចំណុចប្រទាក់ (UI) ស្អាត ងាយប្រើ និងការតភ្ជាប់ទៅ Backend ដែលមានសុវត្ថិភាព។",
+        "កម្មវិធីទូរសព្ទសម្រាប់ជួល ស្នាក់នៅ និងធ្វើដំណើរ សាងសង់ដោយ Flutter និង Spring Boot ហើយកំពុងអភិវឌ្ឍ។",
       type: "កម្មវិធីទូរសព្ទ (កំពុងអភិវឌ្ឍ)",
       overview:
-        "កម្មវិធីទូរសព្ទពេញលេញ ដែលសាងសង់ពីដំបូងដោយប្រើ Flutter។ គម្រោងនេះផ្តោតលើបទពិសោធន៍អ្នកប្រើសម្រាប់ទូរសព្ទជាចម្បង ការធ្វើសមកាលកម្មទិន្នន័យតាមពេលវេលាជាក់ស្តែង និងដំណើរការបានល្អលើគ្រប់ប្រព័ន្ធប្រតិបត្តិការ។",
+        "គម្រោងក្រុម ដែលម្ចាស់អាចដាក់ផ្សាយទ្រព្យ ឬសេវាកម្ម ហើយអ្នកជួលអាចស្វែងរក និងកក់បាននៅក្នុងកម្មវិធីតែមួយ។ គម្រោងនេះមានការរចនា UX/UI ក្នុង Figma កម្មវិធីទូរសព្ទ Flutter ប្រព័ន្ធ Backend API ដោយ Spring Boot និង Admin Web សម្រាប់គ្រប់គ្រងប្រព័ន្ធ។",
       features: [
-        "ការចូលគណនី និងការគ្រប់គ្រងប្រវត្តិរូបអ្នកប្រើ",
-        "បញ្ជីផលិតផល និងការស្វែងរកភ្លាមៗ",
-        "កន្ត្រកទំនិញ និងការតាមដានការបញ្ជាទិញ",
-        "ការទូទាត់ប្រាក់ដោយសុវត្ថិភាព និងដំណើរការបញ្ចប់ការបញ្ជាទិញ (Checkout)",
+        "បីប្រភេទ៖ Rental, Stay និង Travel",
+        "ផ្ទាំងដាច់ដោយឡែកសម្រាប់ម្ចាស់ និងអ្នកជួល",
+        "ស្វែងរកបញ្ជី និងកក់",
+        "ផែនការជាវប្រចាំខែសម្រាប់ម្ចាស់",
+        "ផ្ទាំងគ្រប់គ្រង (Admin Web) សម្រាប់គ្រប់គ្រងអ្នកប្រើ និងបញ្ជី",
       ],
     },
   },
   {
     id: "portfolio",
+    show: true,
     title: "Personal Developer Portfolio",
     description:
       "A modern, fully responsive bilingual (English / Khmer) portfolio built with Astro and Tailwind CSS. Features dynamic project routing, an EmailJS contact form, dark/light mode, and a clean, modern design.",
@@ -82,6 +86,7 @@ export const projects = [
   },
   {
     id: "smart-classroom",
+    show: true,
     title: "Smart Classroom with AI Monitoring",
     description:
       "A smart classroom MVP with student management, attendance tracking, reporting, AI monitoring, face recognition, and a web dashboard.",
@@ -116,6 +121,7 @@ export const projects = [
   },
   {
     id: "phsar-khmer",
+    show: true,
     title: "PhsarKhmer E-Commerce Web App",
     description:
       "A responsive Cambodian e-commerce interface featuring product browsing, categories, promotions, search, cart functionality, and authentication UI prototypes.",
@@ -150,6 +156,7 @@ export const projects = [
   },
   {
     id: "kick",
+    show: true,
     title: "Kick Footwear Store",
     description:
       "A responsive multi-page football footwear storefront with product collections, brands, product details, cart, sign-in, and contact pages.",

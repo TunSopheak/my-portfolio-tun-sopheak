@@ -8,6 +8,7 @@
 export const activities = [
   {
     id: "student-council-president-2023",
+    show: true,
     title: "President of the Student Council at Svay Leu High School",
     description:
       "Served as President of the Student Council at Svay Leu High School, representing students, coordinating with student representatives and teachers, and supporting school activities through leadership, teamwork, and active student participation.",

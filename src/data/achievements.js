@@ -7,10 +7,10 @@ import { FILE_IDS, getDrivePdfUrl } from '../config/assets';
  * @type {Achievement[]}
  */
 export const achievements = [
-  // Hidden by the owner (was commented out). Set show: true to put it back on the site.
+  // Set show: true to put it on the site.
   {
     id: "childs-dream-scholarship",
-    show: false,
+    show: true,
     title: "Full Scholarship – Child's Dream Cambodia",
     description:
       "Awarded a full 4-year scholarship to pursue a Bachelor of Science in Computer Science at the Royal University of Phnom Penh (RUPP), funded by Child's Dream Cambodia Organisation.",
@@ -29,7 +29,7 @@ export const achievements = [
   },
   {
     id: "video-competition-2024",
-    show: false,
+    show: true,
     title: "Video Competition Award",
     description:
       "Recognized for outstanding participation in a video competition, demonstrating creativity, technical skills, and storytelling ability.",
@@ -48,6 +48,7 @@ export const achievements = [
   },
   {
     id: "student-council-president-2023",
+    show: true,
     title: "President of Student Council – '3 Good' Movement",
     description:
       "Served as President of the Student Council at Svay Leu High School, successfully implementing the '3 Good' Movement (Good Child, Good Student, Good Friend) annual competition for children.",
