@@ -118,9 +118,9 @@ const heroSocials = visible(socials).filter((s) => s.featured);
                 aria-label={s.label}
                 data-aria-en={s.label}
                 data-aria-km={s.labelKm ?? s.label}
-                class="grid h-11 w-11 place-items-center rounded-full text-text-secondary transition hover:bg-primary/10 hover:text-primary"
+                class="grid h-12 w-12 place-items-center rounded-xl border border-border bg-surface text-text-secondary transition hover:-translate-y-0.5 hover:border-primary hover:bg-primary/10 hover:text-primary"
               >
-                <Icon name={s.icon} class="h-6 w-6" />
+                <Icon name={s.icon} class="h-5 w-5" />
               </a>
             ))}
           </div>
@@ -214,9 +214,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
             />
             <div class="absolute -bottom-4 right-4 flex items-center gap-2.5 rounded-full border border-border bg-surface px-4 py-2 shadow-xl">
               <span class="text-sm font-semibold text-text-primary"><T en={photoBadge.en} km={photoBadge.km} /></span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="animate-pulse text-yellow-500" aria-hidden="true">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
-              </svg>
+              <Icon name="star" class="h-4 w-4 animate-pulse fill-yellow-500 text-yellow-500" />
             </div>
           </div>
         </div>
