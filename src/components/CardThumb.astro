@@ -1,11 +1,8 @@
 ---
-// 16:10 thumbnail used by every card. A placeholder icon sits behind the image,
-// so if the file is missing the image removes itself and the placeholder shows.
 import Icon from "./Icon.astro";
 interface Props {
   src: string;
   alt: string;
-  /** Khmer alt text; falls back to `alt` */
   altKm?: string;
   eager?: boolean;
   /** Set true and pass <span slot="badge"> to overlay a label in the top-right corner. */

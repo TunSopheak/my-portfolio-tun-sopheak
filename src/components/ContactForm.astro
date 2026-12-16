@@ -2,7 +2,6 @@
 import T from "./T.astro";
 import Icon from "./Icon.astro";
 
-// Field list drives the markup, so adding a field is a one-line change.
 const fields = [
   { id: "name", type: "text", icon: "user", en: "Your Name", km: "ឈ្មោះរបស់អ្នក", autocomplete: "name" },
   { id: "email", type: "email", icon: "mail", en: "Email Address", km: "អាសយដ្ឋានអ៊ីមែល", autocomplete: "email" },
@@ -13,7 +12,7 @@ const fields = [
 <form id="contact-form" class="card space-y-4 p-6 md:p-8" novalidate>
   <div class="mb-2">
     <h3 class="text-2xl font-bold text-text-primary md:text-3xl">
-      <T en="Send a" km="ផ្ញើ" /> <span class="text-primary"><T en="Message" km="សារមួយ" /></span>
+      <T en="Send " km="ផ្ញើ" /><span class="text-primary"><T en="Your Message" km="សាររបស់អ្នក" /></span>
     </h3>
     <p class="mt-1 text-sm text-text-muted">
       <T en="Fill out the form below and I'll respond as soon as possible." km="សូមបំពេញទម្រង់ខាងក្រោម ខ្ញុំនឹងឆ្លើយតបជូនឱ្យបានឆាប់បំផុត។" />
@@ -21,6 +20,7 @@ const fields = [
   </div>
 
   {fields.map((f) => (
+    <div>
     <div class="group relative">
       <label for={f.id} class="sr-only"><T en={f.en} km={f.km} /></label>
       <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary">
@@ -39,8 +39,11 @@ const fields = [
         class="field"
       />
     </div>
+    <p data-error-for={f.id} class="mt-1.5 hidden pl-1 text-sm text-red-400" role="alert"></p>
+    </div>
   ))}
 
+  <div>
   <div class="group relative">
     <label for="message" class="sr-only"><T en="Your Message" km="សាររបស់អ្នក" /></label>
     <span class="pointer-events-none absolute left-4 top-4 text-text-muted group-focus-within:text-primary"><Icon name="chat" class="h-5 w-5" /></span>
@@ -55,6 +58,8 @@ const fields = [
       data-ph-km="សាររបស់អ្នក"
       class="field resize-none"
     ></textarea>
+  </div>
+  <p data-error-for="message" class="mt-1.5 hidden pl-1 text-sm text-red-400" role="alert"></p>
   </div>
 
   <!-- Honeypot: invisible to people, bots fill it in. Real submissions leave it empty. -->
@@ -82,12 +87,13 @@ const fields = [
 
   const MESSAGES = {
     sending: { en: "Sending…", km: "កំពុងផ្ញើ…" },
-    okTitle: { en: "Message sent!", km: "បានផ្ញើសារហើយ!" },
-    okBody: { en: "Thank you for reaching out. I'll get back to you soon.", km: "អរគុណដែលបានទាក់ទងមក។ ខ្ញុំនឹងឆ្លើយតបទៅអ្នកវិញក្នុងពេលឆាប់ៗនេះ។" },
-    failTitle: { en: "Couldn't send", km: "មិនអាចផ្ញើបានទេ" },
+    okTitle: { en: "Yay! Your message has been sent!", km: "ជយោ! អ្នកបានផ្ញើសាររួចរាល់ហើយ!" },
+    okBody: { en: "Thank you {name} for reaching out. I'll get back to you soon.", km: "អរគុណ {name} ដែលបានទាក់ទងមក។ ខ្ញុំនឹងឆ្លើយតបទៅអ្នកវិញក្នុងពេលឆាប់ៗនេះ។" },
+    failTitle: { en: "Oops! Couldn't send", km: "អូ៎! មិនអាចផ្ញើបានទេ" },
     failBody: { en: "Please check your connection and try again.", km: "សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិតរបស់អ្នក រួចព្យាយាមម្តងទៀត។" },
     rejected: { en: "The email service refused the message. Please email me directly.", km: "សេវាផ្ញើអ៊ីមែលបានបដិសេធសារនេះ។ សូមផ្ញើអ៊ីមែលមកខ្ញុំដោយផ្ទាល់។" },
-    invalid: { en: "Please fill in every field with a valid email.", km: "សូមបំពេញគ្រប់ប្រអប់ ហើយប្រើអាសយដ្ឋានអ៊ីមែលដែលត្រឹមត្រូវ។" },
+    required: { en: "This field is required!", km: "សូមបំពេញប្រអប់នេះ!" },
+    badEmail: { en: "Enter a valid email!", km: "សូមបញ្ចូលអ៊ីមែលឱ្យត្រឹមត្រូវ!" },
     notConfigured: { en: "The contact form isn't set up yet. Please email me directly.", km: "ទម្រង់ទំនាក់ទំនងមិនទាន់អាចប្រើបានទេ។ សូមផ្ញើអ៊ីមែលមកខ្ញុំដោយផ្ទាល់។" },
   } as const;
   const t = (key: keyof typeof MESSAGES): string => MESSAGES[key][getLang()];
@@ -132,6 +138,38 @@ const fields = [
     button?.querySelector("[data-send-icon]")?.classList.toggle("hidden", on);
   }
 
+  // real address needs name@domain.tld (the browser alone accepts "a@b")
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/;
+  const fieldsEls = () => Array.from(form?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input[required], textarea[required]") ?? []);
+
+  /** Show or clear the inline message under a field. Returns true when valid. */
+  function validateField(el: HTMLInputElement | HTMLTextAreaElement): boolean {
+    const value = el.value.trim();
+    let error: "required" | "badEmail" | null = null;
+    if (!value) error = "required";
+    else if (el.type === "email" && !EMAIL_RE.test(value)) error = "badEmail";
+    const msg = form?.querySelector<HTMLElement>(`[data-error-for="${el.id}"]`);
+    if (msg) {
+      msg.textContent = error ? t(error) : "";
+      msg.classList.toggle("hidden", !error);
+    }
+    el.setAttribute("aria-invalid", error ? "true" : "false");
+    el.classList.toggle("!border-red-400", !!error);
+    return !error;
+  }
+  function validateAll(): boolean {
+    return fieldsEls().map(validateField).every(Boolean);
+  }
+  // clear the error as soon as the visitor fixes it
+  form?.addEventListener("input", (e) => {
+    const el = e.target as HTMLInputElement;
+    if (el.getAttribute?.("aria-invalid") === "true") validateField(el);
+  });
+  form?.addEventListener("focusout", (e) => {
+    const el = e.target as HTMLInputElement;
+    if (el.matches?.("input[required], textarea[required]") && el.value) validateField(el);
+  });
+
   form?.addEventListener("focusin", () => void loadEmailjs(), { once: true });
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -143,9 +181,8 @@ const fields = [
       form.reset();
       return;
     }
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      showToast(t("failTitle"), t("invalid"), false);
+    if (!validateAll()) {
+      form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
       return;
     }
 
@@ -177,7 +214,8 @@ const fields = [
         },
         { publicKey },
       );
-      showToast(t("okTitle"), t("okBody"), true);
+      const senderName = String(data.get("name") ?? "").trim();
+      showToast(t("okTitle"), t("okBody").replace("{name}", senderName), true);
       form.reset();
     } catch (error) {
       // EmailJS answers with { status, text }; no status means the request never arrived
