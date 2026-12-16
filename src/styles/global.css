@@ -349,6 +349,23 @@ html[lang="km"] :is(.chip, .text-[11px]) {
 @media (min-width: 1024px) { .solar { --size: 340px; } }
 @media (min-width: 1280px) { .solar { --size: 430px; } }
 
+/* Activity cards: perspective on the outer box, the card tilts inside it (scripts/tilt.ts) */
+.activity-perspective {
+  perspective: 1000px;
+}
+.activity-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.activity-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+}
+/* the page behind an open dialog does not scroll */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
 /* Sphere of dots: bigger than the solar system, under the orbit (z 10) and the photo (z 20) */
 .particle-sphere {
   position: absolute;

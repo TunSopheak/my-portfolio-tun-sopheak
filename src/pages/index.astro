@@ -342,14 +342,8 @@ const heroSocials = visible(socials).filter((s) => s.featured);
         subEn="Leadership, volunteering, and community involvement"
         subKm="ភាពជាអ្នកដឹកនាំ ការងារស្ម័គ្រចិត្ត និងការចូលរួមក្នុងសហគមន៍"
       />
-      <div class="card-grid">
-        {shownActivities.slice(0, 3).map((activity) => <ActivityCard activity={activity} />)}
-      </div>
-      <div class="mt-12 text-center">
-        <a href="/activities/" class="btn btn-primary group/btn !px-7 !py-3">
-          <T en="View All Activities" km="មើលទាំងអស់" />
-          <Icon name="arrow" class="h-5 w-5 transition-transform group-hover/btn:translate-x-1" />
-        </a>
+      <div class="flex flex-wrap justify-center gap-8">
+        {shownActivities.map((activity) => <ActivityCard activity={activity} />)}
       </div>
     </div>
   </section>
@@ -441,6 +435,8 @@ const heroSocials = visible(socials).filter((s) => s.featured);
 <script>
   import { getLang } from "../scripts/ui";
   import "../scripts/particle-sphere";
+  import "../scripts/tilt";
+  import "../scripts/activity-dialog";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

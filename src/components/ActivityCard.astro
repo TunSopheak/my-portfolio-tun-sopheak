@@ -1,7 +1,9 @@
 ---
+// The card shows the whole photo with a short caption. Clicking it opens a <dialog>
+// (photo on the left, full text on the right). The behaviour is in src/scripts/activity-dialog.ts,
+// the 3D tilt is in src/scripts/tilt.ts.
 import T from "./T.astro";
 import Icon from "./Icon.astro";
-import CardThumb from "./CardThumb.astro";
 import type { Activity } from "../data/types";
 
 interface Props {
@@ -11,32 +13,91 @@ const { activity } = Astro.props;
 const km = activity.km ?? {};
 ---
 
-<article class="card group reveal flex flex-col overflow-hidden">
-  <CardThumb src={activity.image} alt={activity.title} altKm={km.title} />
+<!-- outer box: scroll reveal + perspective. inner card: the tilt. (Two boxes, because both animate transform.) -->
+<div class="reveal activity-perspective w-full sm:w-[22rem]" data-activity>
+  <article
+    data-tilt
+    data-card
+    role="button"
+    tabindex="0"
+    aria-haspopup="dialog"
+    class="activity-card group relative isolate flex aspect-[4/5] cursor-pointer flex-col justify-end overflow-hidden rounded-3xl border border-border bg-neutral-900 text-white shadow-xl"
+  >
+    <img
+      data-thumb
+      src={activity.image}
+      alt={activity.title}
+      data-alt-en={activity.title}
+      data-alt-km={km.title ?? activity.title}
+      width="640"
+      height="800"
+      loading="lazy"
+      decoding="async"
+      class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+      onerror="this.remove()"
+    />
+    <!-- only the bottom is darkened: the photo stays clear -->
+    <div class="absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-gradient-to-t from-black/85 to-transparent"></div>
 
-  <div class="flex flex-1 flex-col gap-3 p-5">
-    <div>
-      <h3 class="text-xl font-bold leading-tight text-text-primary">
+    <div class="space-y-2 p-5">
+      <span class="inline-block rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur">
+        {activity.year}
+      </span>
+      <h3 class="text-lg font-bold leading-snug">
         <T en={activity.title} km={km.title} />
       </h3>
-      <p class="mt-1 text-sm font-medium text-primary">{activity.year}</p>
+      <p class="flex items-center gap-1.5 text-sm font-medium text-amber-200">
+        <T en="Tap to read more" km="ចុចដើម្បីអានបន្ថែម" />
+        <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+      </p>
     </div>
+  </article>
 
-    <p class="body-justify flex-1 text-sm leading-relaxed text-text-secondary">
-      <T en={activity.description} km={km.description} />
-    </p>
+  <!-- sibling of the card (not inside it), so clicks and tilt in here never touch the card -->
+  <dialog data-dialog class="activity-dialog m-auto w-[min(68rem,94vw)] overflow-hidden rounded-2xl border border-border bg-surface p-0 text-text-primary shadow-2xl">
+    <div class="relative grid max-h-[92vh] overflow-y-auto md:grid-cols-[1.25fr_1fr]">
+      <!-- left: the full photo on a soft glow made from the same photo (so no black bars) -->
+      <div class="relative grid place-items-center overflow-hidden bg-soft-bg p-4 md:p-8">
+        <img src={activity.image} alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-125 object-cover opacity-30 blur-3xl" onerror="this.remove()" />
+        <img
+          data-dialog-photo
+          src={activity.image}
+          alt={activity.title}
+          data-alt-en={activity.title}
+          data-alt-km={km.title ?? activity.title}
+          class="relative h-auto max-h-[55vh] w-auto max-w-full rounded-2xl shadow-lg ring-1 ring-border md:max-h-[80vh]"
+          onerror="this.remove()"
+        />
+      </div>
 
-    <div class="flex flex-wrap gap-2">
-      {activity.tags.slice(0, 3).map((tag, i) => (
-        <span class="chip"><T en={tag} km={km.tags?.[i]} /></span>
-      ))}
+      <!-- right: text. Every direct child fades in one after the other (activity-dialog.ts) -->
+      <div data-dialog-text class="flex flex-col gap-5 p-6 md:p-10">
+        <p class="text-sm font-medium text-primary">
+          {activity.year} · <T en={activity.type} km={km.type} />
+        </p>
+        <h3 class="text-2xl font-bold leading-snug text-text-primary md:text-3xl">
+          <T en={activity.title} km={km.title} />
+        </h3>
+                <p class="body-justify text-sm leading-relaxed text-text-secondary md:text-base">
+          <T en={activity.description} km={km.description} />
+        </p>
+        <div class="flex flex-wrap gap-2">
+          {activity.tags.map((tag, i) => (
+            <span class="chip">
+              <T en={tag} km={km.tags?.[i]} />
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <button
+        type="button"
+        data-close
+        aria-label="Close"
+        class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-border bg-surface/90 text-text-secondary transition hover:border-primary hover:text-primary"
+      >
+        <Icon name="close" class="h-5 w-5" />
+      </button>
     </div>
-
-    <div class="mt-2 flex justify-center pt-3">
-      <a href={`/activities/${activity.id}`} class="btn btn-primary group/btn !px-7 !py-3">
-        <T en="View Details" km="មើលលម្អិត" />
-        <Icon name="arrow" class="h-5 w-5 transition-transform group-hover/btn:translate-x-1" />
-      </a>
-    </div>
-  </div>
-</article>
+  </dialog>
+</div>
