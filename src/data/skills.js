@@ -72,7 +72,7 @@ export const skillGroups = [
     km: "ឧបករណ៍",
     items: [
       { name: "Git", icon: "git" },
-      { name: "Docker", icon: "docker" },
+      { name: "Docker", icon: "docker-v2" },
       { name: "GitHub", icon: "github", mono: true },
       { name: "Figma", icon: "figma" },
       { name: "VS Code", icon: "vscode" },
@@ -99,7 +99,7 @@ export const skillGroups = [
 export const orbitSkills = [
   { name: "PostgreSQL", icon: "postgresql", ring: 0 },
   { name: "Git", icon: "git", ring: 0 },
-  { name: "Docker", icon: "docker", ring: 0 },
+  { name: "Docker", icon: "docker-v2", ring: 0 },
   { name: "Java", icon: "java", ring: 1 },
   { name: "Spring Boot", icon: "springboot", ring: 1 },
   // were in the orbit before; kept here in case they come back
