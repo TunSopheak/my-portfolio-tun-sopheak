@@ -188,7 +188,7 @@ html[lang="km"] .hero-text > div:nth-of-type(3) { margin-top: 1.5rem; }
   --gray: 1;
   --outline: #fff;
   position: absolute;
-  bottom: calc(100% - 3.5rem);
+  bottom: calc(100% - 4.5rem);
   width: 7rem;
   height: auto;
   filter: grayscale(var(--gray)) contrast(1.05)
@@ -217,10 +217,10 @@ html[lang="km"] .hero-text > div:nth-of-type(3) { margin-top: 1.5rem; }
 html[lang="en"] .hero-figure { left: 1rem; }
 html[lang="km"] .hero-figure { right: 1rem; }
 @media (max-width: 1023px) {
-  .hero-text { margin-top: 4.5rem; }
+  .hero-text { margin-top: 5rem; }
   /* stands in front of the card; solid over the card border, fades only below it */
   .hero-figure {
-    bottom: calc(100% - 3.5rem);
+    bottom: calc(100% - 4.5rem);
     -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
     mask-image: linear-gradient(to bottom, #000 82%, transparent);
   }
