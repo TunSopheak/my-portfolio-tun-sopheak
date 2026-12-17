@@ -68,7 +68,17 @@ const heroSocials = visible(socials).filter((s) => s.featured);
     <div class="container-x relative">
       <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <!-- Text -->
-        <div class="hero-in rounded-2xl border border-border bg-surface/80 p-6 text-center shadow-lg backdrop-blur-md md:p-8 lg:text-left" style="--i:0">
+        <div class="hero-text hero-in rounded-2xl border border-border bg-surface/80 p-6 text-center shadow-lg backdrop-blur-md md:p-8 lg:text-left" style="--i:0">
+          <img
+            src="/assets/images/sopheak-cutout.webp"
+            alt=""
+            width="416"
+            height="773"
+            loading="lazy"
+            decoding="async"
+            draggable="false"
+            class="hero-figure"
+          />
           <div class="mb-5 flex justify-center lg:justify-center">
             <span class="inline-flex items-center gap-2 rounded-full border border-green-400/50 bg-green-500/10 px-4 py-1.5 text-sm font-medium text-green-700 dark:text-green-300">
               <span class="h-2.5 w-2.5 animate-pulse rounded-full bg-green-500"></span>
@@ -430,6 +440,11 @@ const heroSocials = visible(socials).filter((s) => s.featured);
   import "../scripts/activity-dialog";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Touch screens have no hover: tap the photo to switch between grey and colour
+  document.querySelector(".hero-figure")?.addEventListener("click", (e) => {
+    (e.currentTarget as HTMLElement).classList.toggle("is-color");
+  });
 
   // Typewriter (restarts when the language changes)
   const ROLES = {

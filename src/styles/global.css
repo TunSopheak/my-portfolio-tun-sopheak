@@ -171,6 +171,68 @@ html[lang="km"] :is(.tracking-wide, .tracking-wider) {
 html[lang="km"] :is(.chip, .text-\[11px\]) {
   font-size: 0.75rem;
 }
+/* Khmer text is taller, so the hero card gets tighter spacing to keep its height */
+html[lang="km"] .hero-text h1 { line-height: 1.3; font-size: clamp(2.25rem, 4.6vw, 3.75rem); }
+html[lang="km"] .hero-text > p:nth-of-type(1) { line-height: 1.5; }
+html[lang="km"] .hero-text > p:nth-of-type(2) { line-height: 1.4; min-height: 0; }
+html[lang="km"] .hero-text > p:nth-of-type(3) { line-height: 1.7; font-size: 1rem; }
+html[lang="km"] .hero-text > p:nth-of-type(4) { line-height: 1.5; margin-top: 0.75rem; }
+html[lang="km"] .hero-text > div:nth-of-type(2) { margin-top: 1.5rem; }
+html[lang="km"] .hero-text > div:nth-of-type(3) { margin-top: 1.5rem; }
+
+/* Cut-out photo on the hero card, with a white sticker outline.
+   Phones: standing on the top edge of the card. Wide screens: English outside the left edge,
+   Khmer inside the card beside the name. */
+.hero-text { position: relative; }
+.hero-figure {
+  --gray: 1;
+  --outline: #fff;
+  position: absolute;
+  bottom: calc(100% - 3.5rem);
+  width: 7rem;
+  height: auto;
+  filter: grayscale(var(--gray)) contrast(1.05)
+    drop-shadow(1px 0 0 var(--outline)) drop-shadow(-1px 0 0 var(--outline))
+    drop-shadow(0 1px 0 var(--outline)) drop-shadow(0 -1px 0 var(--outline));
+  -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent);
+  mask-image: linear-gradient(to bottom, #000 68%, transparent);
+  transition: filter 0.5s ease, transform 0.5s ease;
+}
+/* text always stays on top of the photo */
+.hero-text > *:not(.hero-figure) { position: relative; z-index: 1; }
+.hero-figure:hover,
+.hero-figure.is-color {
+  --gray: 0;
+  transform: translateY(-4px);
+}
+html[lang="en"] .hero-figure { left: 1rem; }
+html[lang="km"] .hero-figure { right: 1rem; }
+@media (max-width: 1023px) {
+  .hero-text { margin-top: 6rem; }
+}
+@media (min-width: 1024px) {
+  html[lang="km"] .hero-figure {
+    top: 3.5rem;
+    bottom: auto;
+    right: 1rem;
+    width: 11rem;
+    z-index: 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 92%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 92%);
+  }
+  html[lang="en"] .hero-figure { display: none; }
+  html[lang="km"] .hero-text > *:not(.hero-figure) { pointer-events: none; }
+  html[lang="km"] .hero-text a { pointer-events: auto; }
+}
+@media (min-width: 1536px) {
+  html[lang="en"] .hero-figure {
+    display: block;
+    bottom: 0;
+    left: -11.5rem;
+    width: 13rem;
+  }
+}
+
 /* Numbers: Arabic digits (0-9) in both languages for counts, years and dates. */
 
 /* 4. Components */
@@ -334,8 +396,8 @@ html[lang="km"] :is(.chip, .text-\[11px\]) {
 
 /* Activity helix (scripts/activity-helix.ts) */
 .activity-stage {
-  --card-w: min(22rem, 62vw);
-  padding-block: 8rem;
+  --card-w: min(24rem, 72vw);
+  padding-block: clamp(3rem, 8vw, 8rem);
   overflow-x: clip;
   cursor: grab;
   user-select: none;
@@ -350,6 +412,10 @@ html[lang="km"] :is(.chip, .text-\[11px\]) {
   height: calc(var(--card-w) * 1.25);
   margin-inline: auto;
   transform-style: preserve-3d;
+}
+@media (min-width: 1024px) {
+  .activity-stage { --card-w: 22rem; }
+  .activity-ring { height: calc(var(--card-w) * 1.05); }
 }
 /* dark in both themes, the text on the photo is white */
 .activity-card {

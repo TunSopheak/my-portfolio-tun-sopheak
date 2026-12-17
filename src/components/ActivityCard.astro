@@ -60,7 +60,7 @@ const arrow =
   <dialog data-dialog data-photos={JSON.stringify(photos)} class="activity-dialog m-auto w-[min(68rem,94vw)] overflow-hidden rounded-2xl border border-border bg-surface p-0 text-text-primary shadow-2xl">
     <div class="relative grid max-h-[92vh] overflow-y-auto md:grid-cols-[1.25fr_1fr]">
       <!-- photo on a blurred copy of itself, so there are no black bars -->
-      <div class="relative grid place-items-center overflow-hidden bg-soft-bg p-4 md:p-8">
+      <div class="relative grid place-items-center overflow-hidden bg-soft-bg p-2 md:p-8">
         <img data-dialog-glow src={activity.image} alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-125 object-cover opacity-30 blur-3xl" />
         <img
           data-dialog-photo
@@ -68,7 +68,7 @@ const arrow =
           alt={activity.title}
           data-alt-en={activity.title}
           data-alt-km={km.title ?? activity.title}
-          class="relative h-auto max-h-[55vh] w-auto max-w-full rounded-2xl shadow-lg ring-1 ring-border md:max-h-[80vh]"
+          class="relative h-auto max-h-[60vh] w-auto max-w-full rounded-xl shadow-lg md:rounded-2xl ring-1 ring-border md:max-h-[80vh]"
         />
         {photos.length > 1 && (
           <>
@@ -90,7 +90,7 @@ const arrow =
         <h3 class="text-2xl font-bold leading-snug text-text-primary md:text-3xl">
           <T en={activity.title} km={km.title} />
         </h3>
-                <p class="body-justify text-sm leading-relaxed text-text-secondary md:text-base">
+        <p class="body-justify text-sm leading-relaxed text-text-secondary md:text-base">
           <T en={activity.description} km={km.description} />
         </p>
         <div class="flex flex-wrap gap-2">
@@ -108,7 +108,7 @@ const arrow =
         aria-label="Close"
         data-aria-en="Close"
         data-aria-km="បិទ"
-        class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-border bg-surface/90 text-text-secondary transition hover:border-primary hover:text-primary"
+        class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-border bg-surface shadow-md text-text-secondary transition hover:border-primary hover:text-primary"
       >
         <Icon name="close" class="h-5 w-5" />
       </button>
