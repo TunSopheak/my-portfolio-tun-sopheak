@@ -291,16 +291,25 @@ html[lang="km"] .hero-figure { right: 1rem; }
   .btn-outline {
     @apply border-2 border-primary text-primary hover:bg-primary/10 hover:-translate-y-px;
   }
-  /* English: justify between words (hyphenate to avoid wide gaps).
-     Khmer has no spaces, so it spreads between characters instead. */
+  /* Justified text. English hyphenates to keep word gaps small.
+     Khmer has few spaces, so it spreads evenly between letters (wide screens only:
+     in a narrow column each line is short and the spread looks too loose). */
   .body-justify {
     text-align: justify;
     text-justify: inter-word;
     hyphens: auto;
+    hyphenate-limit-chars: 6 3 3;
+    text-wrap: pretty;
   }
   html[lang="km"] .body-justify {
-    text-justify: inter-character;
+    text-align: left;
     hyphens: manual;
+  }
+  @media (min-width: 768px) {
+    html[lang="km"] .body-justify {
+      text-align: justify;
+      text-justify: inter-character;
+    }
   }
 
   .btn-icon {
