@@ -349,13 +349,40 @@ html[lang="km"] :is(.chip, .text-[11px]) {
 @media (min-width: 1024px) { .solar { --size: 340px; } }
 @media (min-width: 1280px) { .solar { --size: 430px; } }
 
-/* Activity cards: perspective on the outer box, the card tilts inside it (scripts/tilt.ts) */
-.activity-perspective {
-  perspective: 1000px;
+/* Activity helix (scripts/activity-helix.ts) */
+.activity-stage {
+  --card-w: min(22rem, 62vw);
+  padding-block: 8rem;
+  overflow-x: clip;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
 }
-.activity-card {
+.activity-stage.is-dragging {
+  cursor: grabbing;
+}
+.activity-ring {
+  position: relative;
+  width: var(--card-w);
+  height: calc(var(--card-w) * 1.25);
+  margin-inline: auto;
   transform-style: preserve-3d;
-  will-change: transform;
+}
+/* dark in both themes, the text on the photo is white */
+.activity-card {
+  background: #1a1410;
+}
+.activity-fade {
+  background: linear-gradient(to top, rgb(26 20 16 / 0.92), transparent);
+}
+.activity-item {
+  position: absolute;
+  inset: 0;
+  will-change: transform, filter, opacity;
+}
+.activity-dialog {
+  cursor: auto;
+  user-select: text;
 }
 .activity-dialog::backdrop {
   background: rgba(0, 0, 0, 0.75);

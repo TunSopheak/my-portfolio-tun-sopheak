@@ -31,7 +31,7 @@ src/
 ├── components/        # T, Icon, SectionHeading, ProjectCard, SkillCard, ContactForm…
 ├── data/              # projects, activities, achievements, skills, education, nav, profile, types
 ├── layouts/           # BaseLayout (SEO, fonts, theme + language init)
-├── pages/             # index, projects/[id], activities/[id], achievements
+├── pages/             # index (activities are a 3D helix on it), projects/[id], achievements
 ├── scripts/ui.ts      # language, theme, scroll-reveal, back-to-top
 └── styles/global.css  # theme tokens, component classes, hero animation
 scripts/optimize-images.mjs

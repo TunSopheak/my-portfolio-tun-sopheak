@@ -1,7 +1,6 @@
 ---
-// The card shows the whole photo with a short caption. Clicking it opens a <dialog>
-// (photo on the left, full text on the right). The behaviour is in src/scripts/activity-dialog.ts,
-// the 3D tilt is in src/scripts/tilt.ts.
+// One activity: a photo card, and a <dialog> with the full text and the photos.
+// Scripts: activity-helix.ts (the ring) and activity-dialog.ts (opening).
 import T from "./T.astro";
 import Icon from "./Icon.astro";
 import type { Activity } from "../data/types";
@@ -11,20 +10,23 @@ interface Props {
 }
 const { activity } = Astro.props;
 const km = activity.km ?? {};
+// the main photo first, then the others (the main one may be in `images` too)
+const photos = [...new Set([activity.image, ...(activity.images ?? [])])];
+const arrow =
+  "absolute top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-border bg-surface/90 text-text-secondary transition hover:border-primary hover:text-primary";
 ---
 
-<!-- outer box: scroll reveal + perspective. inner card: the tilt. (Two boxes, because both animate transform.) -->
-<div class="reveal activity-perspective w-full sm:w-[22rem]" data-activity>
+<div class="activity-item" data-activity>
   <article
-    data-tilt
     data-card
     role="button"
     tabindex="0"
     aria-haspopup="dialog"
-    class="activity-card group relative isolate flex aspect-[4/5] cursor-pointer flex-col justify-end overflow-hidden rounded-3xl border border-border bg-neutral-900 text-white shadow-xl"
+    class="activity-card group relative isolate flex h-full cursor-pointer flex-col justify-end overflow-hidden rounded-3xl border border-border text-white shadow-xl transition-transform duration-200 active:scale-[0.98]"
   >
     <img
       data-thumb
+      draggable="false"
       src={activity.image}
       alt={activity.title}
       data-alt-en={activity.title}
@@ -36,29 +38,30 @@ const km = activity.km ?? {};
       class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
       onerror="this.remove()"
     />
-    <!-- only the bottom is darkened: the photo stays clear -->
-    <div class="absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-gradient-to-t from-black/85 to-transparent"></div>
+    <div class="activity-fade absolute inset-x-0 bottom-0 -z-10 h-2/5"></div>
 
     <div class="space-y-2 p-5">
-      <span class="inline-block rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur">
+      <span class="inline-block rounded-full bg-primary px-3 py-1 text-xs font-semibold text-on-primary">
         {activity.year}
       </span>
       <h3 class="text-lg font-bold leading-snug">
         <T en={activity.title} km={km.title} />
       </h3>
-      <p class="flex items-center gap-1.5 text-sm font-medium text-amber-200">
+      <p class="flex items-center gap-2 text-sm font-medium">
         <T en="Tap to read more" km="ចុចដើម្បីអានបន្ថែម" />
-        <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        <span class="grid h-6 w-6 place-items-center rounded-full bg-primary text-on-primary transition-transform group-hover:translate-x-1">
+          <Icon name="arrow" class="h-3.5 w-3.5" />
+        </span>
       </p>
     </div>
   </article>
 
-  <!-- sibling of the card (not inside it), so clicks and tilt in here never touch the card -->
-  <dialog data-dialog class="activity-dialog m-auto w-[min(68rem,94vw)] overflow-hidden rounded-2xl border border-border bg-surface p-0 text-text-primary shadow-2xl">
+  <!-- not inside the card, so clicks here never reach it -->
+  <dialog data-dialog data-photos={JSON.stringify(photos)} class="activity-dialog m-auto w-[min(68rem,94vw)] overflow-hidden rounded-2xl border border-border bg-surface p-0 text-text-primary shadow-2xl">
     <div class="relative grid max-h-[92vh] overflow-y-auto md:grid-cols-[1.25fr_1fr]">
-      <!-- left: the full photo on a soft glow made from the same photo (so no black bars) -->
+      <!-- photo on a blurred copy of itself, so there are no black bars -->
       <div class="relative grid place-items-center overflow-hidden bg-soft-bg p-4 md:p-8">
-        <img src={activity.image} alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-125 object-cover opacity-30 blur-3xl" onerror="this.remove()" />
+        <img data-dialog-glow src={activity.image} alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-125 object-cover opacity-30 blur-3xl" />
         <img
           data-dialog-photo
           src={activity.image}
@@ -66,11 +69,20 @@ const km = activity.km ?? {};
           data-alt-en={activity.title}
           data-alt-km={km.title ?? activity.title}
           class="relative h-auto max-h-[55vh] w-auto max-w-full rounded-2xl shadow-lg ring-1 ring-border md:max-h-[80vh]"
-          onerror="this.remove()"
         />
+        {photos.length > 1 && (
+          <>
+            <button type="button" data-prev aria-label="Previous photo" data-aria-en="Previous photo" data-aria-km="រូបមុន" class:list={[arrow, "left-3"]}>
+              <Icon name="chevron" class="h-5 w-5 rotate-180" />
+            </button>
+            <button type="button" data-next aria-label="Next photo" data-aria-en="Next photo" data-aria-km="រូបបន្ទាប់" class:list={[arrow, "right-3"]}>
+              <Icon name="chevron" class="h-5 w-5" />
+            </button>
+            <div data-dots class="absolute bottom-3 flex gap-2 rounded-full bg-surface/90 px-3 py-2"></div>
+          </>
+        )}
       </div>
 
-      <!-- right: text. Every direct child fades in one after the other (activity-dialog.ts) -->
       <div data-dialog-text class="flex flex-col gap-5 p-6 md:p-10">
         <p class="text-sm font-medium text-primary">
           {activity.year} · <T en={activity.type} km={km.type} />
@@ -94,6 +106,8 @@ const km = activity.km ?? {};
         type="button"
         data-close
         aria-label="Close"
+        data-aria-en="Close"
+        data-aria-km="បិទ"
         class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-border bg-surface/90 text-text-secondary transition hover:border-primary hover:text-primary"
       >
         <Icon name="close" class="h-5 w-5" />

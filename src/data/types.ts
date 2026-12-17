@@ -11,9 +11,11 @@ export interface Activity {
   year: string;
   type: string;
   image: string;
-  images?: string[];
   tags: string[];
-  details: string;
+  /** not shown on the site: the card and its dialog use `description` */
+  details?: string;
+  /** more photos for the gallery in the dialog (`image` is the first one, it may be in here too) */
+  images?: string[];
   km?: Partial<Pick<Activity, "title" | "description" | "type" | "tags" | "details">>;
 }
 

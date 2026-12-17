@@ -342,9 +342,16 @@ const heroSocials = visible(socials).filter((s) => s.featured);
         subEn="Leadership, volunteering, and community involvement"
         subKm="ភាពជាអ្នកដឹកនាំ ការងារស្ម័គ្រចិត្ត និងការចូលរួមក្នុងសហគមន៍"
       />
-      <div class="flex flex-wrap justify-center gap-8">
-        {shownActivities.map((activity) => <ActivityCard activity={activity} />)}
+      <div class="activity-stage reveal" data-carousel>
+        <div class="activity-ring" data-ring>
+          {shownActivities.map((activity) => <ActivityCard activity={activity} />)}
+        </div>
       </div>
+      {/* {shownActivities.length > 1 && (
+        <p class="text-center text-sm text-text-muted">
+          <T en="Drag or swipe to turn the cards" km="អូស ឬស្លាយដើម្បីបង្វិលកាត" />
+        </p>
+      )} */}
     </div>
   </section>
   )}
@@ -435,7 +442,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
 <script>
   import { getLang } from "../scripts/ui";
   import "../scripts/particle-sphere";
-  import "../scripts/tilt";
+  import "../scripts/activity-helix";
   import "../scripts/activity-dialog";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
