@@ -1,4 +1,3 @@
-// src/data/skills.js
 //
 // Single source of truth for the Skills section (and the hero "solar system").
 // To add a skill: append `{ name, icon }` to a group. The count badge is automatic.

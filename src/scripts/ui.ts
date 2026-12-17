@@ -1,10 +1,5 @@
-// src/scripts/ui.ts
-// Site-wide behaviour, loaded once from BaseLayout:
-//   • language switch (EN / ខ្មែរ)      • dark / light theme
-//   • smooth scroll, progress bar      • back-to-top button
-// Reveal and count-up animations live in scripts/motion.ts.
-// The *initial* theme and language are applied earlier by the inline script in
-// BaseLayout's <head>, so there is no flash on load.
+// Site-wide behaviour: language, theme, smooth scroll, progress bar, back-to-top.
+// The first theme and language are set by the inline script in BaseLayout.
 
 import "./network";
 
@@ -24,9 +19,7 @@ const store = {
 /** Current UI language ("en" | "km"). Other scripts import this. */
 export const getLang = (): Lang => (root.lang === "km" ? "km" : "en");
 
-// ---------------------------------------------------------------
 // Language
-// ---------------------------------------------------------------
 /** Swap attributes that can't hold two <span>s: data-ph-en/km -> placeholder, and so on. */
 const ATTRS: Record<string, string> = { ph: "placeholder", aria: "aria-label", alt: "alt", content: "content" };
 
@@ -55,18 +48,14 @@ document.addEventListener("click", (event) => {
   if (target) setLang(target.dataset.setLang === "km" ? "km" : "en");
 });
 
-// ---------------------------------------------------------------
 // Theme
-// ---------------------------------------------------------------
 document.addEventListener("click", (event) => {
   if (!(event.target as Element).closest("[data-theme-toggle]")) return;
   const dark = root.classList.toggle("dark");
   store.set("theme", dark ? "dark" : "light");
 });
 
-// ---------------------------------------------------------------
 // Smooth scrolling: eased, scaled to the distance, cancelled when the user scrolls
-// ---------------------------------------------------------------
 let scrollRaf = 0;
 const cancelScroll = () => cancelAnimationFrame(scrollRaf);
 ["wheel", "touchstart", "keydown"].forEach((type) => window.addEventListener(type, cancelScroll, { passive: true }));
@@ -106,26 +95,22 @@ document.addEventListener("click", (event) => {
   target.focus({ preventScroll: true });
 });
 
-// Keep "#section" out of the address bar. A shared link like /#contact still
-// lands on that section first, then the address is cleaned up.
+// Jump to #section on load, then clean the address bar
 window.addEventListener("load", () => {
   if (!location.hash) return;
   document.getElementById(location.hash.slice(1))?.scrollIntoView();
   history.replaceState(null, "", location.pathname + location.search);
 });
 
-// ---------------------------------------------------------------
 // Scroll-linked UI: progress bar, header shadow, back-to-top (one throttled handler)
-// ---------------------------------------------------------------
 const progress = document.getElementById("scroll-progress");
 const header = document.getElementById("site-header");
 const backToTop = document.getElementById("back-to-top");
 let ticking = false;
 
-// Back-to-top appears while scrolling DOWN (far enough from the top) and hides when scrolling back UP.
-// It also hides when the page is still for a moment, and right after it is used.
-const SHOW_AFTER = 500; // px from the top before it can appear
-const DOWN_DISTANCE = 40; // px scrolled downwards before it appears (so a tiny wobble does not trigger it)
+// Back-to-top shows while scrolling down, hides when scrolling up or when idle
+const SHOW_AFTER = 500; // px from the top
+const DOWN_DISTANCE = 40; // px of downward scroll before it shows
 const IDLE_MS = 2500; // hides after this long without scrolling
 let lastY = window.scrollY;
 let downRun = 0;

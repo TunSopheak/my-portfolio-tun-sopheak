@@ -1,4 +1,3 @@
-// src/data/projects.js
 // Newest first. The home page shows the first 3.
 // Khmer text lives in the optional `km` block of each project.
 

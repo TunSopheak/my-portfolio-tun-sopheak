@@ -1,4 +1,3 @@
-// src/data/types.ts
 // Every content item is written in English; the optional `km` block holds the
 // Khmer version. Anything missing from `km` falls back to the English text.
 

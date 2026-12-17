@@ -1,4 +1,3 @@
-// src/data/stats.js
 // The numbers row in the About section.
 //   value: text { en, km } is shown as it is.
 //   from:  name of a list ("projects", "skills", "activities", "achievements"); the number is

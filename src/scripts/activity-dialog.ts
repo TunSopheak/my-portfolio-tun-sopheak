@@ -1,4 +1,3 @@
-// src/scripts/activity-dialog.ts
 // Click an activity card: its <dialog> opens and the photo flies from the card into the dialog (and back on close).
 // With more than one photo the dialog is a small gallery: arrows, dots and the arrow keys.
 

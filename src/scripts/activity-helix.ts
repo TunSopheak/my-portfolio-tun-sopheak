@@ -1,4 +1,3 @@
-// src/scripts/activity-helix.ts
 // The activity cards stand on a 3D helix. Drag, swipe, arrow keys or a sideways wheel turn it,
 // and it drifts slowly by itself. `position` is the card in front, it keeps counting so the turn never ends.
 

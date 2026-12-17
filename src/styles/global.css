@@ -1,10 +1,6 @@
 @import "tailwindcss";
 
-/* ============================================================
-   0. FONTS  (self-hosted from @fontsource, no Google request)
-   Only Latin for Inter and only Khmer letters for Battambang, so the
-   browser takes Inter for English and Battambang for Khmer in one line.
-   ============================================================ */
+/* 0. Fonts */
 @font-face {
   font-family: "Inter";
   font-style: normal;
@@ -62,9 +58,7 @@
 /* `dark:` follows the .dark class set by the theme toggle (not just the OS setting) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ============================================================
-   1. THEME TOKENS  (edit colours here only)
-   ============================================================ */
+/* 1. Theme colours */
 :root {
   --bg: #faf8f6;
   --surface: #ffffff;
@@ -117,9 +111,7 @@
   --font-heading: "Space Grotesk", "Battambang", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* ============================================================
-   2. BASE
-   ============================================================ */
+/* 2. Base */
 html {
   /* Smooth scrolling is done in scripts/ui.ts (eased, cancellable); native smooth would fight it */
   scroll-padding-top: 5rem; /* keeps section titles clear of the sticky header */
@@ -153,9 +145,7 @@ body {
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 9999px; }
 
-/* ============================================================
-   3. LANGUAGE (EN / ខ្មែរ)  — <T en="" km="" /> renders both spans
-   ============================================================ */
+/* 3. Language */
 html[lang="km"] [data-l="en"],
 html:not([lang="km"]) [data-l="km"] {
   display: none;
@@ -178,14 +168,12 @@ html[lang="km"] :is(.tracking-wide, .tracking-wider) {
   letter-spacing: normal;
 }
 /* Khmer under 12px is hard to read: lift the tiny labels a little */
-html[lang="km"] :is(.chip, .text-[11px]) {
+html[lang="km"] :is(.chip, .text-\[11px\]) {
   font-size: 0.75rem;
 }
 /* Numbers: Arabic digits (0-9) in both languages for counts, years and dates. */
 
-/* ============================================================
-   4. COMPONENT CLASSES
-   ============================================================ */
+/* 4. Components */
 @layer components {
   .section {
     @apply py-16 md:py-24;
@@ -268,10 +256,7 @@ html[lang="km"] :is(.chip, .text-[11px]) {
   }
 }
 
-/* ============================================================
-   5. SCROLL REVEAL  (start state only; scripts/motion.ts animates it in.
-      Content stays visible without JS and with "reduce motion".)
-   ============================================================ */
+/* 5. Scroll reveal */
 .js .reveal {
   opacity: 0;
   transform: translate3d(0, 24px, 0);
@@ -289,9 +274,7 @@ html[lang="km"] :is(.chip, .text-[11px]) {
   pointer-events: none;
 }
 
-/* ============================================================
-   7. HERO
-   ============================================================ */
+/* 7. Hero */
 .cursor-blink {
   display: inline-block;
   animation: blink 1s step-end infinite;
@@ -470,11 +453,7 @@ body:has(dialog[open]) {
   .sparkle--extra { display: none; }
 }
 
-/* ============================================================
-   7b. KHMER ARTWORK — owner-provided SVGs in /assets/images/khmer/
-   The Angkor drawing is used as a CSS mask, so it takes the colour
-   of `currentColor` and follows the light/dark theme automatically.
-   ============================================================ */
+/* 7B. Khmer artwork */
 .angkor-mark,
 .angkor-line {
   display: block;
@@ -519,9 +498,7 @@ body:has(dialog[open]) {
   vertical-align: -0.15em;
 }
 
-/* ============================================================
-   8. ACCESSIBILITY — respect "reduce motion"
-   ============================================================ */
+/* 8. Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .hero-bg, .hero-in { animation: none !important; }
   #scroll-progress { display: none; }
@@ -535,9 +512,7 @@ body:has(dialog[open]) {
   .card:hover { translate: none; }
 }
 
-/* ============================================================
-   9. HEADER PARTS
-   ============================================================ */
+/* 9. Header */
 .nav-link {
   position: relative;
   display: inline-block;
@@ -632,9 +607,7 @@ html:not([lang="km"]) .lang-list [data-set-lang="en"]::after {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* ============================================================
-   10. SMALL EXTRAS
-   ============================================================ */
+/* 10. Extras */
 .animate-float {
   animation: float 4s ease-in-out infinite;
 }

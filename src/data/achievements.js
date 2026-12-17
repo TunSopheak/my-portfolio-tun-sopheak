@@ -1,5 +1,3 @@
-// src/data/achievements.js
-
 import { FILE_IDS, getDrivePdfUrl } from '../config/assets';
 
 /**

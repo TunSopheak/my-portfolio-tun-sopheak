@@ -1,4 +1,3 @@
-// src/data/activities.js
 // Newest first. Every activity is a card on the 3D helix on the home page (no separate page).
 
 /**

@@ -1,18 +1,12 @@
-// src/scripts/motion.ts
-// All scroll and pointer animation, loaded once from BaseLayout. Uses the `motion` library.
-//   • reveal: .reveal elements spring in when they scroll into view (a few at once are staggered)
-//   • count-up: [data-count="12"] numbers count from 0 the first time they are seen
-//   • hero: the solar system follows the mouse a little (the orbit itself never stops)
-// Only transform and opacity are animated. With "reduce motion" nothing moves at all.
+// Scroll and pointer animation: reveal on scroll, count-up numbers, hero parallax.
+// Nothing moves when the user prefers reduced motion.
 
 import { animate, inView, stagger } from "motion";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const spring = { type: "spring", stiffness: 60, damping: 20 } as const; // soft, no bounce
 
-// ---------------------------------------------------------------
 // Reveal on scroll
-// ---------------------------------------------------------------
 let batch: Element[] = [];
 
 function reveal(el: Element): void {
@@ -25,9 +19,7 @@ function reveal(el: Element): void {
   });
 }
 
-// ---------------------------------------------------------------
 // Count-up
-// ---------------------------------------------------------------
 function countUp(el: HTMLElement): void {
   const target = Number(el.dataset.count) || 0;
   animate(0, target, {
@@ -37,9 +29,7 @@ function countUp(el: HTMLElement): void {
   });
 }
 
-// ---------------------------------------------------------------
 // Hero: soft pointer parallax on the solar system
-// ---------------------------------------------------------------
 function heroParallax(): void {
   const hero = document.getElementById("hero");
   const solar = hero?.querySelector<HTMLElement>(".solar");

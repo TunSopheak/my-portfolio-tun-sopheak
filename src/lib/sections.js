@@ -1,4 +1,3 @@
-// src/lib/sections.js
 // Counts and section checks used by the home page, the menus and the stats row.
 
 import { visible } from "./visible";

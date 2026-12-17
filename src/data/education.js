@@ -1,4 +1,3 @@
-// src/data/education.js
 // Newest first. `icon` is a file in /public/assets/icons/education/.
 
 export const education = [

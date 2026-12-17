@@ -49,9 +49,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
 ---
 
 <BaseLayout title="TUN Sopheak" titleKm="ទុន សុភ័ក្ខ">
-  <!-- ============================================ -->
-  <!-- HERO                                         -->
-  <!-- ============================================ -->
+  <!-- Hero -->
   <section id="hero" class="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden py-12 md:py-16">
     <div class="pointer-events-none absolute inset-0 -z-20 overflow-hidden" aria-hidden="true">
       <img
@@ -166,9 +164,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
     </div>
   </section>
 
-  <!-- ============================================ -->
-  <!-- ABOUT                                        -->
-  <!-- ============================================ -->
+  <!-- About -->
   <section id="about" class="section bg-soft-bg">
     <div class="container-x">
       <SectionHeading en="About Me" km="អំពីខ្ញុំ" />
@@ -222,9 +218,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
     </div>
   </section>
 
-  <!-- ============================================ -->
-  <!-- SKILLS (data/skills.js)                      -->
-  <!-- ============================================ -->
+  <!-- Skills -->
   {hasSection("skills") && (
   <section id="skills" class="section">
     <div class="container-x">
@@ -236,9 +230,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
   </section>
   )}
 
-  <!-- ============================================ -->
-  <!-- PROJECTS                                     -->
-  <!-- ============================================ -->
+  <!-- Projects -->
   {hasSection("projects") && (
   <section id="projects" class="section bg-soft-bg">
     <div class="container-x">
@@ -261,15 +253,13 @@ const heroSocials = visible(socials).filter((s) => s.featured);
   </section>
   )}
 
-  <!-- ============================================ -->
-  <!-- EDUCATION (data/education.js)                -->
-  <!-- ============================================ -->
+  <!-- Education -->
   {hasSection("education") && (
   <section id="education" class="section">
     <div class="container-x max-w-3xl">
       <SectionHeading en="My Education Journey" km="ប្រវត្តិសិក្សារបស់ខ្ញុំ" />
 
-      <!-- One column on every screen: same card shape, same icon style, no zig-zag gaps. -->
+      <!-- One column on every screen -->
       <ol class="space-y-6">
         {shownEducation.map((item, i) => {
           const km = item.km;
@@ -330,9 +320,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
   </section>
   )}
 
-  <!-- ============================================ -->
-  <!-- ACTIVITIES                                  -->
-  <!-- ============================================ -->
+  <!-- Activities -->
   {hasSection("activities") && (
   <section id="activities" class="section bg-soft-bg">
     <div class="container-x">
@@ -356,9 +344,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
   </section>
   )}
 
-  <!-- ============================================ -->
-  <!-- ACHIEVEMENTS                                 -->
-  <!-- ============================================ -->
+  <!-- Achievements -->
   {hasSection("achievements") && (
   <section id="achievements" class="section">
     <div class="container-x">
@@ -381,9 +367,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
   </section>
   )}
 
-  <!-- ============================================ -->
-  <!-- CONTACT                                      -->
-  <!-- ============================================ -->
+  <!-- Contact -->
   <section id="contact" class="section bg-soft-bg">
     <div class="container-x">
       <SectionHeading
@@ -447,9 +431,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ---------------------------------------------------------------
   // Typewriter (restarts when the language changes)
-  // ---------------------------------------------------------------
   const ROLES = {
     en: ["Backend Developer", "Java Developer", "Spring Boot Developer"],
     km: ["អ្នកអភិវឌ្ឍ Backend", "អ្នកអភិវឌ្ឍ Java", "អ្នកអភិវឌ្ឍ Spring Boot"],

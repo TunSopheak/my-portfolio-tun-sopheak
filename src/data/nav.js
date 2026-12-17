@@ -1,4 +1,3 @@
-// src/data/nav.js
 // One list drives the desktop menu, the mobile menu and the footer links.
 // `id` must match a <section id="..."> on the home page.
 

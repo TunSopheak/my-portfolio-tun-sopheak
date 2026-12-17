@@ -1,4 +1,3 @@
-// src/data/profile.js
 // Contact details used by the hero, contact section and footer.
 // Change a link here and it updates everywhere.
 

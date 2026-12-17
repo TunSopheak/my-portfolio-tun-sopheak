@@ -1,4 +1,3 @@
-// src/scripts/network.ts
 // Animated "network" backgrounds: small dots drift slowly and nearby dots are joined
 // by thin lines. Used on every <canvas data-network> (header bar, hero on mobile).
 // Drawn on a canvas (no images, no library). Colour follows the theme (--primary);

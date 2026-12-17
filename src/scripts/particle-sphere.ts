@@ -1,18 +1,13 @@
-// src/scripts/particle-sphere.ts
-// A slowly turning sphere of bold Khmer letters (ក to អ) behind the profile photo in the hero
-// (<canvas data-sphere>). Drawn with canvas 2D, no library. Each letter is drawn once into a tiny
-// picture and copied many times, so it stays fast. Letters in front are bigger and brighter,
-// letters at the back are small and dim, which gives the depth. Colours follow the light / dark theme.
-// It stops while the tab is hidden or the hero is off screen, and with "reduce motion"
-// it draws one still picture.
+// Slowly turning sphere of Khmer letters behind the hero photo (<canvas data-sphere>).
+// Each letter is drawn once to a small canvas and copied, so it stays fast.
+// It stops when the tab is hidden or the hero is off screen.
 
 const root = document.documentElement;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-// six colours per theme, a steady gradient from the top of the sphere to the bottom (the colours never change while it turns).
-// Dark: pale gold -> gold -> amber. Light: vivid amber -> orange, deep enough to stay clear on the bright photo.
-// glow = soft light around each letter, haze = soft light behind the whole sphere.
+// Six colours per theme, top to bottom of the sphere
+// glow = light around each letter, haze = light behind the sphere
 const PALETTE = {
   dark: {
     colours: ["254,240,170", "253,224,71", "252,211,77", "251,191,36", "251,176,36", "245,158,11"],

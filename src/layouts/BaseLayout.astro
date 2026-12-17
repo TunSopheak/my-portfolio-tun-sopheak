@@ -1,6 +1,4 @@
 ---
-// src/layouts/BaseLayout.astro
-
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -9,9 +7,7 @@ import T from "../components/T.astro";
 import interUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import khmerUrl from "@fontsource/battambang/files/battambang-khmer-400-normal.woff2?url";
 
-// ============================================================
-// PROPS
-// ============================================================
+// Props
 export interface Props {
   title?: string;
   /** Khmer title and description, used when the visitor switches to ខ្មែរ */
@@ -43,9 +39,7 @@ const {
   noIndex = false,
 } = Astro.props;
 
-// ============================================================
-// FORMATTING
-// ============================================================
+// Titles and image url
 const siteTitle = "TUN Sopheak";
 const fullTitle = title.includes(siteTitle) ? title : `${title} | ${siteTitle}`;
 const siteTitleKm = "ទុន សុភ័ក្ខ";
@@ -53,9 +47,7 @@ const fullTitleKm = titleKm.includes(siteTitleKm) ? titleKm : `${titleKm} | ${si
 const canonicalURL = url;
 const ogImage = image.startsWith("http") ? image : `https://tun-sopheak-portfolio.vercel.app${image}`;
 
-// ============================================================
-// SOCIAL LINKS
-// ============================================================
+// Social links
 const socialLinks = [
   "https://www.facebook.com/Mr.TunSopheak",
   "https://www.linkedin.com/in/tun-sopheak/",
@@ -65,9 +57,7 @@ const socialLinks = [
   "https://x.com/sopheak_tun",
 ];
 
-// ============================================================
-// STRUCTURED DATA (JSON-LD)
-// ============================================================
+// Structured data (JSON-LD)
 const structuredData = {
   "@context": "https://schema.org",
   "@type": type === "article" ? "Article" : "WebPage",
@@ -88,17 +78,13 @@ const structuredData = {
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- ============================================================
-    BASIC META
-    ============================================================ -->
+    <!-- Basic meta -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#b45309" />
 
-    <!-- ============================================================
-    NO-FLASH INIT: apply saved theme + language before first paint
-    ============================================================ -->
+    <!-- Set saved theme and language before first paint -->
     <script is:inline>
       (function () {
         var d = document.documentElement;
@@ -107,7 +93,7 @@ const structuredData = {
           var theme = localStorage.getItem("theme");
           var dark = theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
           d.classList.toggle("dark", dark);
-          // ?lang=km (or en) in the URL wins, so a Khmer link can be shared
+          // ?lang= in the URL wins, so a Khmer link can be shared
           var q = new URLSearchParams(location.search).get("lang");
           if (q === "km" || q === "en") localStorage.setItem("lang", q);
           var lang = localStorage.getItem("lang");
@@ -116,12 +102,10 @@ const structuredData = {
       })();
     </script>
 
-    <!-- ============================================================
-    FONTS: self-hosted, see global.css section 0. Preload the one this visitor needs first.
-    ============================================================ -->
+    <!-- Fonts are self-hosted (see global.css) -->
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <script is:inline define:vars={{ khmerUrl }}>
-      // Khmer visitors also get the Khmer font early
+      // Khmer visitors preload the Khmer font too
       if (document.documentElement.lang === "km") {
         var l = document.createElement("link");
         l.rel = "preload"; l.as = "font"; l.type = "font/woff2"; l.crossOrigin = ""; l.href = khmerUrl;
@@ -129,21 +113,15 @@ const structuredData = {
       }
     </script>
 
-    <!-- ============================================================
-    TITLE & DESCRIPTION
-    ============================================================ -->
+    <!-- Title and description -->
     <title data-title-en={fullTitle} data-title-km={fullTitleKm}>{fullTitle}</title>
     <meta name="title" content={fullTitle} />
     <meta name="description" content={description} data-content-en={description} data-content-km={descriptionKm} />
 
-    <!-- ============================================================
-    GOOGLE SEARCH CONSOLE VERIFICATION
-    ============================================================ -->
+    <!-- Google Search Console -->
     <meta name="google-site-verification" content="LPu8AvRSRWj1brdPM9OlWj8fXsxomuwJd_mFVz8PIVQ" />
 
-    <!-- ============================================================
-    ROBOTS
-    ============================================================ -->
+    <!-- Robots -->
     {noIndex ? (
       <meta name="robots" content="noindex, nofollow" />
     ) : (
@@ -151,14 +129,9 @@ const structuredData = {
     )}
     <meta name="googlebot" content="index, follow" />
 
-    <!-- ============================================================
-    CANONICAL URL
-    ============================================================ -->
     <link rel="canonical" href={canonicalURL} />
 
-    <!-- ============================================================
-    OPEN GRAPH (Facebook, LinkedIn, etc.)
-    ============================================================ -->
+    <!-- Open Graph -->
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={fullTitle} />
@@ -171,9 +144,7 @@ const structuredData = {
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="km_KH" />
 
-    <!-- ============================================================
-    TWITTER CARDS
-    ============================================================ -->
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonicalURL} />
     <meta name="twitter:title" content={fullTitle} />
@@ -182,9 +153,6 @@ const structuredData = {
     <meta name="twitter:site" content="@sopheak_tun" />
     <meta name="twitter:creator" content="@sopheak_tun" />
 
-    <!-- ============================================================
-    KEYWORDS
-    ============================================================ -->
     <meta
       name="keywords"
       content={[
@@ -202,21 +170,13 @@ const structuredData = {
       ].join(", ")}
     />
 
-    <!-- ============================================================
-    AUTHOR
-    ============================================================ -->
     <meta name="author" content={author} />
 
-    <!-- ============================================================
-    FAVICON
-    ============================================================ -->
-    <!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> -->
+    <!-- Icons -->
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/logoo-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/logoo-192.png" />
 
-    <!-- ============================================================
-    STRUCTURED DATA (JSON-LD)
-    ============================================================ -->
+    <!-- JSON-LD -->
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
 
