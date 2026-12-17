@@ -64,8 +64,8 @@
   --surface: #ffffff;
   --soft-bg: #f3f0ec;
   --text-primary: #1a1410;
-  --text-secondary: #4a3f37;
-  --text-muted: #6f645b;
+  --text-secondary: #2f2620;
+  --text-muted: #55493f;
   --primary: #b45309;
   --primary-hover: #92400e;
   --on-primary: #ffffff;
@@ -80,8 +80,8 @@
   --surface: #1a1614;
   --soft-bg: #14100e;
   --text-primary: #f5f0eb;
-  --text-secondary: #c5bdb6;
-  --text-muted: #9a9088;
+  --text-secondary: #e2dad3;
+  --text-muted: #b9b0a8;
   --primary: #fbbf24;
   --primary-hover: #f59e0b;
   --on-primary: #1a1410;
@@ -251,6 +251,34 @@ html[lang="km"] .hero-figure { right: 1rem; }
   }
 }
 
+/* About text: every paragraph the same size and colour */
+.about-text { color: var(--text-primary); }
+@media (min-width: 768px) {
+  .about-text { font-size: 1.0625rem; }
+}
+
+/* About card: accent line on top, big quote mark, key phrases in the brand colour */
+.about-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), transparent 70%);
+}
+.about-card::after {
+  content: "\201C";
+  position: absolute;
+  top: 0.5rem;
+  left: 1.5rem;
+  font: 700 5rem/1 Georgia, serif;
+  color: var(--primary);
+  opacity: 0.22;
+  pointer-events: none;
+}
+.about-card { padding-top: 3.5rem; }
+.about-text { line-height: 1.8; }
+.about-text .hl { color: var(--primary); font-weight: 600; }
+
 /* Numbers: Arabic digits (0-9) in both languages for counts, years and dates. */
 
 /* 4. Components */
@@ -297,8 +325,7 @@ html[lang="km"] .hero-figure { right: 1rem; }
   .body-justify {
     text-align: justify;
     text-justify: inter-word;
-    hyphens: auto;
-    hyphenate-limit-chars: 6 3 3;
+    hyphens: none;
     text-wrap: pretty;
   }
   html[lang="km"] .body-justify {

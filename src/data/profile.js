@@ -16,7 +16,7 @@ export const socials = [
 ];
 
 /** The small badge on the About photo (owner can change the words here) */
-export const photoBadge = { en: "Mr. Sterling", km: "Mr. Sterling" };
+export const photoBadge = { en: "Mr. Vidū", km: "Mr. Vidū" };
 
 export const location = {
   en: "Phnom Penh, Cambodia",

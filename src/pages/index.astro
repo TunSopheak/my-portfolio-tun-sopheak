@@ -179,34 +179,28 @@ const heroSocials = visible(socials).filter((s) => s.featured);
     <div class="container-x">
       <SectionHeading en="About Me" km="អំពីខ្ញុំ" />
 
-      <div class="flex flex-col items-center gap-10 md:flex-row md:gap-12">
-        <div class="card reveal w-full flex-1 p-6 md:p-8">
-          <div class="space-y-5 body-justify text-base leading-relaxed text-text-secondary md:text-lg">
+      <div class="flex flex-col items-center gap-10 md:flex-row md:items-start md:gap-12">
+        <div class="reveal about-card relative w-full flex-1 overflow-hidden rounded-2xl border border-border bg-surface/90 p-6 shadow-lg backdrop-blur-md md:p-8">
+          <div class="about-text body-justify space-y-5 text-base leading-relaxed">
             <p>
-              <T
-                en="My name is TUN Sopheak, a fourth-year Computer Science student at the Royal University of Phnom Penh, originally from Siem Reap province and now based in Phnom Penh. Currently, I work as a Backend Developer using PHP and am transitioning to Java and Spring Boot."
-                km="ខ្ញុំបាទឈ្មោះ ទុន សុភ័ក្ខ ជានិស្សិតឆ្នាំទី ៤ ផ្នែកវិទ្យាសាស្ត្រកុំព្យូទ័រ នៅសាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ។ ខ្ញុំមានស្រុកកំណើតនៅខេត្តសៀមរាប ហើយបច្ចុប្បន្នកំពុងរស់នៅរាជធានីភ្នំពេញ។ បច្ចុប្បន្ន ខ្ញុំធ្វើការជាអ្នកអភិវឌ្ឍប្រព័ន្ធ Backend (Backend Developer) ដោយប្រើប្រាស់ភាសា PHP ហើយកំពុងអភិវឌ្ឍជំនាញផ្តោតលើ Java និង Spring Boot។"
-              />
+              <span data-l="en">My name is TUN Sopheak, a <strong class="hl">fourth-year Computer Science student</strong> at the Royal University of Phnom Penh, originally from Siem Reap province and now based in Phnom Penh. Currently, I work as a <strong class="hl">Backend Developer</strong> using PHP and am transitioning to Java and Spring Boot.</span>
+              <span data-l="km">ខ្ញុំបាទឈ្មោះ ទុន សុភ័ក្ខ ជា<strong class="hl">និស្សិតឆ្នាំទី ៤</strong> ផ្នែកវិទ្យាសាស្ត្រកុំព្យូទ័រ នៅសាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ។ ខ្ញុំមានស្រុកកំណើតនៅខេត្តសៀមរាប ហើយបច្ចុប្បន្នកំពុងរស់នៅរាជធានីភ្នំពេញ។ បច្ចុប្បន្ន ខ្ញុំធ្វើការជា<strong class="hl">អ្នកអភិវឌ្ឍប្រព័ន្ធ Backend (Backend Developer)</strong> ដោយប្រើប្រាស់ភាសា PHP ហើយកំពុងអភិវឌ្ឍជំនាញផ្តោតលើ Java និង Spring Boot។</span>
             </p>
             <p>
-              <T
-                en="Currently, I am deepening my expertise and documenting best practices in Java and Spring Boot for backend development across my senior thesis, personal projects, and professional work. My goal is to contribute to building robust, enterprise-grade backend systems for businesses and government ministries, helping drive reliable and sustainable digital growth in my homeland, Cambodia."
-                km="សព្វថ្ងៃនេះ ខ្ញុំកំពុងសិក្សាស្រាវជ្រាវ និងចងក្រងឯកសារបន្ថែមអំពីការប្រើប្រាស់ Java និង Spring Boot សម្រាប់អភិវឌ្ឍប្រព័ន្ធ Backend ដើម្បីប្រើប្រាស់ក្នុងគម្រោងបញ្ចប់ឆ្នាំទី ៤ គម្រោងផ្ទាល់ខ្លួន និងការងារបច្ចុប្បន្ន។ ខ្ញុំមានឆន្ទៈចូលរួមអភិវឌ្ឍប្រព័ន្ធ Backend កម្រិតសហគ្រាស (Enterprise) និងស្ថាប័នក្រសួងនានា ដើម្បីរួមចំណែកមួយផ្នែកក្នុងការជំរុញវិស័យបច្ចេកវិទ្យានៅកម្ពុជា ដែលជាទឹកដីកំណើតរបស់ខ្ញុំ ឱ្យកាន់តែរីកចម្រើន រឹងមាំ និងមានប្រសិទ្ធភាពខ្ពស់។"
-              />
+              <span data-l="en">Currently, I am deepening my expertise and documenting best practices in Java and Spring Boot for backend development across my senior thesis, personal projects, and professional work. My goal is to contribute to building robust, <strong class="hl">enterprise-grade backend systems</strong> for businesses and government ministries, helping drive reliable and sustainable digital growth in my homeland, Cambodia.</span>
+              <span data-l="km">សព្វថ្ងៃនេះ ខ្ញុំកំពុងសិក្សាស្រាវជ្រាវ និងចងក្រងឯកសារបន្ថែមអំពីការប្រើប្រាស់ Java និង Spring Boot សម្រាប់អភិវឌ្ឍប្រព័ន្ធ Backend ដើម្បីប្រើប្រាស់ក្នុងគម្រោងបញ្ចប់ឆ្នាំទី ៤ គម្រោងផ្ទាល់ខ្លួន និងការងារបច្ចុប្បន្ន។ ខ្ញុំមានឆន្ទៈចូលរួមអភិវឌ្ឍ<strong class="hl">ប្រព័ន្ធ Backend កម្រិតសហគ្រាស (Enterprise)</strong> និងស្ថាប័នក្រសួងនានា ដើម្បីរួមចំណែកមួយផ្នែកក្នុងការជំរុញវិស័យបច្ចេកវិទ្យានៅកម្ពុជា ដែលជាទឹកដីកំណើតរបស់ខ្ញុំ ឱ្យកាន់តែរីកចម្រើន រឹងមាំ និងមានប្រសិទ្ធភាពខ្ពស់។</span>
             </p>
             <p>
-              <T
-                en="Looking ahead, I aim to further deepen my expertise in Java and Spring Boot while exploring system design, microservices architecture, and cloud deployment. I'm also learning Python to support my personal projects and explore Data Science and Machine Learning — because continuous learning is what truly drives me."
-                km="ទៅថ្ងៃអនាគត ខ្ញុំមានគោលបំណងបន្តពង្រឹងជំនាញផ្នែក Java និង Spring Boot ឱ្យកាន់តែស៊ីជម្រៅ រួមជាមួយការស្វែងយល់បន្ថែមអំពីការរចនាប្រព័ន្ធ (System Design) ស្ថាបត្យកម្ម Microservices និងការដាក់ឱ្យដំណើរការប្រព័ន្ធលើ Cloud (Cloud Deployment)។ ទន្ទឹមនឹងនេះ ខ្ញុំក៏កំពុងសិក្សាភាសា Python បន្ថែម ដើម្បីអភិវឌ្ឍគម្រោងផ្ទាល់ខ្លួន និងឈានទៅសិក្សាផ្នែក Data Science និង Machine Learning ផងដែរ ព្រោះការរៀនសូត្រឥតឈប់ឈរ គឺជាកម្លាំងចលករដ៏សំខាន់ដែលជំរុញទឹកចិត្តខ្ញុំឱ្យបន្តអភិវឌ្ឍខ្លួនជានិច្ច។"
-              />
+              <span data-l="en">Looking ahead, I aim to further deepen my expertise in Java and Spring Boot while exploring system design, microservices architecture, and cloud deployment. I'm also learning Python to support my personal projects and explore Data Science and Machine Learning — because <strong class="hl">continuous learning is what truly drives me</strong>.</span>
+              <span data-l="km">ទៅថ្ងៃអនាគត ខ្ញុំមានគោលបំណងបន្តពង្រឹងជំនាញផ្នែក Java និង Spring Boot ឱ្យកាន់តែស៊ីជម្រៅ រួមជាមួយការស្វែងយល់បន្ថែមអំពីការរចនាប្រព័ន្ធ (System Design) ស្ថាបត្យកម្ម Microservices និងការដាក់ឱ្យដំណើរការប្រព័ន្ធលើ Cloud (Cloud Deployment)។ ទន្ទឹមនឹងនេះ ខ្ញុំក៏កំពុងសិក្សាភាសា Python បន្ថែម ដើម្បីអភិវឌ្ឍគម្រោងផ្ទាល់ខ្លួន និងឈានទៅសិក្សាផ្នែក Data Science និង Machine Learning ផងដែរ ព្រោះ<strong class="hl">ការរៀនសូត្រឥតឈប់ឈរ</strong> គឺជាកម្លាំងចលករដ៏សំខាន់ដែលជំរុញទឹកចិត្តខ្ញុំឱ្យបន្តអភិវឌ្ឍខ្លួនជានិច្ច។</span>
             </p>
           </div>
 
           <StatsRow />
         </div>
 
-        <div class="reveal order-first flex w-full shrink-0 justify-center md:order-none md:w-5/12 md:justify-end">
-          <div class="group relative w-full max-w-sm md:max-w-full">
+        <div class="reveal order-first flex w-full shrink-0 justify-center md:sticky md:top-28 md:order-none md:w-5/12 md:justify-end">
+          <div class="about-photo group relative w-full max-w-sm md:max-w-full">
             <img
               src="/assets/images/sopheak-dream-img.webp"
               alt="Tun Sopheak"
@@ -216,7 +210,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
               height="800"
               loading="lazy"
               decoding="async"
-              class="h-auto w-full rounded-2xl object-cover object-top shadow-xl ring-2 ring-primary/20 transition duration-500 group-hover:ring-4 group-hover:ring-primary/40"
+              class="aspect-[4/5] h-auto w-full rounded-2xl object-cover object-top shadow-xl ring-2 ring-primary/20 transition duration-500 group-hover:ring-4 group-hover:ring-primary/40"
             />
             <div class="absolute -bottom-4 right-4 flex items-center gap-2.5 rounded-full border border-border bg-surface px-4 py-2 shadow-xl">
               <span class="text-sm font-semibold text-text-primary"><T en={photoBadge.en} km={photoBadge.km} /></span>
