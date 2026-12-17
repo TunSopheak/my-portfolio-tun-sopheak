@@ -46,8 +46,29 @@ function heroParallax(): void {
   hero.addEventListener("pointerleave", () => animate(solar, { x: 0, y: 0 }, spring));
 }
 
+// Hero card: tilts a little towards the mouse, and the photo moves the other way.
+// The movement itself is CSS (see .hero-text in global.css); here we only set the numbers.
+function heroCardTilt(): void {
+  const card = document.querySelector<HTMLElement>(".hero-text");
+  if (!card || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  card.addEventListener("pointermove", (event) => {
+    const box = card.getBoundingClientRect();
+    const dx = (event.clientX - box.left) / box.width - 0.5; // -0.5 … 0.5
+    const dy = (event.clientY - box.top) / box.height - 0.5;
+    card.style.setProperty("--ry", `${dx * 6}deg`);
+    card.style.setProperty("--rx", `${dy * -5}deg`);
+    card.style.setProperty("--px", `${dx * -18}px`);
+    card.style.setProperty("--py", `${dy * -10}px`);
+  });
+  card.addEventListener("pointerleave", () => {
+    ["--ry", "--rx", "--px", "--py"].forEach((name) => card.style.removeProperty(name));
+  });
+}
+
 if (!reduceMotion) {
   inView(".reveal", (el) => reveal(el), { margin: "0px 0px -8% 0px", amount: 0.08 });
   inView("[data-count]", (el) => countUp(el as HTMLElement), { amount: 0.4 });
   heroParallax();
+  heroCardTilt();
 }

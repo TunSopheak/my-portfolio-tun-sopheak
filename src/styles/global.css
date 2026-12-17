@@ -183,7 +183,13 @@ html[lang="km"] .hero-text > div:nth-of-type(3) { margin-top: 1.5rem; }
 /* Cut-out photo on the hero card, with a white sticker outline.
    Phones: standing on the top edge of the card. Wide screens: English outside the left edge,
    Khmer inside the card beside the name. */
-.hero-text { position: relative; }
+.hero-text {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.35s ease-out;
+}
+/* keep the tilt after the entrance animation ends */
+.hero-text.hero-in { animation-fill-mode: backwards; }
 .hero-figure {
   --gray: 1;
   --outline: #fff;
@@ -196,7 +202,8 @@ html[lang="km"] .hero-text > div:nth-of-type(3) { margin-top: 1.5rem; }
     drop-shadow(0 1px 0 var(--outline)) drop-shadow(0 -1px 0 var(--outline));
   -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent);
   mask-image: linear-gradient(to bottom, #000 68%, transparent);
-  transition: filter 0.5s ease, transform 0.5s ease;
+  translate: var(--px, 0px) var(--py, 0px);
+  transition: filter 0.5s ease, transform 0.5s ease, translate 0.35s ease-out;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
@@ -216,6 +223,12 @@ html[lang="km"] .hero-text > div:nth-of-type(3) { margin-top: 1.5rem; }
 }
 html[lang="en"] .hero-figure { left: 1rem; }
 html[lang="km"] .hero-figure { right: 1rem; }
+@media (hover: none) {
+  .hero-figure { animation: figure-bob 4.5s ease-in-out infinite; }
+}
+@keyframes figure-bob {
+  50% { translate: 0 -6px; }
+}
 @media (max-width: 1023px) {
   .hero-text { margin-top: 5rem; }
   /* stands in front of the card; solid over the card border, fades only below it */
@@ -593,7 +606,8 @@ body:has(dialog[open]) {
 
 /* 8. Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .hero-bg, .hero-in { animation: none !important; }
+  .hero-bg, .hero-in, .hero-figure { animation: none !important; }
+  .hero-text, .hero-figure { transform: none; translate: none; }
   #scroll-progress { display: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .orbit-ring,
