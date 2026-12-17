@@ -441,15 +441,10 @@ const heroSocials = visible(socials).filter((s) => s.featured);
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Touch screens have no hover: the photo turns to colour while touched and stays a moment,
-  // then goes back to grey
+  // Touch screens have no hover: tap the photo to switch between grey and colour
   const figure = document.querySelector<HTMLElement>(".hero-figure");
-  let greyTimer = 0;
   figure?.addEventListener("pointerdown", (e) => {
-    if (e.pointerType === "mouse") return;
-    clearTimeout(greyTimer);
-    figure.classList.add("is-color");
-    greyTimer = window.setTimeout(() => figure.classList.remove("is-color"), 2500);
+    if (e.pointerType !== "mouse") figure.classList.toggle("is-color");
   });
 
   // Typewriter (restarts when the language changes)

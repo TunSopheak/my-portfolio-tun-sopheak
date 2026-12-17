@@ -203,10 +203,16 @@ html[lang="km"] .hero-text > div:nth-of-type(3) { margin-top: 1.5rem; }
 }
 /* text always stays on top of the photo */
 .hero-text > *:not(.hero-figure) { position: relative; z-index: 1; }
-.hero-figure:hover,
 .hero-figure.is-color {
   --gray: 0;
   transform: translateY(-4px);
+}
+/* hover only with a real mouse; on touch it would stay "hovered" after a tap */
+@media (hover: hover) {
+  .hero-figure:hover {
+    --gray: 0;
+    transform: translateY(-4px);
+  }
 }
 html[lang="en"] .hero-figure { left: 1rem; }
 html[lang="km"] .hero-figure { right: 1rem; }
