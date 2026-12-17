@@ -389,7 +389,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
 
       <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
         <div class="reveal flex flex-col items-center gap-5 text-center lg:items-start lg:text-left">
-          <Icon name="rocket" class="animate-float h-16 w-16 text-primary drop-shadow-lg md:h-20 md:w-20" />
+          <Icon name="rocket" class="animate-float h-20 w-20 self-center text-primary drop-shadow-lg md:h-28 md:w-28" />
 
           <h3 class="text-2xl font-bold leading-tight text-text-primary sm:text-3xl md:text-4xl">
             <T en="Ready to build something " km="តស់បង្កើតស្នាដៃ " />
@@ -403,12 +403,12 @@ const heroSocials = visible(socials).filter((s) => s.featured);
             />
           </p>
 
-          <p class="items-center gap-2 text-sm text-text-muted">
+          <p class="flex items-center justify-center gap-2 self-center text-center text-sm text-text-muted">
             <span class="text-yellow-500" aria-hidden="true">⚡</span>
             <T en="I typically reply within 24 to 48 hours" km="ជាទូទៅខ្ញុំឆ្លើយតបក្នុងរយៈពេល ២៤ ទៅ ៤៨ ម៉ោង" />
           </p>
 
-          <div class="flex flex-wrap justify-center gap-3 lg:justify-start">
+          <div class="flex flex-wrap justify-center gap-3 self-center">
             {heroSocials.map((s) => (
               <a
                 href={s.href}
