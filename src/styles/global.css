@@ -197,6 +197,9 @@ html[lang="km"] .hero-text > div:nth-of-type(3) { margin-top: 1.5rem; }
   -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent);
   mask-image: linear-gradient(to bottom, #000 68%, transparent);
   transition: filter 0.5s ease, transform 0.5s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 /* text always stays on top of the photo */
 .hero-text > *:not(.hero-figure) { position: relative; z-index: 1; }
@@ -208,7 +211,16 @@ html[lang="km"] .hero-text > div:nth-of-type(3) { margin-top: 1.5rem; }
 html[lang="en"] .hero-figure { left: 1rem; }
 html[lang="km"] .hero-figure { right: 1rem; }
 @media (max-width: 1023px) {
-  .hero-text { margin-top: 6rem; }
+  .hero-text { margin-top: 4.5rem; }
+  /* stands in front of the card; solid over the card border, fades only below it */
+  .hero-figure {
+    bottom: calc(100% - 3.5rem);
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
+    mask-image: linear-gradient(to bottom, #000 82%, transparent);
+  }
+  /* the photo overlaps the first rows of the card: let touches reach it (links stay clickable) */
+  .hero-text > *:not(.hero-figure) { pointer-events: none; }
+  .hero-text a { pointer-events: auto; }
 }
 @media (min-width: 1024px) {
   html[lang="km"] .hero-figure {

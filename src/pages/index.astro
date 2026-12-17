@@ -403,7 +403,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
             />
           </p>
 
-          <p class="flex items-center gap-2 text-sm text-text-muted">
+          <p class="items-center gap-2 text-sm text-text-muted">
             <span class="text-yellow-500" aria-hidden="true">⚡</span>
             <T en="I typically reply within 24 to 48 hours" km="ជាទូទៅខ្ញុំឆ្លើយតបក្នុងរយៈពេល ២៤ ទៅ ៤៨ ម៉ោង" />
           </p>
@@ -441,9 +441,15 @@ const heroSocials = visible(socials).filter((s) => s.featured);
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Touch screens have no hover: tap the photo to switch between grey and colour
-  document.querySelector(".hero-figure")?.addEventListener("click", (e) => {
-    (e.currentTarget as HTMLElement).classList.toggle("is-color");
+  // Touch screens have no hover: the photo turns to colour while touched and stays a moment,
+  // then goes back to grey
+  const figure = document.querySelector<HTMLElement>(".hero-figure");
+  let greyTimer = 0;
+  figure?.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;
+    clearTimeout(greyTimer);
+    figure.classList.add("is-color");
+    greyTimer = window.setTimeout(() => figure.classList.remove("is-color"), 2500);
   });
 
   // Typewriter (restarts when the language changes)
