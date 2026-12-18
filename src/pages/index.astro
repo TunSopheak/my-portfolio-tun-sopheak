@@ -287,7 +287,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
                   )}
                 </div>
 
-                <ul class="space-y-2.5 border-t border-border pt-5 text-sm text-text-secondary">
+                <ul class="space-y-2.5 text-sm text-text-secondary">
                   <li class="flex items-start gap-2.5">
                     <Icon name="map-pin" class="mt-1 h-4 w-4 shrink-0 text-primary" />
                     <T en={job.location} km={km?.location} />
@@ -298,7 +298,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
                   </li>
                 </ul>
 
-                <div class="flex flex-wrap gap-2 border-t border-border pt-5">
+                <div class="flex flex-wrap gap-2">
                   {job.tags.map((tag) => <span class="chip !text-xs">{tag}</span>)}
                 </div>
               </div>

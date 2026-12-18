@@ -15,7 +15,7 @@ const cols = items.length >= 4 ? "lg:grid-cols-4" : items.length === 3 ? "lg:gri
 ---
 
 {items.length > 0 && (
-  <dl class:list={["stats-row mt-6 grid grid-cols-2 border-t border-border pt-4 text-center", cols]}>
+  <dl class:list={["stats-row mt-8 grid grid-cols-2 text-center", cols]}>
     {items.map((item) => <StatItem label={item.label} value={item.value} />)}
   </dl>
 )}

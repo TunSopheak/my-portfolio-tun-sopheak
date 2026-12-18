@@ -13,7 +13,7 @@ export function getStaticPaths() {
 
 const { project } = Astro.props;
 const km = project.km ?? {};
-const h2 = "mb-4 inline-block border-b border-border pb-3 text-2xl font-bold text-text-primary";
+const h2 = "mb-4 text-2xl font-bold text-text-primary";
 const label = "mb-1 text-xs font-semibold uppercase tracking-wider text-text-muted";
 ---
 
@@ -28,7 +28,7 @@ const label = "mb-1 text-xs font-semibold uppercase tracking-wider text-text-mut
       <BackLink href="/projects/" en="Back to All Projects" km="ត្រឡប់ទៅគម្រោងទាំងអស់" />
 
       <div class="flex flex-col gap-8">
-        <div class="flex flex-col justify-between gap-3 border-b border-border pb-6 md:flex-row md:items-end">
+        <div class="flex flex-col justify-between gap-3 pb-2 md:flex-row md:items-end">
           <h1 class="text-3xl font-bold tracking-tight text-text-primary md:text-5xl">
             <T en={project.title} km={km.title} />
           </h1>
@@ -77,7 +77,7 @@ const label = "mb-1 text-xs font-semibold uppercase tracking-wider text-text-mut
 
           <aside class="lg:col-span-1">
             <div class="card flex flex-col gap-6 p-6 lg:sticky lg:top-24">
-              <h3 class="border-b border-border pb-3 text-xl font-bold text-text-primary"><T en="Project Info" km="ព័ត៌មានគម្រោង" /></h3>
+              <h3 class="text-xl font-bold text-text-primary"><T en="Project Info" km="ព័ត៌មានគម្រោង" /></h3>
 
               <div>
                 <p class={label}><T en="Type" km="ប្រភេទ" /></p>
