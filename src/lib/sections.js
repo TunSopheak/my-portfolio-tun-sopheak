@@ -6,6 +6,7 @@ import { projects } from "../data/projects";
 import { activities } from "../data/activities";
 import { achievements } from "../data/achievements";
 import { education } from "../data/education";
+import { experience } from "../data/experience";
 import { skillGroups } from "../data/skills";
 
 /** Number of visible items for each list. A stat with `from: "projects"` reads from here. */
@@ -15,6 +16,7 @@ export const counts = {
   activities: visible(activities).length,
   achievements: visible(achievements).length,
   education: visible(education).length,
+  experience: visible(experience).length,
 };
 
 /** A section with nothing to show is left out of the page and its menu link is removed. */

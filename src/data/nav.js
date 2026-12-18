@@ -5,6 +5,7 @@ export const navItems = [
   { id: "hero", en: "Home", km: "ទំព័រដើម" },
   { id: "about", en: "About", km: "អំពីខ្ញុំ" },
   { id: "skills", en: "Skills", km: "ជំនាញ" },
+  { id: "experience", en: "Experience", km: "បទពិសោធន៍" },
   { id: "projects", en: "Projects", km: "គម្រោង" },
   { id: "education", en: "Education", km: "ការសិក្សា" },
   { id: "activities", en: "Activities", km: "សកម្មភាព" },
