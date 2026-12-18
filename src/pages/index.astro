@@ -179,7 +179,7 @@ const heroSocials = visible(socials).filter((s) => s.featured);
     <div class="container-x">
       <SectionHeading en="About Me" km="អំពីខ្ញុំ" />
 
-      <div class="flex flex-col items-center gap-10 md:flex-row md:items-start md:gap-12">
+      <div class="flex flex-col items-center gap-10 md:flex-row md:items-center md:gap-8">
         <div class="reveal about-card relative w-full flex-1 overflow-hidden rounded-2xl border border-border bg-surface/90 p-6 shadow-lg backdrop-blur-md md:p-8">
           <div class="about-text body-justify space-y-5 text-base leading-relaxed">
             <p>
@@ -199,8 +199,8 @@ const heroSocials = visible(socials).filter((s) => s.featured);
           <StatsRow />
         </div>
 
-        <div class="reveal order-first flex w-full shrink-0 justify-center md:sticky md:top-28 md:order-none md:w-5/12 md:justify-end">
-          <div class="about-photo group relative w-full max-w-sm md:max-w-full">
+        <div class="reveal order-first flex w-full shrink-0 justify-center md:order-none md:w-auto md:justify-center">
+          <div class="about-frame group relative w-full max-w-sm md:w-[22rem]">
             <img
               src="/assets/images/sopheak-dream-img.webp"
               alt="Tun Sopheak"
@@ -210,11 +210,13 @@ const heroSocials = visible(socials).filter((s) => s.featured);
               height="800"
               loading="lazy"
               decoding="async"
-              class="aspect-[4/5] h-auto w-full rounded-2xl object-cover object-top shadow-xl ring-2 ring-primary/20 transition duration-500 group-hover:ring-4 group-hover:ring-primary/40"
+              class="aspect-[4/5] h-auto w-full object-cover md:aspect-[2/3] object-top transition-transform duration-700 ease-out group-hover:scale-110"
             />
-            <div class="absolute -bottom-4 right-4 flex items-center gap-2.5 rounded-full border border-border bg-surface px-4 py-2 shadow-xl">
+            <div class="absolute bottom-4 right-4 flex items-center gap-2.5 rounded-full border border-border bg-surface/90 px-4 py-2 shadow-lg backdrop-blur-sm">
               <span class="text-sm font-semibold text-text-primary"><T en={photoBadge.en} km={photoBadge.km} /></span>
-              <Icon name="star" class="h-4 w-4 animate-pulse fill-yellow-500 text-yellow-500" />
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="animate-pulse text-yellow-500" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+              </svg>
             </div>
           </div>
         </div>
@@ -270,17 +272,28 @@ const heroSocials = visible(socials).filter((s) => s.featured);
           const last = i === shownEducation.length - 1;
           return (
             <li class="reveal relative pl-10 md:pl-14">
-              <!-- line segment down to the next item, and the dot (centred on the icon) -->
-              {!last && (
-                <span class="absolute left-3 top-12 -bottom-6 w-px -translate-x-1/2 bg-border md:left-5" aria-hidden="true"></span>
-              )}
+              <!-- flame trail down to the next item, and the node (centred on the icon) -->
               <span
                 class:list={[
-                  "absolute left-3 top-[2.625rem] h-3 md:top-[2.875rem] w-3 -translate-x-1/2 -translate-y-1/2 rounded-full md:left-5",
-                  item.active ? "bg-primary ring-4 ring-primary/20" : "border-2 border-primary bg-bg",
+                  "flame absolute left-3 top-12 w-[3px] -translate-x-1/2 overflow-hidden rounded-full md:left-5",
+                  // reaches the next node; the last one gets a short tail
+                  last ? "h-16" : "-bottom-[3.6rem] md:-bottom-[3.9rem]",
                 ]}
                 aria-hidden="true"
-              ></span>
+              >
+                <span class="flame-spark"></span>
+              </span>
+              <span
+                class:list={[
+                  "absolute left-3 top-[2.625rem] -translate-x-1/2 -translate-y-1/2 rounded-full md:left-5 md:top-[2.875rem]",
+                  item.active
+                    ? "node-live grid h-8 w-8 place-items-center bg-primary text-on-primary"
+                    : "node h-3.5 w-3.5 border-2 border-primary bg-bg",
+                ]}
+                aria-hidden="true"
+              >
+                {item.active && <Icon name="rocket" class="h-4 w-4 -rotate-45" />}
+              </span>
 
               <article class:list={["card flex gap-4 p-5 md:gap-5 md:p-6", item.active && "!border-primary/40"]}>
                 <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary p-2.5">
@@ -291,14 +304,17 @@ const heroSocials = visible(socials).filter((s) => s.featured);
                   <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span class="text-sm font-semibold text-primary">{item.years}</span>
                     {item.active && (
-                      <span class="inline-flex items-center gap-1.5 rounded-full bg-green-500/15 px-2.5 py-0.5 text-[11px] font-bold text-green-700 dark:text-green-400">
-                        <span class="h-1.5 w-1.5 rounded-full bg-green-500"></span>
+                      <span class="inline-flex items-center gap-2 rounded-full border border-green-500/30 bg-green-500/10 px-3 py-1 text-xs font-semibold leading-none text-green-700 dark:text-green-400">
+                        <span class="relative flex h-2 w-2">
+                          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-60"></span>
+                          <span class="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
+                        </span>
                         <T en="Active" km="កំពុងសិក្សា" />
                       </span>
                     )}
                   </div>
 
-                  <h3 class="mt-1 text-lg font-bold text-text-primary md:text-xl"><T en={item.title} km={km?.title} /></h3>
+                  <h3 class="mt-2 text-lg font-bold text-text-primary md:text-xl"><T en={item.title} km={km?.title} /></h3>
                   <p class="mt-0.5 text-sm font-medium text-text-secondary md:text-base"><T en={item.school} km={km?.school} /></p>
                   <p class="mt-1.5 flex items-center gap-1.5 text-xs text-text-muted">
                     <Icon name="map-pin" class="h-3.5 w-3.5 text-primary" />

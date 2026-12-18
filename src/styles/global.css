@@ -257,15 +257,29 @@ html[lang="km"] .hero-figure { right: 1rem; }
   .about-text { font-size: 1.0625rem; }
 }
 
-/* About card: accent line on top, big quote mark, key phrases in the brand colour */
-.about-card::before {
+/* About card: accent on two opposite corners, big quote mark, key phrases in the brand colour */
+.about-card::before,
+.about-card::after {
   content: "";
   position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--primary), transparent 70%);
+  width: 5rem;
+  height: 4.5rem;
+  pointer-events: none;
+  border: 0 solid var(--primary);
+}
+.about-card::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 1rem;
 }
 .about-card::after {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 1rem;
+}
+.about-text::before {
   content: "\201C";
   position: absolute;
   top: 0.5rem;
@@ -736,4 +750,41 @@ html:not([lang="km"]) .lang-list [data-set-lang="en"]::after {
 }
 @media (prefers-reduced-motion: reduce) {
   .animate-float { animation: none; }
+}
+
+/* Education timeline: a rocket node leaves a flame trail down the page */
+.flame {
+  background: linear-gradient(to bottom, var(--primary), color-mix(in srgb, var(--primary) 8%, transparent));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 55%, transparent);
+}
+.flame-spark {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 28%;
+  background: linear-gradient(to bottom, transparent, #fff);
+  opacity: 0.85;
+  animation: flame-run 2.4s ease-in infinite;
+}
+@keyframes flame-run {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(360%); }
+}
+.node { box-shadow: 0 0 8px color-mix(in srgb, var(--primary) 60%, transparent); }
+.node-live {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 22%, transparent), 0 0 18px color-mix(in srgb, var(--primary) 70%, transparent);
+  animation: node-pulse 2.4s ease-in-out infinite;
+}
+@keyframes node-pulse {
+  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--primary) 10%, transparent), 0 0 26px color-mix(in srgb, var(--primary) 85%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flame-spark, .node-live { animation: none; }
+}
+
+/* About photo: thin border and a soft glow, no heavy frame */
+.about-frame {
+  overflow: hidden; /* keeps the hover zoom inside the frame */
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+  box-shadow: 0 0 48px color-mix(in srgb, var(--primary) 22%, transparent), 0 10px 30px rgb(0 0 0 / 0.25);
 }
