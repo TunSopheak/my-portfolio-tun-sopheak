@@ -29,13 +29,6 @@ function countUp(el: HTMLElement): void {
   });
 }
 
-// About: paragraphs rise one by one, photo slides in from the right
-function aboutIn(el: Element): void {
-  animate(el.querySelectorAll(":scope > p"), { opacity: [0, 1], y: [20, 0] }, { duration: 0.6, ease: "easeOut", delay: stagger(0.15) });
-  const photo = document.querySelector(".about-photo");
-  if (photo) animate(photo, { opacity: [0, 1], x: [48, 0] }, { duration: 0.8, ease: "easeOut" });
-}
-
 // Hero: soft pointer parallax on the solar system
 function heroParallax(): void {
   const hero = document.getElementById("hero");
@@ -56,6 +49,5 @@ function heroParallax(): void {
 if (!reduceMotion) {
   inView(".reveal", (el) => reveal(el), { margin: "0px 0px -8% 0px", amount: 0.08 });
   inView("[data-count]", (el) => countUp(el as HTMLElement), { amount: 0.4 });
-  inView(".about-text", aboutIn, { amount: 0.2 });
-  heroParallax();
+    heroParallax();
 }
