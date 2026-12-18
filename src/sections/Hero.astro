@@ -113,7 +113,7 @@ const sparkleStyle = (s: Record<string, string>) =>
           {rings.map((planets, ring) => (
             <div class:list={["orbit-ring", ring === 0 ? "orbit-ring--outer" : "orbit-ring--inner"]}>
               {planets.map((p) => (
-                <div class="planet" style={`--a:${p.angle}deg`} title={p.name}>
+                <div class="planet" style={`--a:${p.angle}deg;--fit:${p.fit ?? 1}`} title={p.name}>
                   <img src={`/assets/icons/tech/${p.icon}.svg`} alt="" width="32" height="32" loading="lazy" decoding="async" />
                 </div>
               ))}

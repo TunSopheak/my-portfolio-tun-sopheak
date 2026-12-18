@@ -451,7 +451,7 @@ html[lang="km"] .hero-figure { right: 1rem; }
   --r-outer: calc(var(--size) * 0.66);
   --r-inner: calc(var(--size) * 0.46);
   --p-outer: clamp(38px, calc(var(--size) * 0.125), 54px);
-  --p-inner: clamp(32px, calc(var(--size) * 0.107), 46px);
+  --p-inner: var(--p-outer); /* every logo has the same size */
   position: relative;
   width: var(--size);
   height: var(--size);
@@ -459,7 +459,7 @@ html[lang="km"] .hero-figure { right: 1rem; }
 }
 /* phones: a little smaller so the outer icons stay on screen (they sit outside the box) */
 @media (max-width: 639px) {
-  .solar { --size: 210px; --p-outer: 34px; --p-inner: 28px; --r-inner: calc(var(--size) * 0.48); }
+  .solar { --size: 210px; --p-outer: 34px; --r-inner: calc(var(--size) * 0.48); }
 }
 /* the outer icons stick out of the box: keep that space free so they never touch the text next to it */
 @media (max-width: 1023px) {
@@ -556,24 +556,27 @@ body:has(dialog[open]) {
   margin: calc(var(--pl) / -2) 0 0 calc(var(--pl) / -2);
   display: grid;
   place-items: center;
-  border-radius: 9999px;
-  background: #fff;
-  border: 1px solid rgb(251 191 36 / 0.4);
-  box-shadow: 0 6px 18px rgb(0 0 0 / 0.12);
+  /* no circle behind the logo; the shadow on the image keeps it readable on any background */
   pointer-events: auto;
   transform: rotate(var(--a)) translateX(var(--rad));
-  transition: box-shadow 0.5s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .planet:hover {
-    box-shadow: 0 0 22px rgb(251 191 36 / 0.5), 0 6px 18px rgb(0 0 0 / 0.15);
+  .planet:hover img {
+    filter: drop-shadow(0 0 10px rgb(251 191 36 / 0.7)) drop-shadow(0 3px 8px rgb(0 0 0 / 0.25));
   }
 }
+/* With the script running the logos are moved by it (along the atom, or round the photo): no CSS spin */
+.solar.is-atom .orbit-ring { animation: none; }
+.solar.is-atom .planet { transform: none; will-change: transform; }
+.solar.is-atom .planet img { animation: none; }
 /* Counter-rotate so logos always stay upright while orbiting */
 .planet img {
-  width: 58%;
-  height: 58%;
+  width: 90%;
+  height: 90%;
   object-fit: contain;
+  scale: var(--fit, 1); /* evens out logos that fill their box differently */
+  filter: drop-shadow(0 3px 8px rgb(0 0 0 / 0.3));
+  transition: filter 0.4s ease;
   animation: upright var(--dur) linear infinite reverse;
 }
 @keyframes upright {
@@ -673,12 +676,13 @@ body:has(dialog[open]) {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0.45rem;
+  bottom: 8px; /* whole pixels: every underline has the same crisp thickness */
   height: 2px;
-  background: var(--primary);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
+  /* Drawn with background-size (not scale), so the line stays 2px tall while it wipes in and out */
+  background: linear-gradient(var(--primary), var(--primary)) no-repeat;
+  background-size: 0% 100%;
+  background-position: 100% 0; /* hidden: it wipes out towards the right */
+  transition: background-size 0.4s cubic-bezier(0.65, 0, 0.35, 1);
 }
 .nav-link:hover,
 .nav-link[data-active="true"] {
@@ -686,7 +690,16 @@ body:has(dialog[open]) {
 }
 .nav-link:hover::after,
 .nav-link[data-active="true"]::after {
-  transform: scaleX(1);
+  background-size: 100% 100%;
+  background-position: 0 0; /* shown: it wipes in from the left */
+}
+/* While the mouse is on a link, the current-section link steps back so only one is lit */
+nav:has(.nav-link:hover) .nav-link[data-active="true"]:not(:hover) {
+  color: var(--text-secondary);
+}
+nav:has(.nav-link:hover) .nav-link[data-active="true"]:not(:hover)::after {
+  background-size: 0% 100%;
+  background-position: 100% 0;
 }
 
 /* Language menu — the current choice comes from <html lang>, no JS needed */
@@ -769,18 +782,6 @@ html:not([lang="km"]) .lang-list [data-set-lang="en"]::after {
   background: linear-gradient(to bottom, var(--primary), color-mix(in srgb, var(--primary) 8%, transparent));
   box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 55%, transparent);
 }
-.flame-spark {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 28%;
-  background: linear-gradient(to bottom, transparent, #fff);
-  opacity: 0.85;
-  animation: flame-run 2.4s ease-in infinite;
-}
-@keyframes flame-run {
-  from { transform: translateY(-100%); }
-  to { transform: translateY(360%); }
-}
 .node { box-shadow: 0 0 8px color-mix(in srgb, var(--primary) 60%, transparent); }
 .node-live {
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 22%, transparent), 0 0 18px color-mix(in srgb, var(--primary) 70%, transparent);
@@ -790,7 +791,7 @@ html:not([lang="km"]) .lang-list [data-set-lang="en"]::after {
   50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--primary) 10%, transparent), 0 0 26px color-mix(in srgb, var(--primary) 85%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .flame-spark, .node-live { animation: none; }
+  .node-live { animation: none; }
 }
 
 /* About photo: thin border and a soft glow, no heavy frame */

@@ -1,164 +1,210 @@
-// Slowly turning sphere of Khmer letters behind the hero photo (<canvas data-sphere>).
+// Khmer letters round the hero photo (<canvas data-sphere>), drawn like an atom:
+// three ellipses cross over the photo, and the skill logos ride along them like electrons.
+// Hover (or tap on a phone) and the letters open out into rings round the photo, the logos
+// go back to their round orbits; leave and everything returns to the atom.
 // Each letter is drawn once to a small canvas and copied, so it stays fast.
 // It stops when the tab is hidden or the hero is off screen.
 
 const root = document.documentElement;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-// Six colours per theme, top to bottom of the sphere
-// glow = light around each letter, haze = light behind the sphere
+// One colour per theme (letters) and the light behind them
 const PALETTE = {
-  dark: {
-    colours: ["254,240,170", "253,224,71", "252,211,77", "251,191,36", "251,176,36", "245,158,11"],
-    shine: "255,255,238",
-    glow: "251,191,36",
-    haze: ["251,191,36,0.20", "249,135,52,0.07"],
-  },
-  light: {
-    colours: ["217,119,6", "202,95,6", "194,65,12", "217,100,10", "180,83,9", "194,75,12"],
-    shine: "217,119,6",
-    glow: "255,255,255",
-    haze: ["255,250,240,0.75", "251,191,36,0.16"],
-  },
+  dark: { ink: "252,211,77", haze: ["251,191,36,0.20", "249,135,52,0.07"] },
+  light: { ink: "194,65,12", haze: ["255,250,240,0.75", "251,191,36,0.16"] },
 };
-const SHADES = 6;
 
 // the 33 Khmer consonants, ក to អ
 const LETTERS = "កខគឃងចឆជឈញដឋឌឍណតថទធនបផពភមយរលវសហឡអ".split("");
 
 // the letter fills about 55% of its small picture, the rest is room for the glow
-const GLYPH_SPACE = 1;
 const GLYPH_FILL = 0.55;
 
+// Sizes below are in "radius units": 1 = half of the solar box (the photo reaches about 0.7)
+const ELLIPSE = { a: 1.28, b: 0.86 }; // long and short half-axis of each ellipse; the short one only just clears the photo (0.7) and a logo (0.13), so the logos never sit on the photo
+const STEP = Math.PI / 3; // the ellipses are 60 degrees apart
+const FLAT_RINGS = [0.9, 1.08, 1.26]; // the rings the letters open out into on hover
+const LETTER_SPEED = 0.00035; // radians per millisecond along a ring (about 18 s for a lap)
+const ATOM_SPEED = 0.00004; // the whole atom turns very slowly
+
 type Dot = {
-  x: number; y: number; z: number; color: number; letter: number;
-  phase: number; speed: number; // own rhythm for the twinkle and breathing
-  depth: number; sx: number; sy: number; size: number; alpha: number; // filled in every frame
+  k: number; // which ellipse / ring it is on
+  a: number; // its angle along it
+  letter: number;
+  ta: number; // its angle on the flat ring
+  delay: number; // leaves a little earlier or later on hover
+  phase: number; speed: number; // own rhythm for the twinkle
+  sx: number; sy: number; // screen position, filled in every frame
 };
 
-/** gradient position: mostly by height on the sphere, with a little noise so it does not look striped */
-const shade = (y: number) => Math.max(0, Math.min(SHADES - 1, Math.round(((y + 1) / 2) * 0.8 * (SHADES - 1) + Math.random() * 0.2 * (SHADES - 1))));
-const rhythm = () => ({ phase: Math.random() * Math.PI * 2, speed: 0.6 + Math.random() * 0.8, depth: 0, sx: 0, sy: 0, size: 0, alpha: 0 });
+/** Rotation (cos, sin) of each ellipse. Worked out once per frame, not once per letter. */
+const turns = FLAT_RINGS.map(() => ({ cos: 1, sin: 0 }));
+function setTurns(clock: number): void {
+  turns.forEach((turn, k) => {
+    const tilt = k * STEP + clock * ATOM_SPEED;
+    turn.cos = Math.cos(tilt);
+    turn.sin = Math.sin(tilt);
+  });
+}
 
-/** Letters spread evenly over a sphere (Fibonacci spiral), plus a few loose ones around it.
- *  Along the spiral the letters run in order ក, ខ, គ … អ, then start again. */
+/** A point on ellipse k at angle `along`, as x, y in radius units (call setTurns first). */
+function ellipsePoint(k: number, along: number): { x: number; y: number } {
+  const ex = Math.cos(along) * ELLIPSE.a;
+  const ey = Math.sin(along) * ELLIPSE.b;
+  const { cos, sin } = turns[k];
+  return { x: ex * cos - ey * sin, y: ex * sin + ey * cos };
+}
+
+/** Letters spread along the three ellipses, in order ក, ខ, គ … អ, then start again.
+ *  Rings that are longer when flat get more letters, so the spacing stays the same after hover. */
 function makeDots(count: number): Dot[] {
   const dots: Dot[] = [];
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  for (let i = 0; i < count; i++) {
-    const y = 1 - (2 * (i + 0.5)) / count;
-    const ring = Math.sqrt(1 - y * y);
-    const a = i * golden;
-    dots.push({ x: Math.cos(a) * ring, y, z: Math.sin(a) * ring, color: shade(y), letter: i % LETTERS.length, ...rhythm() });
-  }
-  for (let i = 0; i < count * 0.12; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const y = Math.random() * 2 - 1;
-    const ring = Math.sqrt(1 - y * y);
-    const far = 1.05 + Math.random() * 0.25;
-    dots.push({
-      x: Math.cos(a) * ring * far,
-      y: y * far,
-      z: Math.sin(a) * ring * far,
-      color: shade(y),
-      letter: Math.floor(Math.random() * LETTERS.length),
-      ...rhythm(),
-    });
-  }
+  const total = FLAT_RINGS.reduce((sum, r) => sum + r, 0);
+  let n = 0;
+  FLAT_RINGS.forEach((radius, k) => {
+    const letters = Math.round((count * radius) / total);
+    for (let i = 0; i < letters; i++, n++) {
+      dots.push({
+        k, a: (i / letters) * Math.PI * 2, letter: n % LETTERS.length,
+        ta: (i / letters) * Math.PI * 2, delay: Math.random(),
+        phase: Math.random() * Math.PI * 2, speed: 0.6 + Math.random() * 0.8, sx: 0, sy: 0,
+      });
+    }
+  });
   return dots;
 }
+
+type Planet = { el: HTMLElement; k: number; start: number; outer: boolean; angle: number; width: number };
 
 function createSphere(canvas: HTMLCanvasElement): void {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
+  const solar = canvas.closest<HTMLElement>(".solar");
 
   let dots: Dot[] = [];
-  let sprites: HTMLCanvasElement[][] = []; // sprites[colour][letter]
+  let sprites: HTMLCanvasElement[] = []; // sprites[letter]
+  let hazeCanvas: HTMLCanvasElement | null = null; // the light behind the letters, drawn once
   let size = 0;
-  let haze = PALETTE.light.haze;
-  let spin = Math.random() * Math.PI * 2; // turning around the vertical axis
-  let tiltX = 0.35; // the sphere leans a little, like in the picture
-  let aim = { x: 0, y: 0 }; // where the pointer wants the sphere to lean
-  let lean = { x: 0, y: 0 };
+  let glyph = 0; // size of one letter on screen, in CSS pixels
+  let dpr = 1;
   let last = 0;
-  let clock = 0; // milliseconds of animation, drives the twinkle and the sweeping light
+  let clock = 0; // milliseconds of animation, drives the movement and the twinkle
   let raf = 0;
   let visible = true;
+  let goal = 0; // 1 while the letters should open out into rings
+  let morph = 0; // 0 = atom, 1 = rings
 
-  /** Draw every letter once, in every colour, into its own small canvas (bold, with a soft glow). */
+  // The logos: five of them share the three ellipses, one after another
+  const planets: Planet[] = [...(solar?.querySelectorAll<HTMLElement>(".planet") ?? [])].map((el, i, all) => ({
+    el,
+    k: i % FLAT_RINGS.length,
+    // Every logo uses the same position along its ellipse (or the opposite one, for the second logo on an ellipse).
+    // Ellipses are 60 degrees apart, so two logos are then always at least half the long axis apart: they can never touch.
+    start: Math.floor(i / FLAT_RINGS.length) * Math.PI,
+    outer: !!el.closest(".orbit-ring--outer"),
+    angle: (parseFloat(el.style.getPropertyValue("--a")) * Math.PI) / 180 || 0,
+    width: 0, // measured when the size changes
+  }));
+
+  /** Draw every letter once, at the size it is shown (so it is copied without scaling), and the light behind them. */
   function buildSprites(): void {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const side = Math.round(GLYPH_SPACE * 40 * dpr);
+    const side = Math.max(16, Math.round(glyph * dpr));
     const theme = PALETTE[root.classList.contains("dark") ? "dark" : "light"];
-    haze = theme.haze;
-    sprites = [...theme.colours, theme.shine].map((colour) =>
-      LETTERS.map((letter) => {
-        const sprite = document.createElement("canvas");
-        sprite.width = sprite.height = side;
-        const c = sprite.getContext("2d")!;
-        c.font = `700 ${side * 0.55}px "Battambang", sans-serif`;
-        c.textAlign = "center";
-        c.textBaseline = "middle";
-        c.fillStyle = `rgb(${colour})`;
-        c.fillText(letter, side / 2, side / 2);
-        return sprite;
-      }),
-    );
+    sprites = LETTERS.map((letter) => {
+      const sprite = document.createElement("canvas");
+      sprite.width = sprite.height = side;
+      const c = sprite.getContext("2d")!;
+      c.font = `700 ${side * GLYPH_FILL}px "Battambang", sans-serif`;
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillStyle = `rgb(${theme.ink})`;
+      c.fillText(letter, side / 2, side / 2);
+      return sprite;
+    });
+
+    const unit = size * 0.357;
+    hazeCanvas = document.createElement("canvas");
+    hazeCanvas.width = hazeCanvas.height = Math.round(size * dpr);
+    const h = hazeCanvas.getContext("2d")!;
+    const glow = h.createRadialGradient(hazeCanvas.width / 2, hazeCanvas.width / 2, 0, hazeCanvas.width / 2, hazeCanvas.width / 2, unit * dpr * 1.2);
+    glow.addColorStop(0, `rgba(${theme.haze[0]})`);
+    glow.addColorStop(0.6, `rgba(${theme.haze[1]})`);
+    glow.addColorStop(1, "rgba(255,255,255,0)");
+    h.fillStyle = glow;
+    h.fillRect(0, 0, hazeCanvas.width, hazeCanvas.width);
+  }
+
+  const ease = (t: number) => t * t * (3 - 2 * t);
+
+  /** Move the logos: on their ellipse at rest, on their round orbit while the letters are in rings. */
+  function placePlanets(unit: number): void {
+    const phone = window.innerWidth < 640; // same breakpoint as the .solar sizes in global.css
+    const e = ease(morph);
+    const spots = planets.map((p) => {
+      const along = p.start + clock * LETTER_SPEED;
+      const onEllipse = ellipsePoint(p.k, along);
+      const radius = (p.outer ? 0.66 : phone ? 0.48 : 0.46) * 2; // r-outer / r-inner of the CSS, in radius units
+      const lap = p.angle + (clock / (p.outer ? 40000 : 22000)) * Math.PI * 2; // 40 s and 22 s like before
+      return {
+        x: (onEllipse.x + (Math.cos(lap) * radius - onEllipse.x) * e) * unit,
+        y: (onEllipse.y + (Math.sin(lap) * radius - onEllipse.y) * e) * unit,
+      };
+    });
+    // safety net while the logos travel between the ellipses and the round orbits
+    for (let i = 0; i < spots.length; i++) {
+      for (let j = i + 1; j < spots.length; j++) {
+        const dx = spots[j].x - spots[i].x;
+        const dy = spots[j].y - spots[i].y;
+        const gap = Math.hypot(dx, dy) || 0.01;
+        const need = (planets[i].width + planets[j].width) * 0.6;
+        if (gap >= need) continue;
+        const push = (need - gap) / 2;
+        spots[i].x -= (dx / gap) * push;
+        spots[i].y -= (dy / gap) * push;
+        spots[j].x += (dx / gap) * push;
+        spots[j].y += (dy / gap) * push;
+      }
+    }
+    planets.forEach((p, i) => (p.el.style.transform = `translate3d(${spots[i].x.toFixed(1)}px, ${spots[i].y.toFixed(1)}px, 0)`));
   }
 
   function draw(): void {
-    if (!sprites.length) return; // the font is still loading
-    const radius = size * 0.357; // the sphere is 1 / 1.4 of the canvas
+    if (!sprites.length || !hazeCanvas) return; // the font is still loading
+    const unit = size * 0.357; // canvas pixels per radius unit (the box is 1 / 1.4 of the canvas)
     const centre = size / 2;
-    const yaw = spin + lean.x;
-    const pitch = tiltX + lean.y;
-    const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
-    const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
-    const base = Math.max(0.8, radius / 220);
 
+    setTurns(clock);
     ctx!.clearRect(0, 0, size, size);
-    // soft light behind the sphere (also keeps the letters clear on a busy background)
-    const glow = ctx!.createRadialGradient(centre, centre, 0, centre, centre, radius * 1.2);
-    glow.addColorStop(0, `rgba(${haze[0]})`);
-    glow.addColorStop(0.6, `rgba(${haze[1]})`);
-    glow.addColorStop(1, "rgba(255,255,255,0)");
-    ctx!.fillStyle = glow;
-    ctx!.fillRect(0, 0, size, size);
+    ctx!.drawImage(hazeCanvas, 0, 0, size, size); // soft light behind the letters (also keeps them clear on a busy background)
 
     for (const d of dots) {
-      // gently breathing distance from the centre
-      const breathe = 1 + 0.035 * Math.sin(clock * 0.0009 * d.speed + d.phase);
-      // turn around Y, then lean around X
-      const x1 = d.x * cosY + d.z * sinY;
-      const z1 = -d.x * sinY + d.z * cosY;
-      const y2 = d.y * cosP - z1 * sinP;
-      const z2 = d.y * sinP + z1 * cosP;
-      const depth = Math.max(0, Math.min(1, (z2 + 1) / 2)); // 0 = back, 1 = front
-      const persp = 0.85 + 0.3 * depth; // a little perspective: the near side is a bit larger
-      d.depth = depth;
-      d.sx = centre + x1 * radius * breathe * persp;
-      d.sy = centre + y2 * radius * breathe * persp;
-      d.size = ((6 + 6 * depth) * base) / GLYPH_FILL;
-      const twinkle = 0.78 + 0.22 * Math.sin(clock * 0.0021 * d.speed + d.phase);
-      d.alpha = (0.25 + 0.75 * Math.pow(depth, 1.3)) * twinkle;
+      const p = ellipsePoint(d.k, d.a + clock * LETTER_SPEED);
+      let x = p.x, y = p.y;
+      if (morph > 0.001) {
+        // each letter leaves a little earlier or later, so the rings fill in like a wave
+        const t = Math.max(0, Math.min(1, morph * 1.5 - d.delay * 0.5));
+        const e = ease(t);
+        const turn = d.ta + (d.k % 2 ? -1 : 1) * clock * LETTER_SPEED * 0.4; // neighbouring rings turn opposite ways
+        x += (Math.cos(turn) * FLAT_RINGS[d.k] - x) * e;
+        y += (Math.sin(turn) * FLAT_RINGS[d.k] - y) * e;
+      }
+      d.sx = centre + x * unit;
+      d.sy = centre + y * unit;
     }
-    // far letters first, so the near ones are never hidden behind them
-    dots.sort((a, b) => a.depth - b.depth);
     for (const d of dots) {
-      ctx!.globalAlpha = d.alpha;
-      ctx!.drawImage(sprites[d.color][d.letter], d.sx - d.size / 2, d.sy - d.size / 2, d.size, d.size);
+      ctx!.globalAlpha = 0.8 * (0.78 + 0.22 * Math.sin(clock * 0.0021 * d.speed + d.phase));
+      ctx!.drawImage(sprites[d.letter], d.sx - glyph / 2, d.sy - glyph / 2, glyph, glyph);
     }
     ctx!.globalAlpha = 1;
+    placePlanets((solar?.clientWidth ?? 0) / 2); // CSS pixels per radius unit
   }
 
   function tick(now: number): void {
-    const dt = Math.min(now - last, 50); // a long pause must not make the sphere jump
+    const dt = Math.min(now - last, 50); // a long pause must not make the letters jump
     last = now;
     clock += dt;
-    spin += dt * 0.00014; // a calm turn, about one in 45 seconds
-    lean.x += (aim.x - lean.x) * 0.035; // ease slowly towards the pointer
-    lean.y += (aim.y - lean.y) * 0.035;
+    morph += (goal - morph) * (1 - Math.exp(-dt / 220));
+    if (Math.abs(goal - morph) < 0.002) morph = goal;
     draw();
     raf = requestAnimationFrame(tick);
   }
@@ -174,28 +220,41 @@ function createSphere(canvas: HTMLCanvasElement): void {
   };
 
   function resize(): void {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const phone = window.innerWidth < 640;
+    dpr = Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 2); // sharp enough, and lighter for a phone
     size = canvas.clientWidth;
     if (!size) return stop();
     canvas.width = canvas.height = Math.round(size * dpr);
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+    glyph = (9 * Math.max(0.8, (size * 0.357) / 220)) / GLYPH_FILL;
+    planets.forEach((p) => (p.width = p.el.offsetWidth));
     // fewer, bigger letters read better than many tiny ones (and fewer again on phones)
-    dots = makeDots(window.innerWidth < 640 ? 190 : 460);
+    dots = makeDots(phone ? 120 : 300);
+    buildSprites();
     if (reduceMotion) draw();
     else start();
   }
 
-  // lean a little towards the mouse (real mouse only)
-  const hero = document.getElementById("hero");
-  if (hero && finePointer && !reduceMotion) {
-    hero.addEventListener("pointermove", (event) => {
-      const box = hero.getBoundingClientRect();
-      aim = {
-        x: ((event.clientX - box.left) / box.width - 0.5) * 0.5,
-        y: ((event.clientY - box.top) / box.height - 0.5) * 0.3,
-      };
+  // hover (mouse) or tap (phone): the letters open into rings; leaving, or a few seconds later on a phone, closes them
+  if (solar && !reduceMotion) {
+    solar.classList.add("is-atom"); // the logos are moved from here, not by the CSS animation
+    let backTimer = 0;
+    const show = (on: boolean) => {
+      goal = on ? 1 : 0;
+      start();
+    };
+    solar.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") show(true);
     });
-    hero.addEventListener("pointerleave", () => (aim = { x: 0, y: 0 }));
+    solar.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") show(false);
+    });
+    solar.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse") return;
+      window.clearTimeout(backTimer);
+      show(goal === 0);
+      if (goal === 1) backTimer = window.setTimeout(() => show(false), 4000);
+    });
   }
 
   new ResizeObserver(resize).observe(canvas);
@@ -204,18 +263,15 @@ function createSphere(canvas: HTMLCanvasElement): void {
     if (visible) start();
     else stop();
   }).observe(canvas);
-  // theme change: draw the letters again in the new colours (a running loop picks them up by itself)
+  // theme change: draw the letters again in the new colour (a running loop picks them up by itself)
   new MutationObserver(() => {
-    buildSprites();
+    if (size) buildSprites();
     if (reduceMotion) draw();
   }).observe(root, { attributes: true, attributeFilter: ["class"] });
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
 
   // wait for the Khmer font (it is only downloaded when a Khmer letter is used), then start
-  document.fonts.load('700 24px "Battambang"', LETTERS.join("")).then(() => {
-    buildSprites();
-    resize();
-  });
+  document.fonts.load('700 24px "Battambang"', LETTERS.join("")).then(resize);
 }
 
 document.querySelectorAll<HTMLCanvasElement>("canvas[data-sphere]").forEach(createSphere);

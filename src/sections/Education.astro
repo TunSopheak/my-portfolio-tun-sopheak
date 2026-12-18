@@ -26,14 +26,12 @@ const shown = visible(education);
             <!-- flame trail down to the next item, and the node (centred on the icon) -->
             <span
               class:list={[
-                "flame absolute left-3 top-12 w-[3px] -translate-x-1/2 overflow-hidden rounded-full md:left-5",
+                "flame absolute left-3 top-12 w-[3px] -translate-x-1/2 rounded-full md:left-5",
                 // reaches the next node; the last one gets a short tail
                 last ? "h-16" : "-bottom-[3.6rem] md:-bottom-[3.9rem]",
               ]}
               aria-hidden="true"
-            >
-              <span class="flame-spark"></span>
-            </span>
+            ></span>
             <span
               class:list={[
                 "absolute left-3 top-[2.625rem] -translate-x-1/2 -translate-y-1/2 rounded-full md:left-5 md:top-[2.875rem]",

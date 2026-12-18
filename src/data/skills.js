@@ -93,15 +93,16 @@ export const skillGroups = [
 
 /**
  * Icons orbiting the profile photo in the hero: the "Core Stack" from the GitHub profile.
- * `ring` 0 = outer (slow), 1 = inner (fast). Angles are spread evenly per ring.
+ * `ring` 0 = outer (slow), 1 = inner (fast). Angles are spread evenly per ring. Six logos fit the atom best (two on each ellipse).
+ * `fit` makes a logo look the same size as the others: some drawings fill their box, some (the whale) are low and wide, so they get a number above 1.
  */
 export const orbitSkills = [
-  { name: "PostgreSQL", icon: "postgresql", ring: 0 },
-  { name: "Git", icon: "git", ring: 0 },
-  { name: "Docker", icon: "docker-v2", ring: 0 },
-  { name: "Java", icon: "java", ring: 1 },
-  { name: "Spring Boot", icon: "springboot", ring: 1 },
-  // were in the orbit before; kept here in case they come back
-  { name: "Python", icon: "python", ring: 1, show: false },
+  { name: "PostgreSQL", icon: "postgresql", ring: 0, fit: 1 },
+  { name: "Git", icon: "git", ring: 0, fit: 0.96 },
+  { name: "Docker", icon: "docker-v2", ring: 0, fit: 1.24 },
+  { name: "Java", icon: "java", ring: 1, fit: 1.13 },
+  { name: "Spring Boot", icon: "springboot", ring: 1, fit: 1 },
+  { name: "Python", icon: "python", ring: 1, fit: 1.13 },
+  // kept here in case it comes back (the atom fits six logos: two on each ellipse)
   { name: "Node.js", icon: "nodejs", ring: 1, show: false },
 ];
