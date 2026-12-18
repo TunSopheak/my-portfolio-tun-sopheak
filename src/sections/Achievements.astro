@@ -1,0 +1,29 @@
+---
+import T from "../components/T.astro";
+import Icon from "../components/Icon.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { visible } from "../lib/visible";
+import AchievementCard from "../components/AchievementCard.astro";
+import { achievements } from "../data/achievements";
+
+interface Props {
+  soft?: boolean;
+}
+const { soft = false } = Astro.props;
+const shown = visible(achievements);
+---
+
+<section id="achievements" class:list={["section", soft && "bg-soft-bg"]}>
+  <div class="container-x">
+    <SectionHeading section="achievements" />
+    <div class="card-grid">
+      {shown.map((achievement) => <AchievementCard achievement={achievement} />)}
+    </div>
+    <div class="mt-12 text-center">
+      <a href="/achievements/" class="btn btn-primary group/btn !px-7 !py-3">
+        <T k="achievements.viewAll" />
+        <Icon name="arrow" class="h-5 w-5 transition-transform group-hover/btn:translate-x-1" />
+      </a>
+    </div>
+  </div>
+</section>

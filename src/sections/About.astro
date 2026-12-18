@@ -1,0 +1,60 @@
+---
+import T from "../components/T.astro";
+import Icon from "../components/Icon.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+
+import StatsRow from "../components/StatsRow.astro";
+import { t } from "../i18n";
+
+const paragraphs: { en: string[]; km: string[] } = t("about.paragraphs");
+import { photoBadge } from "../data/profile";
+import { highlight } from "../lib/highlight";
+
+interface Props {
+  soft?: boolean;
+}
+const { soft = false } = Astro.props;
+---
+
+<section id="about" class:list={["section", soft && "bg-soft-bg"]}>
+  <div class="container-x">
+    <SectionHeading section="about" />
+
+    <div class="flex flex-col items-center gap-10 md:flex-row md:items-center md:gap-8">
+      <div class="reveal about-card relative w-full flex-1 rounded-2xl border border-border bg-surface p-6 shadow-lg md:p-8">
+        <div class="about-text body-justify space-y-5 text-base leading-relaxed">
+          {paragraphs.en.map((en, i) => (
+            <p>
+              <span data-l="en" set:html={highlight(en)} />
+              <span data-l="km" set:html={highlight(paragraphs.km[i] ?? en)} />
+            </p>
+          ))}
+        </div>
+
+        <StatsRow />
+      </div>
+
+      <div class="reveal order-first flex w-full shrink-0 justify-center md:order-none md:w-auto md:justify-center">
+        <div class="about-frame group relative w-full max-w-sm md:w-[22rem]">
+          <img
+            src="/assets/images/sopheak-dream-img.webp"
+            alt={t("site.name").en}
+            data-alt-en={t("site.name").en}
+            data-alt-km={t("site.name").km}
+            width="800"
+            height="800"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[4/5] h-auto w-full object-cover md:aspect-[2/3] object-top transition-transform duration-700 ease-out group-hover:scale-110"
+          />
+          <div class="absolute bottom-4 right-4 flex items-center gap-2.5 rounded-full border border-border bg-surface/90 px-4 py-2 shadow-lg backdrop-blur-sm">
+            <span class="text-sm font-semibold text-text-primary"><T en={photoBadge.en} km={photoBadge.km} /></span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="animate-pulse text-yellow-500" aria-hidden="true">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

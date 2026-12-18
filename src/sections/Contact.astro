@@ -1,0 +1,59 @@
+---
+import T from "../components/T.astro";
+import Icon from "../components/Icon.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+
+import ContactForm from "../components/ContactForm.astro";
+import { featuredSocials } from "../data/profile";
+
+interface Props {
+  soft?: boolean;
+}
+const { soft = false } = Astro.props;
+---
+
+<section id="contact" class:list={["section", soft && "bg-soft-bg"]}>
+  <div class="container-x">
+    <SectionHeading section="contact" />
+
+    <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
+      <div class="reveal flex flex-col items-center gap-5 text-center lg:items-start lg:text-left">
+        <Icon name="rocket" class="animate-float h-20 w-20 self-center text-primary drop-shadow-lg md:h-28 md:w-28" />
+
+        <h3 class="text-2xl font-bold leading-tight text-text-primary sm:text-3xl md:text-4xl">
+          <T k="contact.title.before" />
+        <span class="text-primary"><T k="contact.title.accent" /></span>
+        <T k="contact.title.after" />
+        </h3>
+        <p class="body-justify max-w-lg text-base leading-relaxed text-text-secondary">
+          <T k="contact.text" />
+        </p>
+
+        <p class="flex items-center justify-center gap-2 self-center text-center text-sm text-text-muted">
+          <span class="text-yellow-500" aria-hidden="true">⚡</span>
+          <T k="contact.reply" />
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-3 self-center">
+          {featuredSocials.map((s) => (
+            <a
+              href={s.href}
+              target={s.id === "email" ? undefined : "_blank"}
+              rel="noopener noreferrer"
+              aria-label={s.label}
+              data-aria-en={s.label}
+              data-aria-km={s.labelKm ?? s.label}
+              class="grid h-12 w-12 place-items-center rounded-xl border border-border bg-surface text-text-secondary transition hover:-translate-y-0.5 hover:border-primary hover:bg-primary/10 hover:text-primary"
+            >
+              <Icon name={s.icon} class="h-5 w-5" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="reveal">
+        <ContactForm />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,5 +1,6 @@
 // Newest first. `icon` is a file in /public/assets/icons/education/.
 
+/** @type {import('./types').Education[]} */
 export const education = [
   {
     id: "rupp",

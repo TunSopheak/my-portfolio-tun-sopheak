@@ -7,6 +7,7 @@ const figures = {
   sites: "10+",
 };
 
+/** @type {import('./types').Experience[]} */
 export const experience = [
   {
     id: "udaya",

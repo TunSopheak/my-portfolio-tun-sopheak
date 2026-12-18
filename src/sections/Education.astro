@@ -1,0 +1,91 @@
+---
+import T from "../components/T.astro";
+import Icon from "../components/Icon.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { visible } from "../lib/visible";
+import { education } from "../data/education";
+
+interface Props {
+  soft?: boolean;
+}
+const { soft = false } = Astro.props;
+const shown = visible(education);
+---
+
+<section id="education" class:list={["section", soft && "bg-soft-bg"]}>
+  <div class="container-x max-w-3xl">
+    <SectionHeading section="education" />
+
+    <!-- One column on every screen -->
+    <ol class="space-y-6">
+      {shown.map((item, i) => {
+        const km = item.km;
+        const last = i === shown.length - 1;
+        return (
+          <li class="reveal relative pl-10 md:pl-14">
+            <!-- flame trail down to the next item, and the node (centred on the icon) -->
+            <span
+              class:list={[
+                "flame absolute left-3 top-12 w-[3px] -translate-x-1/2 overflow-hidden rounded-full md:left-5",
+                // reaches the next node; the last one gets a short tail
+                last ? "h-16" : "-bottom-[3.6rem] md:-bottom-[3.9rem]",
+              ]}
+              aria-hidden="true"
+            >
+              <span class="flame-spark"></span>
+            </span>
+            <span
+              class:list={[
+                "absolute left-3 top-[2.625rem] -translate-x-1/2 -translate-y-1/2 rounded-full md:left-5 md:top-[2.875rem]",
+                item.active
+                  ? "node-live grid h-8 w-8 place-items-center bg-primary text-on-primary"
+                  : "node h-3.5 w-3.5 border-2 border-primary bg-bg",
+              ]}
+              aria-hidden="true"
+            >
+              {item.active && <Icon name="rocket" class="h-4 w-4 -rotate-45" />}
+            </span>
+
+            <article class:list={["card flex gap-4 p-5 md:gap-5 md:p-6", item.active && "!border-primary/40"]}>
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary p-2.5">
+                <img src={`/assets/icons/education/${item.icon}.svg`} alt="" width="24" height="24" loading="lazy" class="h-full w-full object-contain" />
+              </span>
+
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span class="text-sm font-semibold text-primary">{item.years}</span>
+                  {item.active && (
+                    <span class="inline-flex items-center gap-2 rounded-full border border-green-500/30 bg-green-500/10 px-3 py-1 text-xs font-semibold leading-none text-green-700 dark:text-green-400">
+                      <span class="relative flex h-2 w-2">
+                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-60"></span>
+                        <span class="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
+                      </span>
+                      <T k="education.active" />
+                    </span>
+                  )}
+                </div>
+
+                <h3 class="mt-2 text-lg font-bold text-text-primary md:text-xl"><T en={item.title} km={km?.title} /></h3>
+                <p class="mt-0.5 text-sm font-medium text-text-secondary md:text-base"><T en={item.school} km={km?.school} /></p>
+                <p class="mt-1.5 flex items-center gap-1.5 text-xs text-text-muted">
+                  <Icon name="map-pin" class="h-3.5 w-3.5 text-primary" />
+                  <T en={item.location} km={km?.location} />
+                </p>
+
+                {item.description && (
+                  <p class="body-justify mt-3 text-sm leading-relaxed text-text-secondary">
+                    <T en={item.description} km={km?.description} />
+                  </p>
+                )}
+
+                <div class="mt-3 flex flex-wrap gap-2">
+                  {item.tags.map((tag, t) => <span class="chip"><T en={tag} km={km?.tags?.[t]} /></span>)}
+                </div>
+              </div>
+            </article>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</section>

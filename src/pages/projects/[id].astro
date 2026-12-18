@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { t } from "../../i18n";
 import BackLink from "../../components/BackLink.astro";
 import T from "../../components/T.astro";
 import Icon from "../../components/Icon.astro";
@@ -18,14 +19,14 @@ const label = "mb-1 text-xs font-semibold uppercase tracking-wider text-text-mut
 ---
 
 <BaseLayout
-  title={`${project.title} — Tun Sopheak`}
-  titleKm={`${km.title ?? project.title} — ទុន សុភ័ក្ខ`}
+  title={`${project.title}${t("meta.projectSuffix").en}`}
+  titleKm={`${km.title ?? project.title}${t("meta.projectSuffix").km}`}
   description={project.description}
   descriptionKm={km.description}
 >
   <section class="section min-h-screen bg-soft-bg">
     <div class="container-x">
-      <BackLink href="/projects/" en="Back to All Projects" km="ត្រឡប់ទៅគម្រោងទាំងអស់" />
+      <BackLink href="/projects/" k="back.projects" />
 
       <div class="flex flex-col gap-8">
         <div class="flex flex-col justify-between gap-3 pb-2 md:flex-row md:items-end">
@@ -37,7 +38,7 @@ const label = "mb-1 text-xs font-semibold uppercase tracking-wider text-text-mut
 
         <div class="card relative aspect-video overflow-hidden bg-primary/5">
           <div class="absolute inset-0 grid place-items-center text-sm font-medium text-text-muted">
-            <T en="Project image coming soon" km="រូបភាពគម្រោងនឹងដាក់បង្ហាញឆាប់ៗនេះ" />
+            <T k="project.imageSoon" />
           </div>
           <img src={project.image} alt={project.title} data-alt-en={project.title} data-alt-km={km.title ?? project.title} width="1200" height="750" decoding="async" class="relative h-full w-full object-cover" onerror="this.remove()" />
         </div>
@@ -45,18 +46,18 @@ const label = "mb-1 text-xs font-semibold uppercase tracking-wider text-text-mut
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-3 lg:gap-16">
           <div class="flex flex-col gap-10 lg:col-span-2">
             <div>
-              <h2 class={h2}><T en="Overview" km="ទិដ្ឋភាពទូទៅ" /></h2>
+              <h2 class={h2}><T k="project.overview" /></h2>
               <p class="body-justify text-base leading-relaxed text-text-secondary">
                 <T
-                  en={project.overview ?? "No overview provided yet."}
-                  km={km.overview ?? (project.overview ? undefined : "មិនទាន់មានទិដ្ឋភាពទូទៅនៅឡើយទេ។")}
+                  en={project.overview ?? t("project.noOverview").en}
+                  km={km.overview ?? (project.overview ? undefined : t("project.noOverview").km)}
                 />
               </p>
             </div>
 
             {project.features && project.features.length > 0 && (
               <div>
-                <h2 class={h2}><T en="Key Features" km="មុខងារសំខាន់ៗ" /></h2>
+                <h2 class={h2}><T k="project.features" /></h2>
                 <ul class="list-inside list-disc space-y-3 text-base leading-relaxed text-text-secondary marker:text-primary">
                   {project.features.map((feature, i) => (
                     <li><T en={feature} km={km.features?.[i]} /></li>
@@ -67,7 +68,7 @@ const label = "mb-1 text-xs font-semibold uppercase tracking-wider text-text-mut
 
             {project.tags.length > 0 && (
               <div>
-                <h2 class={h2}><T en="Technologies Used" km="បច្ចេកវិទ្យាដែលបានប្រើ" /></h2>
+                <h2 class={h2}><T k="project.tech" /></h2>
                 <div class="flex flex-wrap gap-2.5">
                   {project.tags.map((tag) => <span class="chip !px-4 !py-2 !text-sm">{tag}</span>)}
                 </div>
@@ -77,34 +78,34 @@ const label = "mb-1 text-xs font-semibold uppercase tracking-wider text-text-mut
 
           <aside class="lg:col-span-1">
             <div class="card flex flex-col gap-6 p-6 lg:sticky lg:top-24">
-              <h3 class="text-xl font-bold text-text-primary"><T en="Project Info" km="ព័ត៌មានគម្រោង" /></h3>
+              <h3 class="text-xl font-bold text-text-primary"><T k="project.info" /></h3>
 
               <div>
-                <p class={label}><T en="Type" km="ប្រភេទ" /></p>
+                <p class={label}><T k="project.type" /></p>
                 <p class="font-medium text-text-secondary"><T en={project.type} km={km.type} /></p>
               </div>
 
               <div>
-                <p class={label}><T en="Live Site" km="គេហទំព័រផ្ទាល់" /></p>
+                <p class={label}><T k="project.liveSite" /></p>
                 {project.liveDemo ? (
                   <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary hover:underline">
                     <Icon name="external" class="h-4 w-4" />
-                    <T en="Visit Live Site" km="ចូលមើលគេហទំព័រ" />
+                    <T k="project.visitLive" />
                   </a>
                 ) : (
-                  <p class="text-sm italic text-text-muted"><T en="Not available" km="មិនមាន" /></p>
+                  <p class="text-sm italic text-text-muted"><T k="project.notAvailable" /></p>
                 )}
               </div>
 
               <div>
-                <p class={label}><T en="Source Code" km="កូដប្រភព" /></p>
+                <p class={label}><T k="project.source" /></p>
                 {project.github ? (
                   <a href={project.github} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 text-sm text-text-secondary transition hover:text-primary">
                     <Icon name="github" class="h-4 w-4" />
-                    <T en="View on GitHub" km="មើលនៅ GitHub" />
+                    <T k="project.viewGithub" />
                   </a>
                 ) : (
-                  <p class="text-sm italic text-text-muted"><T en="Private / Not available" km="ឯកជន / មិនទាន់មាន" /></p>
+                  <p class="text-sm italic text-text-muted"><T k="project.private" /></p>
                 )}
               </div>
             </div>

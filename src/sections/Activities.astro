@@ -1,0 +1,30 @@
+---
+import T from "../components/T.astro";
+import Icon from "../components/Icon.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { visible } from "../lib/visible";
+import ActivityCard from "../components/ActivityCard.astro";
+import { activities } from "../data/activities";
+
+interface Props {
+  soft?: boolean;
+}
+const { soft = false } = Astro.props;
+const shown = visible(activities);
+---
+
+<section id="activities" class:list={["section", soft && "bg-soft-bg"]}>
+  <div class="container-x">
+    <SectionHeading section="activities" />
+    <div class="activity-stage reveal" data-carousel>
+      <div class="activity-ring" data-ring>
+        {shown.map((activity) => <ActivityCard activity={activity} />)}
+      </div>
+    </div>
+    {/* {shown.length > 1 && (
+      <p class="text-center text-sm text-text-muted">
+        <T k="activities.drag" />
+      </p>
+    )} */}
+  </div>
+</section>

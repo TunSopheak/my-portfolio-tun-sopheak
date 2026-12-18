@@ -51,3 +51,41 @@ export interface Achievement {
   tags: string[];
   km?: Partial<Pick<Achievement, "title" | "description" | "type" | "tags">>;
 }
+
+export interface Education {
+  id: string;
+  show?: boolean;
+  /** File name (without .svg) in public/assets/icons/education/ */
+  icon: string;
+  years: string;
+  /** The one you are studying now: gets the pulsing node and the "Active" badge */
+  active?: boolean;
+  title: string;
+  school: string;
+  location: string;
+  tags: string[];
+  description?: string;
+  km?: Partial<Pick<Education, "title" | "school" | "location" | "tags" | "description">>;
+}
+
+export interface Experience {
+  id: string;
+  show?: boolean;
+  /** Current job: gets the live badge */
+  active?: boolean;
+  /** Small label next to the period, e.g. "Internship" */
+  badge?: string;
+  role: string;
+  company: string;
+  url?: string;
+  /** Without a logo the card shows a briefcase icon */
+  logo?: string;
+  location: string;
+  period: string;
+  schedule?: string;
+  highlights: string[];
+  /** One line shown in the "learning" callout */
+  learning?: string;
+  tags: string[];
+  km?: Partial<Pick<Experience, "badge" | "role" | "location" | "period" | "schedule" | "highlights" | "learning">>;
+}

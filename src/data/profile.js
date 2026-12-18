@@ -1,6 +1,8 @@
 // Contact details used by the hero, contact section and footer.
 // Change a link here and it updates everywhere.
 
+import { visible } from "../lib/visible";
+
 export const email = "sopheaktun.tsp@gmail.com";
 
 export const cvFile = "/assets/files/Tun_Sopheak - Curriculum_Vitae - Full_Stack_Developer.pdf";
@@ -26,3 +28,6 @@ export const location = {
 
 /** Footer "Tech Stack": same as the "Core Stack" on the GitHub profile */
 export const footerTech = ["Java", "Spring Boot", "PostgreSQL", "Docker", "Git"];
+
+/** Icon buttons shown in the hero and the contact section */
+export const featuredSocials = visible(socials).filter((s) => s.featured);

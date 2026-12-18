@@ -1,14 +1,15 @@
 // One list drives the desktop menu, the mobile menu and the footer links.
-// `id` must match a <section id="..."> on the home page.
+// `id` must match a <section id="..."> on the home page; the label is `nav.<id>` in src/i18n.
+// Add `show: false` to hide an item.
 
 export const navItems = [
-  { id: "hero", en: "Home", km: "ទំព័រដើម" },
-  { id: "about", en: "About", km: "អំពីខ្ញុំ" },
-  { id: "skills", en: "Skills", km: "ជំនាញ" },
-  { id: "experience", en: "Experience", km: "បទពិសោធន៍" },
-  { id: "projects", en: "Projects", km: "គម្រោង" },
-  { id: "education", en: "Education", km: "ការសិក្សា" },
-  { id: "activities", en: "Activities", km: "សកម្មភាព" },
-  { id: "achievements", en: "Achievements", km: "សមិទ្ធផល" },
-  { id: "contact", en: "Contact", km: "ទំនាក់ទំនង" },
+  { id: "hero" },
+  { id: "about" },
+  { id: "skills" },
+  { id: "experience" },
+  { id: "projects" },
+  { id: "education" },
+  { id: "activities" },
+  { id: "achievements" },
+  { id: "contact" },
 ];

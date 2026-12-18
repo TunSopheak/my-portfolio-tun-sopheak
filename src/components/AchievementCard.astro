@@ -38,12 +38,12 @@ const km = achievement.km ?? {};
       {achievement.certificate ? (
         <a href={achievement.certificate} target="_blank" rel="noopener noreferrer" class="btn btn-primary w-full">
           <Icon name="eye" class="h-4 w-4" />
-          <T en="View Certificate" km="មើលវិញ្ញាបនបត្រ" />
+          <T k="achievements.viewCertificate" />
         </a>
       ) : (
         <span class="btn w-full cursor-default border border-yellow-500/40 bg-yellow-500/10 text-yellow-700 dark:text-yellow-400">
           <Icon name="clock" class="h-4 w-4" />
-          <T en="Certificate Pending" km="កំពុងរង់ចាំវិញ្ញាបនបត្រ" />
+          <T k="achievements.pending" />
         </span>
       )}
     </div>

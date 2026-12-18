@@ -1,0 +1,210 @@
+---
+import T from "../components/T.astro";
+import Icon from "../components/Icon.astro";
+import { t } from "../i18n";
+import { orbitSkills } from "../data/skills";
+import { cvFile, featuredSocials } from "../data/profile";
+import { visible } from "../lib/visible";
+
+const rings = [0, 1].map((ring) => {
+  const items = visible(orbitSkills).filter((s) => s.ring === ring);
+  return items.map((s, i) => ({ ...s, angle: (360 / items.length) * i }));
+});
+
+// Little twinkles around the photo
+const sparkles: Record<string, string>[] = [
+  { top: "6%", left: "12%", t: "2.8s", dl: "0s" },
+  { top: "10%", right: "6%", t: "3.5s", dl: "0.6s" },
+  { bottom: "8%", left: "8%", t: "3.2s", dl: "1.2s" },
+  { bottom: "12%", right: "9%", t: "4s", dl: "0.3s" },
+  { top: "42%", left: "2%", t: "2.5s", dl: "0.9s" },
+  { top: "36%", right: "2%", t: "3.8s", dl: "1.5s" },
+];
+const sparkleStyle = (s: Record<string, string>) =>
+  Object.entries(s)
+    .map(([k, v]) => (k === "t" ? `--t:${v}` : k === "dl" ? `--dl:${v}` : `${k}:${v}`))
+    .join(";");
+---
+
+<section id="hero" class="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden py-12 md:py-16">
+  <div class="pointer-events-none absolute inset-0 -z-20 overflow-hidden" aria-hidden="true">
+    <img
+      src="/assets/images/khmer-bg.webp"
+      alt=""
+      width="1920"
+      height="1080"
+      decoding="async"
+      loading="lazy"
+      class="hero-bg hidden h-full w-full object-cover object-center opacity-30 md:block dark:opacity-45"
+    />
+    <canvas data-network data-density="9000" class="absolute inset-0 h-full w-full md:hidden"></canvas>
+    <div class="absolute inset-0 bg-gradient-to-b from-bg/40 via-bg/60 to-bg lg:bg-gradient-to-r lg:from-bg lg:via-bg/70 lg:to-bg/20"></div>
+  </div>
+
+  <div class="container-x relative">
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <!-- Text -->
+      <div class="hero-text hero-in rounded-2xl border border-border bg-surface/80 p-6 text-center shadow-lg backdrop-blur-md md:p-8 lg:text-left" style="--i:0">
+        <img
+          src="/assets/images/sopheak-cutout.webp"
+          alt=""
+          width="416"
+          height="773"
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+          class="hero-figure"
+        />
+        <div class="mb-5 flex justify-center lg:justify-center">
+          <span class="inline-flex items-center gap-2 rounded-full border border-green-400/50 bg-green-500/10 px-4 py-1.5 text-sm font-medium text-green-700 dark:text-green-300">
+            <span class="h-2.5 w-2.5 animate-pulse rounded-full bg-green-500"></span>
+            <T k="hero.status" />
+          </span>
+        </div>
+
+        <p class="text-lg text-text-secondary md:text-xl"><T k="hero.greeting" /></p>
+        <h1 class="text-4xl font-bold tracking-tight text-text-primary md:text-6xl lg:text-7xl"><T k="hero.name" /></h1>
+
+        <p class="mt-3 min-h-[2.5rem] text-2xl font-medium text-primary md:text-3xl">
+          <span id="typed-role" data-roles={JSON.stringify(t("hero.roles"))}>{t("hero.roles").en[0]}</span><span class="cursor-blink" aria-hidden="true">|</span>
+        </p>
+
+        <p class="mx-auto mt-6 max-w-lg text-base leading-relaxed text-text-secondary md:text-lg lg:mx-0">
+          <T k="hero.tagline" />
+        </p>
+        <p class="mt-4 flex items-center justify-center gap-2 text-sm text-text-muted lg:justify-start">
+          <T k="hero.affiliation" />
+        </p>
+
+        <div class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-center">
+          <a href="#projects" class="btn btn-primary group/btn !px-7 !py-3">
+            <T k="hero.viewProjects" />
+            <Icon name="arrow" class="h-5 w-5 transition-transform group-hover/btn:translate-x-1" />
+          </a>
+          <a href={cvFile} download class="btn btn-outline !px-7 !py-3">
+            <Icon name="download" class="h-5 w-5" />
+            <T k="hero.downloadCv" />
+          </a>
+        </div>
+
+        <div class="mt-8 flex items-center justify-center gap-2 lg:justify-center">
+          {featuredSocials.map((s) => (
+            <a
+              href={s.href}
+              target={s.id === "email" ? undefined : "_blank"}
+              rel="noopener noreferrer"
+              aria-label={s.label}
+              data-aria-en={s.label}
+              data-aria-km={s.labelKm ?? s.label}
+              class="grid h-12 w-12 place-items-center rounded-xl border border-border bg-surface text-text-secondary transition hover:-translate-y-0.5 hover:border-primary hover:bg-primary/10 hover:text-primary"
+            >
+              <Icon name={s.icon} class="h-5 w-5" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Solar system -->
+      <div class="hero-in order-first flex justify-center lg:order-none xl:justify-end" style="--i:0">
+        <div class="solar" aria-hidden="true">
+          <!-- turning sphere of dots behind the photo (scripts/particle-sphere.ts) -->
+          <canvas data-sphere class="particle-sphere"></canvas>
+
+          {rings.map((planets, ring) => (
+            <div class:list={["orbit-ring", ring === 0 ? "orbit-ring--outer" : "orbit-ring--inner"]}>
+              {planets.map((p) => (
+                <div class="planet" style={`--a:${p.angle}deg`} title={p.name}>
+                  <img src={`/assets/icons/tech/${p.icon}.svg`} alt="" width="32" height="32" loading="lazy" decoding="async" />
+                </div>
+              ))}
+            </div>
+          ))}
+
+          <!-- Profile photo = the sun -->
+          <div class="absolute inset-[15%] z-20 overflow-hidden rounded-full bg-soft-bg shadow-[0_0_60px_rgba(251,191,36,0.3)] ring-2 ring-primary/70">
+            <img
+              src="/assets/images/tun-sopheak-profile.webp"
+              alt={t("site.name").en}
+              data-alt-en={t("site.name").en}
+              data-alt-km={t("site.name").km}
+              width="560"
+              height="700"
+              fetchpriority="high"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+
+          {sparkles.map((s, i) => (
+            <span class:list={["sparkle", i > 2 && "sparkle--extra"]} style={sparkleStyle(s)}></span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { getLang } from "../scripts/ui";
+  import "../scripts/particle-sphere";
+  import "../scripts/activity-helix";
+  import "../scripts/activity-dialog";
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Touch screens have no hover: tap the photo for colour, tap anywhere else to go back to grey
+  const figure = document.querySelector<HTMLElement>(".hero-figure");
+  document.addEventListener("pointerdown", (e) => {
+    if (!figure || e.pointerType === "mouse") return;
+    const onPhoto = e.target === figure;
+    figure.classList.toggle("is-color", onPhoto && !figure.classList.contains("is-color"));
+  });
+
+  // Typewriter (restarts when the language changes)
+  const typed = document.getElementById("typed-role");
+  // The roles come from src/i18n/en.js and km.js
+  const ROLES: Record<"en" | "km", string[]> = JSON.parse(typed?.dataset.roles ?? '{"en":[],"km":[]}');
+  let timer: number | undefined;
+
+  const segmenter = "Segmenter" in Intl ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
+  const splitGraphemes = (text: string): string[] =>
+    segmenter ? Array.from(segmenter.segment(text), (s) => s.segment) : Array.from(text);
+
+  function typewriter(): void {
+    if (!typed) return;
+    window.clearTimeout(timer);
+    const roles = ROLES[getLang()];
+    if (!roles.length) return;
+    if (reduceMotion) {
+      typed.textContent = roles[0];
+      return;
+    }
+    let role = 0;
+    let chars = 0;
+    let deleting = false;
+
+    const tick = () => {
+      const text = roles[role];
+      chars += deleting ? -1 : 1;
+      // Split by grapheme so Khmer letter clusters are never cut in half
+      const letters = splitGraphemes(text);
+      typed.textContent = letters.slice(0, chars).join("");
+
+      let delay = deleting ? 45 : 90;
+      if (!deleting && chars === letters.length) {
+        deleting = true;
+        delay = 1800;
+      } else if (deleting && chars === 0) {
+        deleting = false;
+        role = (role + 1) % roles.length;
+        delay = 450;
+      }
+      timer = window.setTimeout(tick, delay);
+    };
+    typed.textContent = "";
+    tick();
+  }
+  typewriter();
+  document.addEventListener("langchange", typewriter);
+
+</script>

@@ -29,9 +29,11 @@ public/assets/
 └── files/ videos/     # CV, hero video
 src/
 ├── components/        # T, Icon, SectionHeading, ProjectCard, SkillCard, ContactForm…
-├── data/              # projects, activities, achievements, skills, education, nav, profile, types
+├── sections/          # one file per home-page section (Hero, About, Skills, Experience…)
+├── i18n/              # en.js, km.js (all site texts by key), index.js (t, aria)
+├── data/              # projects, activities, achievements, skills, education, experience, nav, profile, types
 ├── layouts/           # BaseLayout (SEO, fonts, theme + language init)
-├── pages/             # index (activities are a 3D helix on it), projects/[id], achievements
+├── pages/             # index (draws the sections in nav.js order; activities are a 3D helix on it), projects/[id], achievements
 ├── scripts/ui.ts      # language, theme, scroll-reveal, back-to-top
 └── styles/global.css  # theme tokens, component classes, hero animation
 scripts/optimize-images.mjs
@@ -44,6 +46,10 @@ scripts/optimize-images.mjs
 | I want to…                     | Edit                                                                           |
 |--------------------------------|---------------------------------------------------------------------------------|
 | Add a project / activity       | `src/data/projects.js` / `activities.js` – add an object, with an optional `km` block |
+| Add experience / education     | `src/data/experience.js` / `education.js` – add an object at the top (newest first)  |
+| Hide anything for now          | add `show: false` to its object (works for every list)                          |
+| Change any site text (hero, About, buttons, menu, headings) | `src/i18n/en.js` + `km.js` – same key in both (`**word**` in About = highlight) |
+| Reorder or remove a section    | `src/data/nav.js` – the home page follows this order                            |
 | Add a skill                    | `src/data/skills.js` – add `{ name, icon }` (drop the SVG into `public/assets/icons/tech/`) |
 | Change colours                 | `src/styles/global.css` – the tokens at the top (`:root` and `.dark`)           |
 | Change links / email / CV      | `src/data/profile.js`                                                           |
@@ -64,13 +70,30 @@ PUBLIC_EMAILJS_PUBLIC_KEY=...
 
 ---
 
+### Reusing this as a template
+
+1. Replace the text and links in `src/data/profile.js` and the texts in `src/i18n/`.
+2. Replace the lists in `src/data/` (skills, experience, education, projects, activities, achievements) and the photos in `public/assets/images/`.
+3. A section with no items disappears from the page and the menu by itself; section backgrounds alternate automatically.
+
+---
+
+### Texts and languages (`src/i18n/`)
+
+- `en.js` and `km.js` hold every site text under the same key, e.g. `hero.viewProjects`.
+- Use it with `<T k="hero.viewProjects" />`. A wrong key stops the build.
+- New text: add the key in **both** files, then use it. Lists (hero roles, About paragraphs) are arrays in both files.
+- Text that belongs to one item (a project, a job, a school) stays in that item's `km` block in `src/data/`.
+
+---
+
 ## How the language switch works
 
 1. Every text is written as `<T en="…" km="…" />`. The component renders **both** languages as two `<span>`s.
 2. CSS hides the one that does not match `<html lang>` (`global.css`, section 3), so there is no layout jump and it works even before JavaScript loads.
 3. A tiny inline script in `BaseLayout.astro` sets `lang` (and the theme) **before first paint** from `localStorage`, or from `?lang=km` / `?lang=en` in the URL.
 4. `src/scripts/ui.ts` handles the EN / ខ្មែរ buttons and swaps attributes that cannot hold two spans (placeholders, `aria-label`) via `data-ph-en/km` and `data-aria-en/km`.
-5. Content in `src/data/*.js` has an optional `km` block; anything missing falls back to English.
+5. Site texts live in `src/i18n/en.js` + `km.js` and are used as `<T k="hero.viewProjects" />`; a wrong key stops the build. Content in `src/data/*.js` (projects, experience…) keeps its own optional `km` block; anything missing falls back to English.
 
 Khmer typography rules (taller line-height, no uppercase / letter-spacing) are applied automatically when `lang="km"`.
 

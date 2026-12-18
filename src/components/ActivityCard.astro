@@ -1,4 +1,5 @@
 ---
+import { aria } from "../i18n";
 // One activity: a photo card, and a <dialog> with the full text and the photos.
 // Scripts: activity-helix.ts (the ring) and activity-dialog.ts (opening).
 import T from "./T.astro";
@@ -48,7 +49,7 @@ const arrow =
         <T en={activity.title} km={km.title} />
       </h3>
       <p class="flex items-center gap-2 text-sm font-medium">
-        <T en="Tap to read more" km="ចុចដើម្បីអានបន្ថែម" />
+        <T k="activities.tapMore" />
         <span class="grid h-6 w-6 place-items-center rounded-full bg-primary text-on-primary transition-transform group-hover:translate-x-1">
           <Icon name="arrow" class="h-3.5 w-3.5" />
         </span>
@@ -72,10 +73,10 @@ const arrow =
         />
         {photos.length > 1 && (
           <>
-            <button type="button" data-prev aria-label="Previous photo" data-aria-en="Previous photo" data-aria-km="រូបមុន" class:list={[arrow, "left-3"]}>
+            <button type="button" data-prev {...aria("aria.prevPhoto")} class:list={[arrow, "left-3"]}>
               <Icon name="chevron" class="h-5 w-5 rotate-180" />
             </button>
-            <button type="button" data-next aria-label="Next photo" data-aria-en="Next photo" data-aria-km="រូបបន្ទាប់" class:list={[arrow, "right-3"]}>
+            <button type="button" data-next {...aria("aria.nextPhoto")} class:list={[arrow, "right-3"]}>
               <Icon name="chevron" class="h-5 w-5" />
             </button>
             <div data-dots class="absolute bottom-3 flex gap-2 rounded-full bg-surface/90 px-3 py-2"></div>
@@ -105,9 +106,7 @@ const arrow =
       <button
         type="button"
         data-close
-        aria-label="Close"
-        data-aria-en="Close"
-        data-aria-km="បិទ"
+        {...aria("aria.close")}
         class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-border bg-surface shadow-md text-text-secondary transition hover:border-primary hover:text-primary"
       >
         <Icon name="close" class="h-5 w-5" />

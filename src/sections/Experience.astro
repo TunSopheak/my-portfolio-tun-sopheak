@@ -1,0 +1,96 @@
+---
+import T from "../components/T.astro";
+import Icon from "../components/Icon.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { visible } from "../lib/visible";
+import { experience } from "../data/experience";
+
+interface Props {
+  soft?: boolean;
+}
+const { soft = false } = Astro.props;
+const shown = visible(experience);
+---
+
+<section id="experience" class:list={["section", soft && "bg-soft-bg"]}>
+  <div class="container-x">
+    <SectionHeading section="experience" />
+
+    <div class="space-y-6">
+      {shown.map((job) => {
+        const km = job.km;
+        return (
+          <article class="corner-card reveal relative grid gap-6 rounded-2xl border border-border bg-surface p-4 shadow-lg sm:p-5 lg:grid-cols-[18rem_1fr] lg:gap-8">
+            <!-- left: who and when, on a soft panel -->
+            <div class="flex flex-col gap-5 rounded-xl bg-soft-bg p-5 md:p-6">
+              <div class="flex flex-col gap-4 sm:flex-row sm:items-start lg:flex-col lg:gap-5">
+                {job.logo ? (
+                  // white tile: the logo has dark text, so it stays readable in dark mode
+                  <span class="grid h-12 shrink-0 place-items-center self-start rounded-xl border border-border bg-white px-2.5 lg:h-16 lg:px-4">
+                    <img src={job.logo} alt={job.company} width="153" height="64" loading="lazy" decoding="async" class="h-7 w-auto md:h-8 lg:h-10" />
+                  </span>
+                ) : (
+                  <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-primary text-on-primary">
+                    <Icon name="briefcase" class="h-6 w-6" />
+                  </span>
+                )}
+                <div class="min-w-0">
+                  <h3 class="text-lg font-bold leading-snug text-text-primary md:text-xl"><T en={job.role} km={km?.role} /></h3>
+                  <a href={job.url} target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline md:text-base">
+                    {job.company}
+                    <Icon name="external" class="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-2.5">
+                <span class="text-sm font-semibold text-primary"><T en={job.period} km={km?.period} /></span>
+                {job.active && (
+                  <span class="inline-flex items-center gap-2 rounded-full border border-green-500/30 bg-green-500/10 px-3 py-1 text-xs font-semibold leading-none text-green-700 dark:text-green-400">
+                    <span class="relative flex h-2 w-2">
+                      <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-60"></span>
+                      <span class="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
+                    </span>
+                    <T en={job.badge} km={km?.badge} />
+                  </span>
+                )}
+              </div>
+
+              <ul class="space-y-2.5 text-sm text-text-secondary">
+                <li class="flex items-start gap-2.5">
+                  <Icon name="map-pin" class="mt-1 h-4 w-4 shrink-0 text-primary" />
+                  <T en={job.location} km={km?.location} />
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <Icon name="clock" class="mt-1 h-4 w-4 shrink-0 text-primary" />
+                  <T en={job.schedule} km={km?.schedule} />
+                </li>
+              </ul>
+
+              <div class="flex flex-wrap gap-2">
+                {job.tags.map((tag) => <span class="chip !text-xs">{tag}</span>)}
+              </div>
+            </div>
+
+            <!-- right: what I do -->
+            <div class="flex flex-col justify-center gap-6 px-1 py-2 sm:px-3 lg:py-4">
+              <!-- real list markers: a drawn dot can come out flat at some zoom levels -->
+              <ul class="list-disc space-y-4 pl-5 text-sm leading-relaxed text-text-primary marker:text-primary md:text-base">
+                {job.highlights.map((text, i) => (
+                  <li class="pl-1"><T en={text} km={km?.highlights?.[i]} /></li>
+                ))}
+              </ul>
+
+              {job.learning && (
+                <p class="flex items-start gap-3 rounded-xl border border-primary/25 bg-primary/5 p-4 text-sm leading-relaxed text-text-primary">
+                  <Icon name="rocket" class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                  <span><T en={job.learning} km={km?.learning} /></span>
+                </p>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

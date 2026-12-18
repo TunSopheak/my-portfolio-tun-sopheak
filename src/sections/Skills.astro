@@ -1,0 +1,23 @@
+---
+import T from "../components/T.astro";
+import Icon from "../components/Icon.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { visible } from "../lib/visible";
+import SkillCard from "../components/SkillCard.astro";
+import { skillGroups } from "../data/skills";
+
+interface Props {
+  soft?: boolean;
+}
+const { soft = false } = Astro.props;
+const shown = visible(skillGroups);
+---
+
+<section id="skills" class:list={["section", soft && "bg-soft-bg"]}>
+  <div class="container-x">
+    <SectionHeading section="skills" />
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {shown.map((group) => <SkillCard group={group} />)}
+    </div>
+  </div>
+</section>

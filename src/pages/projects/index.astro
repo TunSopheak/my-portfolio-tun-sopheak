@@ -1,4 +1,5 @@
 ---
+import { t } from "../../i18n";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BackLink from "../../components/BackLink.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
@@ -8,15 +9,15 @@ import { visible } from "../../lib/visible";
 ---
 
 <BaseLayout
-  title="All Projects — Tun Sopheak"
-  titleKm="គម្រោងទាំងអស់ — ទុន សុភ័ក្ខ"
-  description="All software projects by Tun Sopheak: backend systems, web apps and mobile apps."
-  descriptionKm="គម្រោងកម្មវិធីទាំងអស់របស់ ទុន សុភ័ក្ខ៖ ប្រព័ន្ធ Backend កម្មវិធីគេហទំព័រ និងកម្មវិធីទូរសព្ទ។"
+  title={t("meta.projects.title").en}
+  titleKm={t("meta.projects.title").km}
+  description={t("meta.projects.description").en}
+  descriptionKm={t("meta.projects.description").km}
 >
   <section class="section min-h-screen bg-soft-bg">
     <div class="container-x">
-      <BackLink href="/#projects" en="Back to Home" km="ត្រឡប់ទៅទំព័រដើម" />
-      <SectionHeading as="h1" en="All Projects" km="គម្រោងទាំងអស់" />
+      <BackLink href="/#projects" k="back.home" />
+      <SectionHeading as="h1" section="allProjects" />
 
       <div class="card-grid">
         {visible(projects).map((project) => <ProjectCard project={project} allTags showType />)}
