@@ -102,15 +102,16 @@ const arrow =
           ))}
         </div>
       </div>
-
-      <button
-        type="button"
-        data-close
-        {...aria("aria.close")}
-        class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-border bg-surface shadow-md text-text-secondary transition hover:border-primary hover:text-primary"
-      >
-        <Icon name="close" class="h-5 w-5" />
-      </button>
     </div>
+
+    <!-- outside the scrolling box, so it stays in the corner while the text scrolls -->
+    <button
+      type="button"
+      data-close
+      {...aria("aria.close")}
+      class="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full border border-border bg-surface shadow-md text-text-secondary transition hover:border-primary hover:text-primary"
+    >
+      <Icon name="close" class="h-5 w-5" />
+    </button>
   </dialog>
 </div>
