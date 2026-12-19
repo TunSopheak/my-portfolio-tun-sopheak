@@ -3,7 +3,7 @@ import T from "../components/T.astro";
 import Icon from "../components/Icon.astro";
 import { t } from "../i18n";
 import { orbitSkills } from "../data/skills";
-import { cvFile, featuredSocials } from "../data/profile";
+import { cvFile, cvPreview, featuredSocials } from "../data/profile";
 import { visible } from "../lib/visible";
 
 const rings = [0, 1].map((ring) => {
@@ -81,9 +81,9 @@ const sparkleStyle = (s: Record<string, string>) =>
             <T k="hero.viewProjects" />
             <Icon name="arrow" class="h-5 w-5 transition-transform group-hover/btn:translate-x-1" />
           </a>
-          <a href={cvFile} download class="btn btn-outline !px-7 !py-3">
-            <Icon name="download" class="h-5 w-5" />
-            <T k="hero.downloadCv" />
+          <a href={cvPreview} data-viewer data-page data-download={cvFile} data-title-en="CV — Tun Sopheak" data-title-km="CV — ទុន សុភ័ក្ខ" target="_blank" rel="noopener noreferrer" class="btn btn-outline !px-7 !py-3">
+            <Icon name="file" class="h-5 w-5" />
+            <T k="hero.viewCv" />
           </a>
         </div>
 

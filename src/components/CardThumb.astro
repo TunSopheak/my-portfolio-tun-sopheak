@@ -7,8 +7,10 @@ interface Props {
   eager?: boolean;
   /** Set true and pass <span slot="badge"> to overlay a label in the top-right corner. */
   badge?: boolean;
+  /** Optional label in the top-left corner. */
+  corner?: string;
 }
-const { src, alt, altKm, eager = false, badge = false } = Astro.props;
+const { src, alt, altKm, eager = false, badge = false, corner } = Astro.props;
 ---
 
 <div class="relative aspect-[16/10] shrink-0 overflow-hidden bg-primary/5">
@@ -27,8 +29,14 @@ const { src, alt, altKm, eager = false, badge = false } = Astro.props;
     class="relative h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
     onerror="this.remove()"
   />
+  <slot name="overlay" />
+  {corner && (
+    <span class="absolute left-3 top-3 z-20 rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold text-on-primary shadow-sm">
+      {corner}
+    </span>
+  )}
   {badge && (
-    <span class="absolute right-3 top-3 rounded-full bg-surface/90 px-2.5 py-1 text-[11px] font-semibold text-primary shadow-sm">
+    <span class="absolute right-3 top-3 z-20 rounded-full bg-surface/90 px-2.5 py-1 text-[11px] font-semibold text-primary shadow-sm">
       <slot name="badge" />
     </span>
   )}

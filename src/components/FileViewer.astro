@@ -1,0 +1,34 @@
+---
+// One viewer for certificates and photos (images or PDFs), used instead of a new tab.
+// Any link with data-viewer opens here; without JavaScript it stays a normal link.
+import { aria } from "../i18n";
+import T from "./T.astro";
+import Icon from "./Icon.astro";
+
+const button = "inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full text-sm font-medium transition";
+---
+
+<dialog id="file-viewer" class="file-viewer m-auto w-[min(60rem,94vw)] overflow-hidden rounded-2xl border border-border bg-surface p-0 text-text-primary shadow-2xl">
+  <div class="flex max-h-[92dvh] flex-col">
+    <div class="flex items-center gap-2 border-b border-border p-3">
+      <h2 class="line-clamp-2 min-w-0 flex-1 pl-1 text-sm font-semibold sm:text-base">
+        <span data-l="en" data-title-en></span><span data-l="km" data-title-km></span>
+      </h2>
+      <a data-download download class={`${button} min-w-11 bg-primary px-3 text-on-primary hover:bg-primary-hover sm:px-5`}>
+        <Icon name="download" class="h-4 w-4" />
+        <span class="sr-only sm:not-sr-only"><T k="viewer.download" /></span>
+      </a>
+      <button type="button" data-close {...aria("aria.close")} class={`${button} w-11 border border-border text-text-secondary hover:border-primary hover:text-primary`}>
+        <Icon name="close" class="h-5 w-5" />
+      </button>
+    </div>
+    <p class="px-3 pt-2 text-center text-xs text-text-muted md:hidden"><T k="viewer.zoom" /></p>
+    <p data-status="loading" class="p-10 text-center text-sm text-text-muted" hidden><T k="viewer.loading" /></p>
+    <p data-status="error" class="p-10 text-center text-sm text-text-muted" hidden><T k="viewer.error" /></p>
+    <div data-body class="min-h-0 overflow-auto overscroll-contain bg-soft-bg p-3"></div>
+  </div>
+</dialog>
+
+<script>
+  import "../scripts/file-viewer";
+</script>

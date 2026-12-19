@@ -20,7 +20,7 @@ import { visible } from "../../lib/visible";
       <SectionHeading as="h1" section="allProjects" />
 
       <div class="card-grid">
-        {visible(projects).map((project) => <ProjectCard project={project} allTags showType />)}
+        {visible(projects).map((project) => <ProjectCard project={project} showType />)}
       </div>
     </div>
   </section>

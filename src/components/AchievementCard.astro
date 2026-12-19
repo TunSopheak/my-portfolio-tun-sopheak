@@ -1,4 +1,5 @@
 ---
+import { aria } from "../i18n";
 import T from "./T.astro";
 import Icon from "./Icon.astro";
 import CardThumb from "./CardThumb.astro";
@@ -9,43 +10,44 @@ interface Props {
 }
 const { achievement } = Astro.props;
 const km = achievement.km ?? {};
+const tags = achievement.tags.slice(0, 3);
+const { certificate, certificatePreview } = achievement;
+// what the viewer shows; a PDF without a preview picture opens the normal way
+const shownCertificate = certificatePreview ?? certificate;
+const inViewer = !!shownCertificate && !/\.pdf$/i.test(shownCertificate);
 ---
 
 <article class="card group reveal flex flex-col overflow-hidden">
-  <CardThumb src={achievement.image} alt={achievement.title} altKm={km.title} badge>
+  <CardThumb src={achievement.image} alt={achievement.title} altKm={km.title} badge corner={achievement.year}>
     <span slot="badge"><T en={achievement.type} km={km.type} /></span>
-  </CardThumb>
 
-  <div class="flex flex-1 flex-col gap-3 p-5">
-    <div>
-      <h3 class="text-xl font-bold leading-tight text-text-primary">
-        <T en={achievement.title} km={km.title} />
-      </h3>
-      <p class="mt-1 text-sm font-medium text-primary">{achievement.year}</p>
-    </div>
-
-    <p class="body-justify flex-1 text-sm leading-relaxed text-text-secondary">
-      <T en={achievement.description} km={km.description} />
-    </p>
-
-    <div class="flex flex-wrap gap-2">
-      {achievement.tags.slice(0, 3).map((tag, i) => (
-        <span class="chip"><T en={tag} km={km.tags?.[i]} /></span>
-      ))}
-    </div>
-
-    <div class="mt-2 pt-3">
+    <div slot="overlay" class="card-actions">
       {achievement.certificate ? (
-        <a href={achievement.certificate} target="_blank" rel="noopener noreferrer" class="btn btn-primary w-full">
-          <Icon name="eye" class="h-4 w-4" />
+        <a href={shownCertificate} data-viewer={inViewer} data-download={certificate} data-title-en={achievement.title} data-title-km={km.title ?? achievement.title} target="_blank" rel="noopener noreferrer" class="card-action-main">
+          <Icon name="award" class="h-4 w-4" />
           <T k="achievements.viewCertificate" />
         </a>
       ) : (
-        <span class="btn w-full cursor-default border border-yellow-500/40 bg-yellow-500/10 text-yellow-700 dark:text-yellow-400">
+        <span class="card-action-main cursor-default">
           <Icon name="clock" class="h-4 w-4" />
           <T k="achievements.pending" />
         </span>
       )}
+      <a href={achievement.image} data-viewer data-title-en={achievement.title} data-title-km={km.title ?? achievement.title} target="_blank" rel="noopener noreferrer" class="card-action-icon" {...aria("aria.viewPhoto")} title="Photo">
+        <Icon name="image" class="h-5 w-5" />
+      </a>
     </div>
+  </CardThumb>
+
+  <div class="p-5">
+    <h3 class="text-lg font-bold leading-snug text-text-primary">
+      <T en={achievement.title} km={km.title} />
+    </h3>
+    <p class="mt-1.5 text-sm text-text-muted">
+      <T en={tags.join(" · ")} km={(km.tags?.slice(0, 3) ?? tags).join(" · ")} />
+    </p>
+    <p class="mt-3 text-sm leading-relaxed text-text-secondary">
+      <T en={achievement.description} km={km.description} />
+    </p>
   </div>
 </article>

@@ -6,6 +6,8 @@ import { visible } from "../lib/visible";
 export const email = "sopheaktun.tsp@gmail.com";
 
 export const cvFile = "/assets/files/Tun_Sopheak - Curriculum_Vitae - Full_Stack_Developer.pdf";
+/** Picture of the CV shown in the viewer. Make a new one whenever the PDF changes. */
+export const cvPreview = "/assets/images/cv-preview.jpg";
 
 /** `label` is a product name and stays English; `labelKm` is set only when it needs Khmer.
  *  `featured` links also appear as icon buttons in the hero and contact section. */

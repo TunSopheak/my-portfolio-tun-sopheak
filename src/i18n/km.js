@@ -1,5 +1,11 @@
 // Khmer texts. Same keys as en.js.
 export default {
+  viewer: {
+    zoom: "ចុចលើរូបដើម្បីពង្រីក",
+    download: "ទាញយក",
+    loading: "កំពុងផ្ទុក…",
+    error: "មិនអាចបង្ហាញ file នេះបានទេ តែអ្នកនៅតែអាចទាញយកបាន។",
+  },
   achievements: {
     viewCertificate: "មើលវិញ្ញាបនបត្រ",
     pending: "កំពុងរង់ចាំវិញ្ញាបនបត្រ",
@@ -23,6 +29,7 @@ export default {
     menu: "ម៉ឺនុយ",
     closeMenu: "បិទម៉ឺនុយ",
     liveDemo: "សាកល្បងផ្ទាល់",
+    viewPhoto: "មើលរូបភាព",
   },
   form: {
     titleBefore: "ផ្ញើ",
@@ -86,7 +93,7 @@ export default {
   },
   hero: {
     viewProjects: "ទស្សនៈកិច្ចគម្រោង",
-    downloadCv: "ទាញយក CV",
+    viewCv: "មើល CV",
     status: "Open to Work",
     greeting: "ជម្រាបសួរ/សួស្តី ខ្ញុំបាទឈ្មោះ",
     name: "ទុន សុភ័ក្ខ",

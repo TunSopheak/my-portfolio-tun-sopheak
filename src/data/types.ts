@@ -48,6 +48,8 @@ export interface Achievement {
   image: string;
   /** URL of the certificate. Without it the card shows "Certificate Pending". */
   certificate?: string;
+  /** A picture of a PDF certificate, shown in the viewer. The PDF is what gets downloaded. */
+  certificatePreview?: string;
   tags: string[];
   km?: Partial<Pick<Achievement, "title" | "description" | "type" | "tags">>;
 }

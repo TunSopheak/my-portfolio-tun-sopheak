@@ -1,5 +1,11 @@
 // English texts. km.js must have the same keys; a missing Khmer key shows the English text.
 export default {
+  viewer: {
+    zoom: "Tap the picture to zoom",
+    download: "Download",
+    loading: "Loading…",
+    error: "This file could not be shown. You can still download it.",
+  },
   achievements: {
     viewCertificate: "View Certificate",
     pending: "Certificate Pending",
@@ -23,6 +29,7 @@ export default {
     menu: "Menu",
     closeMenu: "Close menu",
     liveDemo: "Live Demo",
+    viewPhoto: "View photo",
   },
   form: {
     titleBefore: "Send ",
@@ -86,7 +93,7 @@ export default {
   },
   hero: {
     viewProjects: "View Projects",
-    downloadCv: "Download CV",
+    viewCv: "View CV",
     status: "Open to Work",
     greeting: "Hello, I'm",
     name: "TUN Sopheak",

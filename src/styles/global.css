@@ -384,6 +384,32 @@ html[lang="km"] .hero-figure { right: 1rem; }
     .card-grid { gap: 2rem; }
   }
 
+  /* Project card buttons, laid over the screenshot. Always visible on touch screens;
+     with a mouse they appear on hover or keyboard focus. */
+  .card-actions {
+    @apply absolute inset-0 z-10 flex items-end justify-center gap-2.5 p-4 transition-opacity duration-300;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.65), transparent 60%);
+    pointer-events: none;
+  }
+  .card-actions > * { pointer-events: auto; }
+  .card-action-main {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-on-primary transition hover:bg-primary-hover;
+  }
+  .card-action-icon {
+    @apply grid h-11 w-11 place-items-center rounded-full bg-black/55 text-white ring-1 ring-white/30 transition hover:bg-primary hover:text-on-primary hover:ring-primary;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-actions {
+      align-items: center;
+      background: rgb(0 0 0 / 0.55);
+      opacity: 0;
+    }
+    /* invisible buttons must not catch clicks */
+    .card:not(:hover):not(:has(:focus-visible)) .card-actions > * { pointer-events: none; }
+    .card:hover .card-actions,
+    .card:has(:focus-visible) .card-actions { opacity: 1; }
+  }
+
   .chip {
     @apply inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-medium text-primary;
   }
@@ -512,6 +538,14 @@ html[lang="km"] .hero-figure { right: 1rem; }
 .activity-dialog {
   cursor: auto;
   user-select: text;
+}
+.file-viewer::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+}
+/* the page behind stays still while the viewer is open */
+html:has(.file-viewer[open]) {
+  overflow: hidden;
 }
 .activity-dialog::backdrop {
   background: rgba(0, 0, 0, 0.75);
