@@ -1,40 +1,68 @@
 ---
-// Vidū, the floating "one who knows": a small original robot.
-// Lotus bud on top = wisdom, eyes of light = knowing. Ear pods and hands follow the theme.
+// Vidū, the floating "one who knows": a compact robot head in the spirit of space-station
+// drones, drawn for this site. Its eyes of light stand for knowing (វិទូ).
 // Animations and moods (.is-thinking, .is-waving) are in styles/global.css.
 interface Props {
   class?: string;
 }
 const { class: className = "" } = Astro.props;
+// gradients are looked up by id, so every copy on the page needs its own
+const id = `vidu-${Math.random().toString(36).slice(2, 7)}`;
 ---
 
 <svg class:list={["vidu-bot", className]} viewBox="0 0 120 120" fill="none" aria-hidden="true">
-  <ellipse class="vidu-shadow" cx="60" cy="115" rx="20" ry="3.5" fill="currentColor" opacity="0.16" />
+  <defs>
+    <radialGradient id={`${id}-shell`} cx="0.36" cy="0.26" r="0.85">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.6" stop-color="#eef0f3" />
+      <stop offset="1" stop-color="#a9afb9" />
+    </radialGradient>
+    <radialGradient id={`${id}-glass`} cx="0.4" cy="0.2" r="0.95">
+      <stop offset="0" stop-color="#2b3342" />
+      <stop offset="0.55" stop-color="#10131a" />
+      <stop offset="1" stop-color="#05060a" />
+    </radialGradient>
+  </defs>
+
+  <ellipse class="vidu-shadow" cx="60" cy="116" rx="23" ry="3.2" fill="currentColor" opacity="0.18" />
   <g class="vidu-body">
-    <!-- lotus bud -->
-    <path d="M60 25v-8" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
-    <path class="vidu-bud" d="M60 3c7 5 8 11 0 16-8-5-7-11 0-16Z" fill="var(--primary)" />
-    <!-- little body and hands -->
-    <path d="M42 87h36c0 13-7 21-18 21s-18-8-18-21Z" fill="#fff" stroke="#d9d2ca" stroke-width="2" />
-    <circle class="vidu-core" cx="60" cy="96" r="3.5" fill="var(--secondary)" />
-    <circle cx="31" cy="94" r="6" fill="var(--primary)" />
-    <circle class="vidu-hand" cx="89" cy="94" r="6" fill="var(--primary)" />
-    <!-- ear pods and head -->
-    <rect x="10" y="44" width="14" height="26" rx="7" fill="var(--primary)" />
-    <rect x="96" y="44" width="14" height="26" rx="7" fill="var(--primary)" />
-    <rect x="17" y="24" width="86" height="66" rx="32" fill="#fff" stroke="#d9d2ca" stroke-width="2" />
-    <!-- glass face -->
-    <rect x="27" y="36" width="66" height="42" rx="21" fill="#171b22" />
+    <!-- neck joint -->
+    <path d="M45 96h30l-4 11q-11 4-22 0Z" fill="#6b7280" />
+    <path d="M47 101h26" stroke="#3b414c" stroke-width="2" />
+
+    <!-- ear motors -->
+    <g fill="#8d949f">
+      <rect x="6" y="49" width="14" height="30" rx="6" />
+      <rect x="100" y="49" width="14" height="30" rx="6" />
+    </g>
+    <g fill="#3b414c">
+      <rect x="6" y="56" width="6" height="16" rx="2.500" />
+      <rect x="108" y="56" width="6" height="16" rx="2.500" />
+    </g>
+
+    <!-- head: a rounded block, squarer than a ball -->
+    <rect x="15" y="21" width="90" height="79" rx="30" fill={`url(#${id}-shell)`} />
+    <!-- top vents, panel seams and screws -->
+    <path d="M50 27h20M53 32.500h14" stroke="#4b515c" stroke-width="2.400" stroke-linecap="round" />
+    <path d="M40 22.500v9q0 3-3 4l-18 7M80 22.500v9q0 3 3 4l18 7" stroke="#9aa1ac" stroke-width="1.300" />
+    <g fill="#8d949f">
+      <circle cx="30" cy="31" r="2" />
+      <circle cx="90" cy="31" r="2" />
+    </g>
+
+    <!-- screen in a metal frame -->
+    <rect x="22" y="40" width="76" height="50" rx="17" fill="#8d949f" />
+    <rect x="25" y="43" width="70" height="44" rx="14" fill={`url(#${id}-glass)`} />
+
     <g class="vidu-face">
       <g class="vidu-eyes" fill="#6ff3e0">
-        <ellipse cx="47" cy="55" rx="5.5" ry="7.5" />
-        <ellipse cx="73" cy="55" rx="5.5" ry="7.5" />
+        <rect x="37" y="51" width="14" height="17" rx="5" />
+        <rect x="69" y="51" width="14" height="17" rx="5" />
       </g>
       <!-- happy eyes, shown while waving -->
-      <path class="vidu-happy" d="M41 58q6-10 12 0M67 58q6-10 12 0" stroke="#6ff3e0" stroke-width="4" stroke-linecap="round" />
-      <path d="M55 68q5 4 10 0" stroke="#6ff3e0" stroke-width="2.5" stroke-linecap="round" />
-      <circle cx="36" cy="65" r="3.5" fill="#fb7185" opacity="0.55" />
-      <circle cx="84" cy="65" r="3.5" fill="#fb7185" opacity="0.55" />
+      <path class="vidu-happy" d="M37 64l7-10 7 10M69 64l7-10 7 10" stroke="#6ff3e0" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- LED mouth -->
+      <path d="M50 74v2q0 2 2 2h16q2 0 2-2v-2" stroke="#6ff3e0" stroke-width="3" stroke-linecap="round" />
     </g>
   </g>
 </svg>

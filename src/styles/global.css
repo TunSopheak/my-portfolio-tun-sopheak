@@ -708,15 +708,16 @@ body:has(dialog[open]) {
 .vidu-happy { opacity: 0; }
 .is-waving .vidu-happy { opacity: 1; }
 .is-waving .vidu-eyes { visibility: hidden; }
-.vidu-eyes { transform-origin: 60px 55px; animation: vidu-blink 4.5s infinite; }
+.vidu-eyes { transform-origin: 60px 59px; animation: vidu-blink 4.5s infinite; }
 @keyframes vidu-blink {
   0%, 94%, 100% { transform: scaleY(1); }
   97% { transform: scaleY(0.1); }
 }
-.is-thinking .vidu-bud { animation: vidu-glow 0.5s ease-in-out infinite alternate; }
-@keyframes vidu-glow { to { filter: drop-shadow(0 0 7px var(--primary)) brightness(1.4); } }
-.is-waving .vidu-hand { transform-origin: 80px 90px; animation: vidu-wave 0.5s ease-in-out 4 alternate; }
-@keyframes vidu-wave { to { transform: translate(8px, -16px) rotate(18deg); } }
+.is-thinking .vidu-face { animation: vidu-glow 0.5s ease-in-out infinite alternate; }
+@keyframes vidu-glow { to { filter: drop-shadow(0 0 6px #6ff3e0) brightness(1.3); } }
+/* a ball has no hands: it says hello with a happy tilt */
+.is-waving .vidu-body { transform-origin: 60px 64px; animation: vidu-wave 0.45s ease-in-out 4 alternate; }
+@keyframes vidu-wave { from { transform: rotate(-9deg); } to { transform: rotate(9deg) translateY(-4px); } }
 
 .vidu-hello,
 .vidu-panel {
