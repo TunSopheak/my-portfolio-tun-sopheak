@@ -1,0 +1,70 @@
+---
+// Vidū chat: floating button, greeting bubble and question panel.
+// Knowledge: lib/vidu.js. Behaviour: scripts/vidu.ts.
+import { aria } from "../i18n";
+import { vidu } from "../lib/vidu";
+import T from "./T.astro";
+import Icon from "./Icon.astro";
+import ViduAvatar from "./ViduAvatar.astro";
+
+const data = JSON.stringify(vidu).replace(/</g, "\\u003c");
+---
+
+<div id="vidu">
+  <!-- the texts are filled in by the script, with a greeting for the time of day -->
+  <button type="button" id="vidu-hello" class="vidu-hello" data-open="false">
+    <span data-l="en"></span><span data-l="km"></span>
+  </button>
+
+  <section id="vidu-panel" class="vidu-panel" role="dialog" aria-labelledby="vidu-title" tabindex="-1" data-open="false">
+    <header class="flex items-center gap-3 border-b border-border px-4 py-2">
+      <ViduAvatar class="h-12 w-12" />
+      <div class="min-w-0 flex-1">
+        <h2 id="vidu-title" class="text-base font-bold">Vidū · វិទូ</h2>
+        <p class="text-xs text-text-muted"><T en="Sopheak's avatar" km="អវតារបស់សុភ័ក្ខ" /></p>
+      </div>
+      <button type="button" data-vidu-close class="btn-icon" {...aria("aria.close")}>
+        <Icon name="close" class="h-5 w-5" />
+      </button>
+    </header>
+
+    <div id="vidu-log" class="vidu-log" role="log" aria-live="polite"></div>
+
+    <div class="vidu-chips">
+      {vidu.chips.map((chip) => (
+        <button type="button" data-vidu-ask={chip.id}><T en={chip.en} km={chip.km} /></button>
+      ))}
+    </div>
+
+    <form id="vidu-form" class="flex gap-2 border-t border-border p-3" autocomplete="off">
+      <input
+        id="vidu-input"
+        type="text"
+        maxlength="200"
+        class="min-h-11 min-w-0 flex-1 rounded-full border border-border bg-bg px-4 text-base outline-none focus:border-primary"
+        placeholder="Type a question…"
+        data-ph-en="Type a question…"
+        data-ph-km="សរសេរសំណួរ…"
+        aria-label="Your question"
+        data-aria-en="Your question"
+        data-aria-km="សំណួររបស់អ្នក"
+      />
+      <button type="submit" class="btn btn-primary px-4"><T en="Send" km="ផ្ញើ" /></button>
+    </form>
+  </section>
+
+  <button
+    id="vidu-toggle"
+    type="button"
+    class="vidu-toggle"
+    aria-expanded="false"
+    aria-controls="vidu-panel"
+    aria-label="Ask Vidū"
+    data-aria-en="Ask Vidū"
+    data-aria-km="សួរ Vidū"
+  >
+    <ViduAvatar class="h-full w-full" />
+  </button>
+
+  <script type="application/json" id="vidu-data" set:html={data} />
+</div>

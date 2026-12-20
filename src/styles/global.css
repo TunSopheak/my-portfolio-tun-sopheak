@@ -681,6 +681,157 @@ body:has(dialog[open]) {
   vertical-align: -0.15em;
 }
 
+/* 7C. Vidū, the avatar chat (components/Vidu.astro) */
+.vidu-toggle {
+  position: fixed;
+  right: 0.75rem;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  width: 4.5rem;
+  height: 4.5rem;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: transform 0.3s ease;
+}
+.vidu-toggle:hover { transform: scale(1.08); }
+.vidu-toggle:active { transform: scale(0.95); }
+/* first entrance: rises from the corner with a small bounce */
+.vidu-toggle { animation: vidu-enter 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s backwards; }
+@keyframes vidu-enter { from { translate: 0 140%; opacity: 0; } }
+@media (min-width: 768px) {
+  .vidu-toggle { right: 1.25rem; width: 5.5rem; height: 5.5rem; }
+}
+.vidu-bot { flex-shrink: 0; overflow: visible; }
+.vidu-body { animation: vidu-float 3.6s ease-in-out infinite; }
+@keyframes vidu-float { 50% { transform: translateY(-5px); } }
+.vidu-eyes { transform-origin: 60px 63px; animation: vidu-blink 4.5s infinite; }
+@keyframes vidu-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+.is-thinking .vidu-bud { animation: vidu-glow 0.5s ease-in-out infinite alternate; }
+@keyframes vidu-glow { to { filter: drop-shadow(0 0 7px var(--primary)) brightness(1.4); } }
+.is-waving .vidu-hand { transform-origin: 100px 90px; animation: vidu-wave 0.5s ease-in-out 4 alternate; }
+@keyframes vidu-wave { to { transform: translateY(-14px) rotate(28deg); } }
+
+.vidu-hello,
+.vidu-panel {
+  position: fixed;
+  right: 0.75rem;
+  z-index: 60;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-hover);
+}
+.vidu-hello {
+  bottom: 6rem;
+  text-align: left;
+  max-width: 15rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 1rem 1rem 0.25rem 1rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.vidu-panel {
+  bottom: 6rem;
+  display: flex;
+  flex-direction: column;
+  width: min(23rem, calc(100vw - 1.5rem));
+  height: min(32rem, calc(100dvh - 7rem));
+  border-radius: 1rem;
+  overflow: hidden;
+}
+/* open and close: fade and grow from Vidū's corner */
+.vidu-hello,
+.vidu-panel {
+  transform-origin: bottom right;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+.vidu-hello[data-open="false"],
+.vidu-panel[data-open="false"] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px) scale(0.94);
+  pointer-events: none;
+  /* stay visible until the fade has finished */
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
+}
+@media (min-width: 768px) {
+  .vidu-hello, .vidu-panel { right: 1.25rem; bottom: 7.5rem; }
+  .vidu-panel { height: min(32rem, calc(100dvh - 9rem)); }
+}
+.vidu-log {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  padding: 0.75rem;
+}
+.vidu-msg {
+  max-width: 88%;
+  padding: 0.5rem 0.8rem;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.vidu-msg--vidu { align-self: flex-start; background: var(--soft-bg); border-bottom-left-radius: 0.25rem; }
+.vidu-msg--me { align-self: flex-end; background: var(--primary); color: var(--on-primary); border-bottom-right-radius: 0.25rem; }
+.vidu-msg a {
+  display: table;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+.vidu-msg { flex-shrink: 0; animation: vidu-in 0.25s ease-out; }
+@keyframes vidu-in { from { opacity: 0; transform: translateY(6px); } }
+.vidu-suggest { display: flex; flex-shrink: 0; flex-wrap: wrap; align-items: center; gap: 0.375rem; font-size: 0.75rem; color: var(--text-muted); }
+.vidu-typing { display: flex; gap: 0.25rem; padding-block: 0.8rem; }
+.vidu-typing i { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--primary); animation: vidu-dot 0.6s ease-in-out infinite alternate; }
+.vidu-typing i:nth-child(2) { animation-delay: 0.2s; }
+.vidu-typing i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes vidu-dot { to { transform: translateY(-4px); opacity: 0.4; } }
+/* one row that slides sideways, so the messages get the room */
+.vidu-chips {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.375rem;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 0.5rem 0.75rem;
+  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+  mask-image: linear-gradient(to right, #000 88%, transparent);
+}
+.vidu-chips::-webkit-scrollbar { display: none; }
+.vidu-chips button:last-child { margin-right: 2rem; }
+.vidu-chips button,
+.vidu-suggest button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.vidu-chips button:hover,
+.vidu-suggest button:hover { border-color: var(--primary); color: var(--primary); }
+@media (prefers-reduced-motion: reduce) {
+  .vidu-toggle, .vidu-bot *, .vidu-msg, .vidu-typing i { animation: none !important; }
+  .vidu-toggle, .vidu-hello, .vidu-panel { transition: none !important; }
+  .vidu-log { scroll-behavior: auto; }
+}
+
 /* 8. Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .hero-bg, .hero-in { animation: none !important; }

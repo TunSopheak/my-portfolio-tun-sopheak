@@ -1,0 +1,33 @@
+---
+// Vidū, the floating "one who knows": an original round robot.
+// Lotus-bud antenna = wisdom, eyes of light = knowing. Colours follow the theme.
+// Animations and moods (.is-thinking, .is-waving) are in styles/global.css.
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+---
+
+<svg class:list={["vidu-bot", className]} viewBox="0 0 120 120" fill="none" aria-hidden="true">
+  <ellipse class="vidu-shadow" cx="60" cy="113" rx="24" ry="4" fill="currentColor" opacity="0.18" />
+  <g class="vidu-body">
+    <!-- lotus bud antenna -->
+    <path d="M60 30V21" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
+    <g class="vidu-bud" fill="var(--primary)">
+      <path d="M60 3c6 6 7 12 0 19-7-7-6-13 0-19Z" />
+      <path d="M47 11c7 0 11 4 12 11-8 0-12-4-12-11ZM73 11c-7 0-11 4-12 11 8 0 12-4 12-11Z" opacity="0.65" />
+    </g>
+    <!-- hands -->
+    <ellipse cx="13" cy="80" rx="7" ry="10" fill="var(--primary)" />
+    <ellipse class="vidu-hand" cx="107" cy="80" rx="7" ry="10" fill="var(--primary)" />
+    <!-- head -->
+    <circle cx="60" cy="67" r="40" fill="#fffaf2" stroke="var(--primary)" stroke-width="3" />
+    <rect x="28" y="47" width="64" height="38" rx="19" fill="#1a1410" />
+    <g class="vidu-eyes" fill="#5eead4">
+      <rect x="42" y="56" width="9" height="15" rx="4.5" />
+      <rect x="69" y="56" width="9" height="15" rx="4.5" />
+    </g>
+    <path d="M54 75q6 5 12 0" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="60" cy="96" r="3.5" fill="var(--secondary)" />
+  </g>
+</svg>

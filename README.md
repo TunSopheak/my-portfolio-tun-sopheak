@@ -11,6 +11,7 @@ A fast, bilingual (**English / ខ្មែរ**) portfolio built with **Astro**
 - **English / ខ្មែរ switch** – every visible text has both languages; the choice is remembered, and `?lang=km` in a URL opens the Khmer version.
 - **Clean, Khmer-inspired design** – a photo of Angkor in the hero, Angkor Wat and the Cambodian flag in the footer, with generous white space.
 - **Data-driven content** – projects, activities, achievements, skills and education live in `src/data/`; pages are generated from them.
+- **Vidū** – a floating avatar that greets visitors and answers common questions itself and asks Google Gemini only for the rest.
 - **Contact form** – EmailJS (no backend), with a honeypot against spam and safe toast messages.
 - **Smooth motion** – eased in-page scrolling, scroll progress bar, staggered reveal and hero entrance; all off with `prefers-reduced-motion`.
 - **Dark / light mode** – saved in localStorage, follows the OS by default, no flash on load.
@@ -53,6 +54,7 @@ scripts/optimize-images.mjs
 | Add a skill                    | `src/data/skills.js` – add `{ name, icon }` (drop the SVG into `public/assets/icons/tech/`) |
 | Change colours                 | `src/styles/global.css` – the tokens at the top (`:root` and `.dark`)           |
 | Change links / email / CV      | `src/data/profile.js`                                                           |
+| Teach Vidū a new answer       | `src/data/vidu-training.js` – add the sentence to `phrases` or `smallTalk` |
 | Add a menu item                | `src/data/nav.js`                                                               |
 | Translate a text               | `<T en="Hello" km="សួស្តី" />` (missing `km` falls back to English)             |
 
@@ -66,6 +68,8 @@ Create `.env` (never commit it):
 PUBLIC_EMAILJS_SERVICE_ID=...
 PUBLIC_EMAILJS_TEMPLATE_ID=...
 PUBLIC_EMAILJS_PUBLIC_KEY=...
+GEMINI_API_KEY=...        # Vidū AI (server only; never prefix with PUBLIC_)
+# GEMINI_MODEL=...        # optional, another model
 ```
 
 ---
@@ -101,8 +105,8 @@ Khmer typography rules (taller line-height, no uppercase / letter-spacing) are a
 
 ## Deployment (Vercel)
 
-- Push to GitHub; Vercel builds with `npm run build` and serves `dist/`.
-- Add the three `PUBLIC_EMAILJS_*` variables in **Vercel → Project → Settings → Environment Variables**. Without them the contact form shows a friendly "not set up" message instead of failing.
+- Push to GitHub; Vercel builds with `npm run build`. Pages are static; only `/api/vidu` runs as a function.
+- Add `GEMINI_API_KEY` and the three `PUBLIC_EMAILJS_*` variables in **Vercel → Project → Settings → Environment Variables**. Without them the contact form shows a friendly "not set up" message instead of failing.
 - Pull requests get a preview URL, so a branch can be checked before merging into `main`.
 - The sitemap is generated at build time from `site` in `astro.config.mjs`.
 
@@ -133,7 +137,6 @@ Khmer typography rules (taller line-height, no uppercase / letter-spacing) are a
 | `npm install`     | Installs dependencies                       |
 | `npm run dev`     | Starts local dev server at `localhost:4321` |
 | `npm run build`   | Builds the production site to `./dist/`     |
-| `npm run preview` | Previews the build locally                  |
 
 ---
 
