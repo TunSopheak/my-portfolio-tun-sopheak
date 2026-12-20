@@ -9,7 +9,7 @@ type Answer = { en: string | string[]; km: string | string[]; link?: Link };
 type Topic = Answer & { id: string; keys: string[]; phrases?: string[]; weight?: number; label?: { en: string; km: string } };
 type Text = { en: string; km: string };
 type Lines = { en: string | string[]; km: string | string[] };
-type Data = { topics: Topic[]; chips: (Text & { id: string })[]; fallback: Answer; tips: Record<string, Lines>; robot: { hover: Lines; reload: Lines } };
+type Data = { topics: Topic[]; chips: (Text & { id: string })[]; fallback: Answer; tips: Record<string, Lines>; robot: { hover: Lines; reload: Lines }; idle: Record<string, Lines> };
 
 const data: Data = JSON.parse(document.getElementById("vidu-data")!.textContent!);
 const root = document.getElementById("vidu")!;
@@ -154,6 +154,14 @@ const keep = (key: string, value: string): void => {
   try { sessionStorage.setItem(key, value); } catch { /* ignore */ }
 };
 
+// How often and how long Vidū speaks on its own. Change the numbers here.
+const WELCOME_STAYS = 5000; // ms on screen after it has finished typing
+const TIP_STAYS = 3000;
+const SCROLL_GAP = 20000; // at least this long between two tips while scrolling
+const IDLE_WAIT = 20000; // quiet this long = comment on the section being read
+/** Phones and tablets: little room, so Vidū only greets on load and then waits to be tapped. */
+const onTouch = matchMedia("(max-width: 639px), (pointer: coarse)").matches;
+
 let helloTimer = 0;
 let helloTopic = ""; // what tapping the message asks about
 
@@ -161,16 +169,19 @@ let helloTopic = ""; // what tapping the message asks about
  * A small message beside the robot. Silent while the chat is open, and after the visitor
  * hushed it, unless they asked for it by pointing at the robot (`asked`).
  */
-function notify(text: Lines, ms: number, topic = "", asked = false): boolean {
+function notify(text: Lines, stays: number, topic = "", asked = false): boolean {
   if (isOpen() || document.hidden || (!asked && recall("vidu-hush"))) return false;
+  clearTimeout(helloTimer);
   for (const lang of ["en", "km"] as const) {
-    typeText(hello.querySelector<HTMLElement>(`[data-l="${lang}"]`)!, say(text[lang]));
+    // the time on screen starts when the typing is done
+    typeText(hello.querySelector<HTMLElement>(`[data-l="${lang}"]`)!, say(text[lang]), () => {
+      clearTimeout(helloTimer);
+      helloTimer = window.setTimeout(() => showHello(false), stays);
+    });
   }
   helloTopic = topic;
   showHello(true);
   mood("is-waving", 2000);
-  clearTimeout(helloTimer);
-  helloTimer = window.setTimeout(() => showHello(false), ms);
   return true;
 }
 
@@ -261,59 +272,93 @@ fitKeyboard();
 
 // Welcome: Vidū pops up (CSS), then says hello. A reload in the same tab gets a short line.
 setTimeout(() => {
-  if (recall("vidu-greeted")) notify(data.robot.reload, 3500);
-  else if (notify(welcome(), 7000)) keep("vidu-greeted", "1");
+  if (!recall("vidu-greeted")) {
+    if (notify(welcome(), WELCOME_STAYS)) keep("vidu-greeted", "1");
+  } else notify(data.robot.reload, TIP_STAYS);
 }, 700);
 
-// Language switched: answer in the new one straight away
-document.addEventListener("langchange", () => {
-  notify({ en: "Sure, English it is! 🇬🇧", km: "បានហើយ! ឥឡូវនិយាយខ្មែរវិញ 🇰🇭" }, 3000);
-});
-
-// Pointing at the robot with a mouse
-toggle.addEventListener("pointerenter", (event) => {
-  if (event.pointerType === "mouse") notify(data.robot.hover, 4000, "", true);
-});
-
-// Sections: a line when one is picked in the menu, or scrolled to
-let current = "hero";
-let quietUntil = Date.now() + 2500; // leaves the welcome alone
-let dwell = 0;
-const toldAt = new Map<string, number>();
-function tell(id: string): void {
-  const tip = data.tips[id];
-  if (tip && notify(tip, 3500, id === "hero" ? "" : id)) toldAt.set(id, Date.now());
+// When the visitor has been still for a while, look where they are and say something about it.
+// Once per section, and only one message until they move again.
+const idleTold = new Set<string>();
+let idleTimer = 0;
+function wakeUp(): void {
+  // not while they are filling in the contact form
+  if (document.activeElement?.matches("input, textarea")) return;
+  const middle = window.innerHeight / 2;
+  const id = Object.keys(data.idle).find((key) => {
+    const box = document.getElementById(key)?.getBoundingClientRect();
+    return box && box.top <= middle && box.bottom >= middle;
+  });
+  if (id && !idleTold.has(id) && notify(data.idle[id], TIP_STAYS + 1000, id === "hero" ? "" : id)) idleTold.add(id);
 }
+function waitForQuiet(): void {
+  clearTimeout(idleTimer);
+  idleTimer = window.setTimeout(wakeUp, IDLE_WAIT);
+}
+for (const type of ["scroll", "pointerdown", "pointermove", "keydown"]) {
+  window.addEventListener(type, waitForQuiet, { passive: true });
+}
+waitForQuiet();
 
-document.addEventListener("click", (event) => {
-  const link = (event.target as Element).closest<HTMLAnchorElement>("a[href*='#']");
-  if (!link || root.contains(link) || link.pathname !== location.pathname) return;
-  const id = link.hash.slice(1);
-  if (!data.tips[id]) return;
-  current = id;
-  quietUntil = Date.now() + 1500; // don't comment on the sections passed on the way
-  clearTimeout(dwell);
-  tell(id);
-});
+// scrolling on a phone puts the message away
+if (onTouch) window.addEventListener("touchmove", () => showHello(false), { passive: true });
 
-const sections = new IntersectionObserver(
-  (entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting || entry.target.id === current || Date.now() < quietUntil) continue;
-      current = entry.target.id;
-      clearTimeout(dwell);
-      // just long enough to skip sections that only fly past; no repeat within a minute
-      dwell = window.setTimeout(() => {
-        if (Date.now() - (toldAt.get(current) ?? 0) > 60_000) tell(current);
-      }, 350);
-    }
-  },
-  { rootMargin: "-45% 0px -45% 0px" }, // the section crossing the middle of the screen
-);
-Object.keys(data.tips).forEach((id) => {
-  const section = document.getElementById(id);
-  if (section) sections.observe(section);
-});
+/** Everything below is for computers only. */
+function reactToPage(): void {
+  // Language switched: answer in the new one straight away
+  document.addEventListener("langchange", () => {
+    notify({ en: "Sure, English it is! 🇬🇧", km: "បានហើយ! ឥឡូវនិយាយខ្មែរវិញ 🇰🇭" }, TIP_STAYS);
+  });
+
+  // Pointing at the robot with a mouse
+  toggle.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") notify(data.robot.hover, TIP_STAYS, "", true);
+  });
+
+  // Sections: one line each per visit, when picked in the menu or scrolled to
+  let current = "hero";
+  let quietUntil = Date.now() + 8000; // leaves the welcome alone
+  let lastTip = 0;
+  let dwell = 0;
+  function tell(id: string): void {
+    const told = recall("vidu-told").split(",");
+    const tip = data.tips[id];
+    if (!tip || told.includes(id) || !notify(tip, TIP_STAYS, id === "hero" ? "" : id)) return;
+    lastTip = Date.now();
+    keep("vidu-told", [...told, id].join(","));
+  }
+
+  document.addEventListener("click", (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>("a[href*='#']");
+    if (!link || root.contains(link) || link.pathname !== location.pathname) return;
+    const id = link.hash.slice(1);
+    if (!data.tips[id]) return;
+    current = id;
+    quietUntil = Date.now() + 1500; // don't comment on the sections passed on the way
+    clearTimeout(dwell);
+    tell(id);
+  });
+
+  const sections = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || entry.target.id === current || Date.now() < quietUntil) continue;
+        current = entry.target.id;
+        clearTimeout(dwell);
+        // only when the visitor stays there, and not soon after the last one
+        dwell = window.setTimeout(() => {
+          if (Date.now() - lastTip > SCROLL_GAP) tell(current);
+        }, 900);
+      }
+    },
+    { rootMargin: "-45% 0px -45% 0px" }, // the section crossing the middle of the screen
+  );
+  Object.keys(data.tips).forEach((id) => {
+    const section = document.getElementById(id);
+    if (section) sections.observe(section);
+  });
+}
+if (!onTouch) reactToPage();
 
 // The eyes follow the mouse a little
 if (matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {

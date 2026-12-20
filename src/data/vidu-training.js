@@ -203,6 +203,19 @@ export const sectionTips = {
   },
 };
 
+// idleTips: the visitor has stopped on a section for a while.
+export const idleTips = {
+  hero: { en: "Not sure where to start? Ask me 😊", km: "មិនដឹងចាប់ផ្ដើមពីណា? សួរខ្ញុំមក 😊" },
+  about: { en: "Want to know more about Sopheak? 👀", km: "ចង់ដឹងពីគាត់បន្ថែមទេ? 👀" },
+  skills: { en: "Looking for a particular skill? Ask me 🔍", km: "កំពុងរកជំនាញណាមួយ? សួរខ្ញុំបាន 🔍" },
+  experience: { en: "I can tell you more about this job 💼", km: "ចង់ដឹងពីការងារនេះបន្ថែម សួរខ្ញុំបាន 💼" },
+  projects: { en: "Which project caught your eye? 👀", km: "គម្រោងណាដែលអ្នកចាប់អារម្មណ៍? 👀" },
+  education: { en: "Ask me about the scholarship 🎓", km: "សួរខ្ញុំពីអាហារូបករណ៍របស់គាត់បាន 🎓" },
+  activities: { en: "Ask me about the youth council 🤝", km: "សួរខ្ញុំពីក្រុមប្រឹក្សាយុវជនបាន 🤝" },
+  achievements: { en: "Each one has a story. Ask me 🌟", km: "សមិទ្ធផលនីមួយៗមានរឿងរបស់វា សួរខ្ញុំមក 🌟" },
+  contact: { en: "Not sure what to write? Just say hello 💌", km: "មិនដឹងសរសេរអី? គ្រាន់តែសួស្ដីក៏បាន 💌" },
+};
+
 // robotTips: when the mouse is on the robot, and when the page is reloaded.
 export const robotTips = {
   hover: {

@@ -14,7 +14,7 @@ import { education } from "../data/education";
 import { skillGroups } from "../data/skills";
 import { activities } from "../data/activities";
 import { achievements } from "../data/achievements";
-import { facts, phrases, robotTips, sectionTips, smallTalk } from "../data/vidu-training";
+import { facts, idleTips, phrases, robotTips, sectionTips, smallTalk } from "../data/vidu-training";
 
 /** The English or Khmer value of a data field (Khmer falls back to English). */
 const pick = (item, lang, field) => (lang === "km" && item.km?.[field]) || item[field];
@@ -170,4 +170,5 @@ export const vidu = {
   fallback,
   tips: sectionTips,
   robot: robotTips,
+  idle: idleTips,
 };
