@@ -113,7 +113,7 @@ export const projects = [
     description: "This website: a Khmer / English portfolio built with Astro and Tailwind CSS.",
     year: "2026",
     type: "Personal Project",
-    image: "/assets/images/projects/portfolio.webp",
+    image: "/assets/images/projects/portfolio-v2.webp",
     tags: ["Astro", "Tailwind CSS", "TypeScript", "EmailJS", "Vercel"],
     github: "https://github.com/TunSopheak/my-portfolio-tun-sopheak",
     liveDemo: "https://tun-sopheak-portfolio.vercel.app/",
