@@ -738,7 +738,26 @@ body:has(dialog[open]) {
   font-size: 0.875rem;
 }
 .vidu-hello button { cursor: pointer; }
-.vidu-hello-text { padding: 0.6rem 0.25rem 0.6rem 0.9rem; text-align: left; }
+/* terminal look: prompt sign, monospace letters (Khmer falls back to Battambang) */
+.vidu-hello-text {
+  padding: 0.6rem 0.25rem 0.6rem 0.9rem;
+  text-align: left;
+  font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, "Battambang", monospace;
+  font-size: 0.8125rem;
+}
+.vidu-hello-text::before { content: "> "; color: var(--primary); font-weight: 700; }
+.vidu-rest { visibility: hidden; }
+.is-typing > span:first-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-right: -0.5em; /* takes no room, so lines don't jump */
+  vertical-align: text-bottom;
+  background: var(--primary);
+  animation: blink 0.7s step-end infinite;
+}
+.vidu-msg .is-typing ~ a { visibility: hidden; }
 .vidu-hush { display: grid; place-items: center; width: 2rem; height: 2rem; flex-shrink: 0; color: var(--text-muted); }
 .vidu-panel {
   bottom: 6rem;

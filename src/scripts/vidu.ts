@@ -1,6 +1,7 @@
 // Vidū chat behaviour. Matching is in lib/vidu-match.ts, knowledge in lib/vidu.js.
 
 import { match } from "../lib/vidu-match";
+import { typeText } from "../lib/vidu-type";
 
 type Lang = "en" | "km";
 type Link = { href: string; en: string; km: string };
@@ -38,7 +39,10 @@ const say = (value: string | string[]): string => (Array.isArray(value) ? value[
 function bubble(text: string, from: "me" | "vidu", link?: Link, lang: Lang = uiLang()): HTMLElement {
   const el = document.createElement("div");
   el.className = `vidu-msg vidu-msg--${from}`;
-  el.textContent = text;
+  const words = document.createElement("span");
+  words.className = "vidu-text";
+  words.textContent = text;
+  el.append(words);
   if (link) {
     const a = document.createElement("a");
     a.href = link.href;
@@ -87,6 +91,7 @@ async function reply(work: Promise<{ text: string; link?: Link; near?: Topic[] }
   typing.remove();
   root.classList.remove("is-thinking");
   const el = bubble(text, "vidu", link, lang);
+  typeText(el.querySelector<HTMLElement>(".vidu-text")!, text);
   suggest(near, lang);
   // show a long answer from its first line
   log.scrollTop = el.offsetTop - 12;
@@ -158,8 +163,9 @@ let helloTopic = ""; // what tapping the message asks about
  */
 function notify(text: Lines, ms: number, topic = "", asked = false): boolean {
   if (isOpen() || document.hidden || (!asked && recall("vidu-hush"))) return false;
-  hello.querySelector('[data-l="en"]')!.textContent = say(text.en);
-  hello.querySelector('[data-l="km"]')!.textContent = say(text.km);
+  for (const lang of ["en", "km"] as const) {
+    typeText(hello.querySelector<HTMLElement>(`[data-l="${lang}"]`)!, say(text[lang]));
+  }
   helloTopic = topic;
   showHello(true);
   mood("is-waving", 2000);
