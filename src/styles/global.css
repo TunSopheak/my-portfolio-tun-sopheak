@@ -832,6 +832,37 @@ body:has(dialog[open]) {
   .vidu-log { scroll-behavior: auto; }
 }
 
+/* Vidū on phones: the chat is a sheet across the bottom of the screen */
+@media (max-width: 639px) {
+  .vidu-toggle { width: 4rem; height: 4rem; }
+  .vidu-panel {
+    left: 0;
+    right: 0;
+    /* --vidu-kb / --vidu-vh follow the on-screen keyboard (scripts/vidu.ts) */
+    bottom: var(--vidu-kb, 0px);
+    width: auto;
+    height: min(36rem, calc(var(--vidu-vh, 100dvh) - 3.5rem));
+    border-width: 1px 0 0;
+    border-radius: 1.25rem 1.25rem 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    transform-origin: bottom center;
+  }
+  .vidu-panel[data-open="false"] { transform: translateY(100%); }
+  .vidu-hello { bottom: 5.25rem; max-width: min(15rem, calc(100vw - 1.5rem)); }
+  /* the sheet has its own close button, so the robot makes room */
+  #vidu.is-open .vidu-toggle { visibility: hidden; }
+  .vidu-chips button { min-height: 2.5rem; }
+  .vidu-msg { max-width: 92%; }
+}
+/* phone held sideways: little height, so a smaller header */
+@media (max-height: 480px) {
+  .vidu-panel { bottom: var(--vidu-kb, 0px); height: calc(var(--vidu-vh, 100dvh) - 0.5rem); }
+  .vidu-panel header { padding-block: 0; }
+  .vidu-panel header .vidu-bot { width: 2.25rem; height: 2.25rem; }
+  .vidu-chips { display: none; }
+  #vidu.is-open .vidu-toggle { visibility: hidden; }
+}
+
 /* 8. Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .hero-bg, .hero-in { animation: none !important; }

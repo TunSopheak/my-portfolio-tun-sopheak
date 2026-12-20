@@ -202,6 +202,17 @@ form.addEventListener("submit", (event) => {
   ask(question);
 });
 
+// Phones: keep the chat above the on-screen keyboard (iOS does not resize the page for it)
+const view = window.visualViewport;
+function fitKeyboard(): void {
+  if (!view) return;
+  root.style.setProperty("--vidu-vh", `${view.height}px`);
+  root.style.setProperty("--vidu-kb", `${Math.max(0, window.innerHeight - view.height - view.offsetTop)}px`);
+}
+view?.addEventListener("resize", fitKeyboard);
+view?.addEventListener("scroll", fitKeyboard);
+fitKeyboard();
+
 // Welcome: Vidū pops up (CSS), then waves and says hello. Once per visit.
 let greeted = false;
 try {
