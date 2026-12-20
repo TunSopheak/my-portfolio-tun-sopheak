@@ -6,7 +6,9 @@ type Lang = "en" | "km";
 type Link = { href: string; en: string; km: string };
 type Answer = { en: string | string[]; km: string | string[]; link?: Link };
 type Topic = Answer & { id: string; keys: string[]; phrases?: string[]; weight?: number; label?: { en: string; km: string } };
-type Data = { topics: Topic[]; chips: { id: string; en: string; km: string }[]; fallback: Answer };
+type Text = { en: string; km: string };
+type Lines = { en: string | string[]; km: string | string[] };
+type Data = { topics: Topic[]; chips: (Text & { id: string })[]; fallback: Answer; tips: Record<string, Lines>; robot: { hover: Lines; reload: Lines } };
 
 const data: Data = JSON.parse(document.getElementById("vidu-data")!.textContent!);
 const root = document.getElementById("vidu")!;
@@ -81,7 +83,7 @@ async function reply(work: Promise<{ text: string; link?: Link; near?: Topic[] }
   typing.classList.add("vidu-typing");
   typing.append(...[0, 1, 2].map(() => document.createElement("i")));
   // a short pause even for instant answers, so it feels like a conversation
-  const [{ text, link, near = [] }] = await Promise.all([work, new Promise((done) => setTimeout(done, 600))]);
+  const [{ text, link, near = [] }] = await Promise.all([work, new Promise((done) => setTimeout(done, 300))]);
   typing.remove();
   root.classList.remove("is-thinking");
   const el = bubble(text, "vidu", link, lang);
@@ -139,14 +141,41 @@ function ask(question: string): void {
 const isOpen = () => panel.dataset.open === "true";
 const showHello = (show: boolean) => (hello.dataset.open = String(show));
 
+// sessionStorage can be blocked: then Vidū simply forgets on reload
+const recall = (key: string): string => {
+  try { return sessionStorage.getItem(key) ?? ""; } catch { return ""; }
+};
+const keep = (key: string, value: string): void => {
+  try { sessionStorage.setItem(key, value); } catch { /* ignore */ }
+};
+
+let helloTimer = 0;
+let helloTopic = ""; // what tapping the message asks about
+
+/**
+ * A small message beside the robot. Silent while the chat is open, and after the visitor
+ * hushed it, unless they asked for it by pointing at the robot (`asked`).
+ */
+function notify(text: Lines, ms: number, topic = "", asked = false): boolean {
+  if (isOpen() || document.hidden || (!asked && recall("vidu-hush"))) return false;
+  hello.querySelector('[data-l="en"]')!.textContent = say(text.en);
+  hello.querySelector('[data-l="km"]')!.textContent = say(text.km);
+  helloTopic = topic;
+  showHello(true);
+  mood("is-waving", 2000);
+  clearTimeout(helloTimer);
+  helloTimer = window.setTimeout(() => showHello(false), ms);
+  return true;
+}
+
 /** "Good morning / afternoon / evening" from the visitor's own clock. */
 function welcome(): { en: string; km: string } {
   const hour = new Date().getHours();
   const [en, km] =
-    hour >= 5 && hour < 12 ? ["Good morning", "អរុណសួស្តី"] : hour >= 12 && hour < 17 ? ["Good afternoon", "ទិវាសួស្តី"] : ["Good evening", "សាយ័ណ្ហសួស្តី"];
+    hour >= 5 && hour < 12 ? ["Good morning", "អរុណសួស្ដី"] : hour >= 12 && hour < 17 ? ["Good afternoon", "ទិវាសួស្ដី"] : ["Good evening", "សាយ័ណ្ហសួស្ដី"];
   return {
     en: `${en}! 👋 Welcome. I'm Vidū, ask me anything about Sopheak.`,
-    km: `${km}! 👋 សូមស្វាគមន៍។ ខ្ញុំ Vidū អាចសួរខ្ញុំអំពីសុភ័ក្ខបាន។`,
+    km: `${km}! 👋 សូមស្វាគមន៍។ ខ្ញុំឈ្មោះ Vidū ចង់ដឹងអ្វីអំពីសុភ័ក្ខ សួរខ្ញុំបានណា។`,
   };
 }
 
@@ -170,7 +199,18 @@ function close(): void {
 }
 
 toggle.addEventListener("click", () => setOpen(!isOpen()));
-hello.addEventListener("click", () => setOpen(true));
+hello.querySelector(".vidu-hello-text")!.addEventListener("click", () => {
+  setOpen(true);
+  const topic = data.topics.find((t) => t.id === helloTopic);
+  if (!topic || busy) return;
+  const lang = uiLang();
+  reply(Promise.resolve({ text: say(topic[lang]), link: topic.link }), lang);
+});
+hello.querySelector(".vidu-hush")!.addEventListener("click", (event) => {
+  event.stopPropagation();
+  keep("vidu-hush", "1");
+  showHello(false);
+});
 root.addEventListener("click", (event) => {
   const target = event.target as Element;
   if (target.closest("[data-vidu-close]")) return close();
@@ -213,20 +253,74 @@ view?.addEventListener("resize", fitKeyboard);
 view?.addEventListener("scroll", fitKeyboard);
 fitKeyboard();
 
-// Welcome: Vidū pops up (CSS), then waves and says hello. Once per visit.
-let greeted = false;
-try {
-  greeted = sessionStorage.getItem("vidu-greeted") === "1";
-} catch { /* storage blocked: greet anyway */ }
-if (!greeted) {
-  const text = welcome();
-  hello.querySelector('[data-l="en"]')!.textContent = text.en;
-  hello.querySelector('[data-l="km"]')!.textContent = text.km;
-  setTimeout(() => {
-    if (isOpen() || document.hidden) return;
-    showHello(true);
-    mood("is-waving", 2000);
-    try { sessionStorage.setItem("vidu-greeted", "1"); } catch { /* ignore */ }
-    setTimeout(() => showHello(false), 9000);
-  }, 1800);
+// Welcome: Vidū pops up (CSS), then says hello. A reload in the same tab gets a short line.
+setTimeout(() => {
+  if (recall("vidu-greeted")) notify(data.robot.reload, 3500);
+  else if (notify(welcome(), 7000)) keep("vidu-greeted", "1");
+}, 700);
+
+// Language switched: answer in the new one straight away
+document.addEventListener("langchange", () => {
+  notify({ en: "Sure, English it is! 🇬🇧", km: "បានហើយ! ឥឡូវនិយាយខ្មែរវិញ 🇰🇭" }, 3000);
+});
+
+// Pointing at the robot with a mouse
+toggle.addEventListener("pointerenter", (event) => {
+  if (event.pointerType === "mouse") notify(data.robot.hover, 4000, "", true);
+});
+
+// Sections: a line when one is picked in the menu, or scrolled to
+let current = "hero";
+let quietUntil = Date.now() + 2500; // leaves the welcome alone
+let dwell = 0;
+const toldAt = new Map<string, number>();
+function tell(id: string): void {
+  const tip = data.tips[id];
+  if (tip && notify(tip, 3500, id === "hero" ? "" : id)) toldAt.set(id, Date.now());
+}
+
+document.addEventListener("click", (event) => {
+  const link = (event.target as Element).closest<HTMLAnchorElement>("a[href*='#']");
+  if (!link || root.contains(link) || link.pathname !== location.pathname) return;
+  const id = link.hash.slice(1);
+  if (!data.tips[id]) return;
+  current = id;
+  quietUntil = Date.now() + 1500; // don't comment on the sections passed on the way
+  clearTimeout(dwell);
+  tell(id);
+});
+
+const sections = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || entry.target.id === current || Date.now() < quietUntil) continue;
+      current = entry.target.id;
+      clearTimeout(dwell);
+      // just long enough to skip sections that only fly past; no repeat within a minute
+      dwell = window.setTimeout(() => {
+        if (Date.now() - (toldAt.get(current) ?? 0) > 60_000) tell(current);
+      }, 350);
+    }
+  },
+  { rootMargin: "-45% 0px -45% 0px" }, // the section crossing the middle of the screen
+);
+Object.keys(data.tips).forEach((id) => {
+  const section = document.getElementById(id);
+  if (section) sections.observe(section);
+});
+
+// The eyes follow the mouse a little
+if (matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+  let frame = 0;
+  window.addEventListener("pointermove", ({ clientX, clientY }) => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const box = toggle.getBoundingClientRect();
+      const dx = clientX - (box.left + box.width / 2);
+      const dy = clientY - (box.top + box.height / 2);
+      const far = Math.max(Math.hypot(dx, dy), 200);
+      root.style.setProperty("--look-x", `${(dx / far) * 4}px`);
+      root.style.setProperty("--look-y", `${(dy / far) * 3}px`);
+    });
+  }, { passive: true });
 }

@@ -1,6 +1,6 @@
 ---
-// Vidū, the floating "one who knows": an original round robot.
-// Lotus-bud antenna = wisdom, eyes of light = knowing. Colours follow the theme.
+// Vidū, the floating "one who knows": a small original robot.
+// Lotus bud on top = wisdom, eyes of light = knowing. Ear pods and hands follow the theme.
 // Animations and moods (.is-thinking, .is-waving) are in styles/global.css.
 interface Props {
   class?: string;
@@ -9,25 +9,33 @@ const { class: className = "" } = Astro.props;
 ---
 
 <svg class:list={["vidu-bot", className]} viewBox="0 0 120 120" fill="none" aria-hidden="true">
-  <ellipse class="vidu-shadow" cx="60" cy="113" rx="24" ry="4" fill="currentColor" opacity="0.18" />
+  <ellipse class="vidu-shadow" cx="60" cy="115" rx="20" ry="3.5" fill="currentColor" opacity="0.16" />
   <g class="vidu-body">
-    <!-- lotus bud antenna -->
-    <path d="M60 30V21" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
-    <g class="vidu-bud" fill="var(--primary)">
-      <path d="M60 3c6 6 7 12 0 19-7-7-6-13 0-19Z" />
-      <path d="M47 11c7 0 11 4 12 11-8 0-12-4-12-11ZM73 11c-7 0-11 4-12 11 8 0 12-4 12-11Z" opacity="0.65" />
+    <!-- lotus bud -->
+    <path d="M60 25v-8" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
+    <path class="vidu-bud" d="M60 3c7 5 8 11 0 16-8-5-7-11 0-16Z" fill="var(--primary)" />
+    <!-- little body and hands -->
+    <path d="M42 87h36c0 13-7 21-18 21s-18-8-18-21Z" fill="#fff" stroke="#d9d2ca" stroke-width="2" />
+    <circle class="vidu-core" cx="60" cy="96" r="3.5" fill="var(--secondary)" />
+    <circle cx="31" cy="94" r="6" fill="var(--primary)" />
+    <circle class="vidu-hand" cx="89" cy="94" r="6" fill="var(--primary)" />
+    <!-- ear pods and head -->
+    <rect x="10" y="44" width="14" height="26" rx="7" fill="var(--primary)" />
+    <rect x="96" y="44" width="14" height="26" rx="7" fill="var(--primary)" />
+    <rect x="17" y="24" width="86" height="66" rx="32" fill="#fff" stroke="#d9d2ca" stroke-width="2" />
+    <!-- glass face -->
+    <rect x="27" y="36" width="66" height="42" rx="21" fill="#171b22" />
+    <path d="M40 42q9-4 18-3" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.18" />
+    <g class="vidu-face">
+      <g class="vidu-eyes" fill="#6ff3e0">
+        <ellipse cx="47" cy="55" rx="5.5" ry="7.5" />
+        <ellipse cx="73" cy="55" rx="5.5" ry="7.5" />
+      </g>
+      <!-- happy eyes, shown while waving -->
+      <path class="vidu-happy" d="M41 58q6-10 12 0M67 58q6-10 12 0" stroke="#6ff3e0" stroke-width="4" stroke-linecap="round" />
+      <path d="M55 68q5 4 10 0" stroke="#6ff3e0" stroke-width="2.5" stroke-linecap="round" />
+      <circle cx="36" cy="65" r="3.5" fill="#fb7185" opacity="0.55" />
+      <circle cx="84" cy="65" r="3.5" fill="#fb7185" opacity="0.55" />
     </g>
-    <!-- hands -->
-    <ellipse cx="13" cy="80" rx="7" ry="10" fill="var(--primary)" />
-    <ellipse class="vidu-hand" cx="107" cy="80" rx="7" ry="10" fill="var(--primary)" />
-    <!-- head -->
-    <circle cx="60" cy="67" r="40" fill="#fffaf2" stroke="var(--primary)" stroke-width="3" />
-    <rect x="28" y="47" width="64" height="38" rx="19" fill="#1a1410" />
-    <g class="vidu-eyes" fill="#5eead4">
-      <rect x="42" y="56" width="9" height="15" rx="4.5" />
-      <rect x="69" y="56" width="9" height="15" rx="4.5" />
-    </g>
-    <path d="M54 75q6 5 12 0" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round" />
-    <circle cx="60" cy="96" r="3.5" fill="var(--secondary)" />
   </g>
 </svg>

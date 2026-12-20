@@ -12,16 +12,19 @@ const data = JSON.stringify(vidu).replace(/</g, "\\u003c");
 
 <div id="vidu">
   <!-- the texts are filled in by the script, with a greeting for the time of day -->
-  <button type="button" id="vidu-hello" class="vidu-hello" data-open="false">
-    <span data-l="en"></span><span data-l="km"></span>
-  </button>
+  <div id="vidu-hello" class="vidu-hello" data-open="false">
+    <button type="button" class="vidu-hello-text"><span data-l="en"></span><span data-l="km"></span></button>
+    <button type="button" class="vidu-hush" aria-label="Stop these messages" data-aria-en="Stop these messages" data-aria-km="បិទសារទាំងនេះ">
+      <Icon name="close" class="h-3 w-3" />
+    </button>
+  </div>
 
   <section id="vidu-panel" class="vidu-panel" role="dialog" aria-labelledby="vidu-title" tabindex="-1" data-open="false">
     <header class="flex items-center gap-3 border-b border-border px-4 py-2">
       <ViduAvatar class="h-12 w-12" />
       <div class="min-w-0 flex-1">
         <h2 id="vidu-title" class="text-base font-bold">Vidū · វិទូ</h2>
-        <p class="text-xs text-text-muted"><T en="Sopheak's avatar" km="អវតារបស់សុភ័ក្ខ" /></p>
+        <p class="text-xs text-text-muted"><T en="Sopheak's avatar" km="អវតាររបស់សុភ័ក្ខ" /></p>
       </div>
       <button type="button" data-vidu-close class="btn-icon" {...aria("aria.close")}>
         <Icon name="close" class="h-5 w-5" />

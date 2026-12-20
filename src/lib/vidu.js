@@ -14,12 +14,14 @@ import { education } from "../data/education";
 import { skillGroups } from "../data/skills";
 import { activities } from "../data/activities";
 import { achievements } from "../data/achievements";
-import { facts, phrases, smallTalk } from "../data/vidu-training";
+import { facts, phrases, robotTips, sectionTips, smallTalk } from "../data/vidu-training";
 
 /** The English or Khmer value of a data field (Khmer falls back to English). */
 const pick = (item, lang, field) => (lang === "km" && item.km?.[field]) || item[field];
 const both = (make) => ({ en: make("en"), km: make("km") });
 const list = (items) => items.map((line) => `• ${line}`).join("\n");
+/** A spoken first line, then the list. */
+const intro = (l, en, km, items) => `${l === "km" ? km : en}\n${list(items)}`;
 const to = (id) => ({ href: `/#${id}`, ...both((l) => (l === "km" ? `មើលផ្នែក${t(`nav.${id}`).km}` : `Go to ${t(`nav.${id}`).en}`)) });
 
 const jobs = visible(experience);
@@ -34,82 +36,82 @@ const topics = [
     weight: 2,
     keys: ["vidu", "vidū", "who are you", "your name", "are you ai", "are you a bot", "វិទូ", "អ្នកជានរណា", "អ្នកជាអ្នកណា", "ឈ្មោះអ្វី", "ឈ្មោះអី"],
     en: "I'm Vidū, Sopheak's avatar 🤖\n“Vidū” (វិទូ) comes from Pali and means one who knows: a learned, wise and skilful person. It is also Sopheak's nickname.",
-    km: "ខ្ញុំគឺ Vidū ជាអវតាររបស់សុភ័ក្ខ 🤖\n«វិទូ» មកពីភាសាបាលី មានន័យថា អ្នកចេះដឹង អ្នកប្រាជ្ញ អ្នកដែលឈ្លាសវៃ និងមានជំនាញ។ វាក៏ជាឈ្មោះក្រៅរបស់សុភ័ក្ខដែរ។",
+    km: "ខ្ញុំឈ្មោះ Vidū ជាអវតាររបស់សុភ័ក្ខ 🤖\nពាក្យ «វិទូ» មកពីភាសាបាលី មានន័យថា អ្នកចេះដឹង ឬអ្នកប្រាជ្ញ ដែលឈ្លាសវៃ និងមានជំនាញ។ វាក៏ជាឈ្មោះក្រៅរបស់សុភ័ក្ខដែរ។",
   },
   {
     id: "about",
     keys: ["about", "who is", "introduce", "sopheak", "background", "អំពី", "ប្រវត្តិរូប", "ណែនាំខ្លួន", "សុភ័ក្ខ", "នរណា"],
     en: "TUN Sopheak is a 4th-year Computer Science student at RUPP, originally from Siem Reap and now living in Phnom Penh. Sopheak works on backend development with PHP and is moving to Java and Spring Boot.",
-    km: "ទុន សុភ័ក្ខ ជានិស្សិតឆ្នាំទី 4 ផ្នែកវិទ្យាសាស្ត្រកុំព្យូទ័រ នៅ RUPP មានស្រុកកំណើតនៅសៀមរាប ហើយបច្ចុប្បន្នរស់នៅភ្នំពេញ។ គាត់ធ្វើការផ្នែក Backend ដោយប្រើ PHP ហើយកំពុងឈានទៅ Java និង Spring Boot។",
+    km: "ទុន សុភ័ក្ខ ជានិស្សិតវិទ្យាសាស្ត្រកុំព្យូទ័រ ឆ្នាំទី 4 នៅ RUPP។ គាត់មកពីសៀមរាប ហើយឥឡូវរស់នៅភ្នំពេញ។ ការងារបច្ចុប្បន្នគឺផ្នែក Backend ដោយប្រើ PHP ហើយកំពុងរៀនបន្តទៅ Java និង Spring Boot។",
     link: to("about"),
   },
   {
     id: "goal",
     keys: ["goal", "future", "plan", "dream", "ambition", "គោលដៅ", "អនាគត", "គម្រោងអនាគត", "ក្តីស្រមៃ", "បំណង"],
     en: "Sopheak wants to go deeper into Java and Spring Boot, explore system design, microservices and cloud deployment, and learn Python for Data Science and Machine Learning.",
-    km: "សុភ័ក្ខចង់ពង្រឹង Java និង Spring Boot ឱ្យស៊ីជម្រៅ ស្វែងយល់ពី System Design, Microservices និង Cloud Deployment ព្រមទាំងរៀន Python ឆ្ពោះទៅ Data Science និង Machine Learning។",
+    km: "គាត់ចង់ពូកែ Java និង Spring Boot ឱ្យស៊ីជម្រៅ ហើយរៀនបន្ថែមពី System Design, Microservices និង Cloud។ ទន្ទឹមនឹងនោះ ក៏កំពុងរៀន Python ដើម្បីឈានទៅ Data Science និង Machine Learning ដែរ។ 🎯",
     link: to("about"),
   },
   {
     id: "skills",
     keys: ["skill", "tech", "stack", "programming", "language", "framework", "database", "tool", "ជំនាញ", "បច្ចេកវិទ្យា", "ភាសាសរសេរកូដ", "ចេះអ្វី"],
-    ...both((l) => list(groups.map((g) => `${g[l]}: ${g.items.map((s) => s.name).join(", ")}`))),
+    ...both((l) => intro(l, "Here is what Sopheak works with:", "នេះជាជំនាញដែលសុភ័ក្ខចេះ 👇", groups.map((g) => `${g[l]}: ${g.items.map((s) => s.name).join(", ")}`))),
     link: to("skills"),
   },
   {
     id: "projects",
     keys: ["project", "projects", "portfolio work", "built", "made", "app", "គម្រោង", "ស្នាដៃ"],
-    ...both((l) => `${l === "km" ? `គម្រោងមាន ${work.length}` : `There are ${work.length} projects`}:\n${list(work.map((p) => `${pick(p, l, "title")} (${p.year})`))}`),
+    ...both((l) => intro(l, `There are ${work.length} projects so far:`, `គាត់មានគម្រោងចំនួន ${work.length} 🚀`, work.map((p) => `${pick(p, l, "title")} (${p.year})`))),
     link: to("projects"),
   },
   {
     id: "experience",
     keys: ["experience", "work", "job", "intern", "company", "career", "udaya", "បទពិសោធន៍", "ការងារ", "ធ្វើការ", "កម្មសិក្សា", "ក្រុមហ៊ុន"],
-    ...both((l) => list(jobs.map((j) => `${pick(j, l, "role")} — ${j.company} (${pick(j, l, "period")})`))),
+    ...both((l) => intro(l, "Work experience:", "បទពិសោធន៍ការងាររបស់គាត់ 💼", jobs.map((j) => `${pick(j, l, "role")} — ${j.company} (${pick(j, l, "period")})`))),
     link: to("experience"),
   },
   {
     id: "education",
     keys: ["education", "study", "studying", "university", "school", "rupp", "gpa", "degree", "ការសិក្សា", "រៀន", "សាកលវិទ្យាល័យ", "វិទ្យាល័យ", "សាលា", "និទ្ទេស"],
-    ...both((l) => list(schools.map((s) => `${pick(s, l, "title")} — ${pick(s, l, "school")} (${s.years})${s.active ? ` · ${pick(s, l, "tags").join(", ")}` : ""}`))),
+    ...both((l) => intro(l, "Sopheak's study path:", "ផ្លូវសិក្សារបស់គាត់ 🎓", schools.map((s) => `${pick(s, l, "title")} — ${pick(s, l, "school")} (${s.years})${s.active ? ` · ${pick(s, l, "tags").join(", ")}` : ""}`))),
     link: to("education"),
   },
   {
     id: "activities",
     keys: ["activity", "activities", "volunteer", "leadership", "council", "សកម្មភាព", "ស្ម័គ្រចិត្ត", "ក្រុមប្រឹក្សា", "ដឹកនាំ"],
-    ...both((l) => list(visible(activities).map((a) => `${pick(a, l, "title")} (${a.year})`))),
+    ...both((l) => intro(l, "Activities:", "សកម្មភាពដែលគាត់ធ្លាប់ចូលរួម 🤝", visible(activities).map((a) => `${pick(a, l, "title")} (${a.year})`))),
     link: to("activities"),
   },
   {
     id: "achievements",
     keys: ["achievement", "award", "certificate", "scholarship", "prize", "សមិទ្ធផល", "ពានរង្វាន់", "វិញ្ញាបនបត្រ", "អាហារូបករណ៍"],
-    ...both((l) => list(visible(achievements).map((a) => `${pick(a, l, "title")} (${a.year})`))),
+    ...both((l) => intro(l, "Achievements:", "សមិទ្ធផលរបស់គាត់ 🏆", visible(achievements).map((a) => `${pick(a, l, "title")} (${a.year})`))),
     link: to("achievements"),
   },
   {
     id: "hire",
     keys: ["hire", "hiring", "available", "open to work", "freelance", "opportunity", "collaborate", "ជួល", "ជ្រើសរើស", "ទំនេរ", "ឱកាស", "សហការ"],
     en: "Yes! Sopheak is open to Java Spring Boot backend roles, freelance contracts and SaaS collaborations.",
-    km: "បាទ! សុភ័ក្ខកំពុងបើកទទួលការងារ Backend (Java Spring Boot) ការងារ Freelance និងកិច្ចសហការគម្រោង SaaS។",
+    km: "បាទ/ចាស! សុភ័ក្ខកំពុងរកឱកាសការងារ Backend (Java Spring Boot) ការងារ Freelance និងសហការលើគម្រោង SaaS។",
     link: to("contact"),
   },
   {
     id: "contact",
     keys: ["contact", "email", "reach", "message", "phone", "telegram", "facebook", "github", "linkedin", "ទំនាក់ទំនង", "ទាក់ទង", "អ៊ីមែល", "លេខទូរសព្ទ", "ផ្ញើសារ"],
-    ...both((l) => `${l === "km" ? "អ៊ីមែល" : "Email"}: ${email}\n${list(contacts.map((s) => `${s.label}: ${s.href.replace("https://", "")}`))}`),
+    ...both((l) => intro(l, "You can reach Sopheak here:", "អ្នកអាចទាក់ទងគាត់តាមនេះ 👇", [`${l === "km" ? "អ៊ីមែល" : "Email"}: ${email}`, ...contacts.map((s) => `${s.label}: ${s.href.replace("https://", "")}`)])),
     link: to("contact"),
   },
   {
     id: "location",
     keys: ["where", "live", "location", "from", "hometown", "city", "នៅឯណា", "នៅណា", "ស្រុកកំណើត", "រស់នៅ", "ទីតាំង"],
     en: `Sopheak is originally from Siem Reap and now lives in ${location.en}.`,
-    km: `សុភ័ក្ខមានស្រុកកំណើតនៅខេត្តសៀមរាប ហើយបច្ចុប្បន្នរស់នៅ${location.km}។`,
+    km: `សុភ័ក្ខមកពីខេត្តសៀមរាប ហើយឥឡូវរស់នៅ${location.km}។`,
   },
   {
     id: "cv",
     keys: ["cv", "resume", "curriculum", "download", "ប្រវត្តិរូបសង្ខេប", "ទាញយក"],
     en: "Here is Sopheak's CV:",
-    km: "នេះជា CV របស់សុភ័ក្ខ៖",
+    km: "នេះជា CV របស់សុភ័ក្ខ 📄",
     link: { href: cvFile, en: "Open CV (PDF)", km: "បើក CV (PDF)" },
   },
   // One topic per project, so asking by name gives its description
@@ -130,7 +132,7 @@ const topics = [
       keys: [s.name.toLowerCase()],
       weight: 2,
       en: `Yes, ${s.name} is one of Sopheak's skills (${g.en}).`,
-      km: `បាទ ${s.name} ជាជំនាញមួយរបស់សុភ័ក្ខ (${g.km})។`,
+      km: `ចេះ! ${s.name} ជាជំនាញមួយរបស់សុភ័ក្ខ ក្នុងក្រុម ${g.km}។`,
       link: to("skills"),
     })),
   ),
@@ -149,7 +151,7 @@ const chips = [
 
 const fallback = {
   en: `Hmm, I haven't learned that yet 😅 Try one of the buttons below, or ask Sopheak directly at ${email}.`,
-  km: `អូ សំណួរនេះខ្ញុំមិនទាន់បានរៀនទេ 😅 សាកចុចប៊ូតុងខាងក្រោម ឬសួរសុភ័ក្ខផ្ទាល់តាម ${email} បាទ។`,
+  km: `អូ! រឿងនេះខ្ញុំមិនទាន់ដឹងទេ 😅 សាកចុចប៊ូតុងខាងក្រោម ឬសួរសុភ័ក្ខផ្ទាល់តាម ${email} ក៏បាន។`,
   link: to("contact"),
 };
 
@@ -166,4 +168,6 @@ export const vidu = {
   // only offer a button when its list has something to show
   chips: chips.filter((c) => !({ projects: !work.length, experience: !jobs.length, education: !schools.length })[c.id]),
   fallback,
+  tips: sectionTips,
+  robot: robotTips,
 };

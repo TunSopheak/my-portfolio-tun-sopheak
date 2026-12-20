@@ -696,7 +696,7 @@ body:has(dialog[open]) {
 .vidu-toggle:hover { transform: scale(1.08); }
 .vidu-toggle:active { transform: scale(0.95); }
 /* first entrance: rises from the corner with a small bounce */
-.vidu-toggle { animation: vidu-enter 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s backwards; }
+.vidu-toggle { animation: vidu-enter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s backwards; }
 @keyframes vidu-enter { from { translate: 0 140%; opacity: 0; } }
 @media (min-width: 768px) {
   .vidu-toggle { right: 1.25rem; width: 5.5rem; height: 5.5rem; }
@@ -704,15 +704,19 @@ body:has(dialog[open]) {
 .vidu-bot { flex-shrink: 0; overflow: visible; }
 .vidu-body { animation: vidu-float 3.6s ease-in-out infinite; }
 @keyframes vidu-float { 50% { transform: translateY(-5px); } }
-.vidu-eyes { transform-origin: 60px 63px; animation: vidu-blink 4.5s infinite; }
+.vidu-face { transform: translate(var(--look-x, 0), var(--look-y, 0)); transition: transform 0.2s ease-out; }
+.vidu-happy { opacity: 0; }
+.is-waving .vidu-happy { opacity: 1; }
+.is-waving .vidu-eyes { visibility: hidden; }
+.vidu-eyes { transform-origin: 60px 55px; animation: vidu-blink 4.5s infinite; }
 @keyframes vidu-blink {
   0%, 94%, 100% { transform: scaleY(1); }
   97% { transform: scaleY(0.1); }
 }
 .is-thinking .vidu-bud { animation: vidu-glow 0.5s ease-in-out infinite alternate; }
 @keyframes vidu-glow { to { filter: drop-shadow(0 0 7px var(--primary)) brightness(1.4); } }
-.is-waving .vidu-hand { transform-origin: 100px 90px; animation: vidu-wave 0.5s ease-in-out 4 alternate; }
-@keyframes vidu-wave { to { transform: translateY(-14px) rotate(28deg); } }
+.is-waving .vidu-hand { transform-origin: 80px 90px; animation: vidu-wave 0.5s ease-in-out 4 alternate; }
+@keyframes vidu-wave { to { transform: translate(8px, -16px) rotate(18deg); } }
 
 .vidu-hello,
 .vidu-panel {
@@ -723,15 +727,19 @@ body:has(dialog[open]) {
   background: var(--surface);
   box-shadow: var(--shadow-hover);
 }
+/* the message sits beside the robot, so it never covers the back-to-top button */
 .vidu-hello {
-  bottom: 6rem;
-  text-align: left;
-  max-width: 15rem;
-  padding: 0.6rem 0.9rem;
+  right: 5.25rem;
+  bottom: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  max-width: min(17rem, calc(100vw - 6rem));
   border-radius: 1rem 1rem 0.25rem 1rem;
   font-size: 0.875rem;
-  cursor: pointer;
 }
+.vidu-hello button { cursor: pointer; }
+.vidu-hello-text { padding: 0.6rem 0.25rem 0.6rem 0.9rem; text-align: left; }
+.vidu-hush { display: grid; place-items: center; width: 2rem; height: 2rem; flex-shrink: 0; color: var(--text-muted); }
 .vidu-panel {
   bottom: 6rem;
   display: flex;
@@ -745,7 +753,7 @@ body:has(dialog[open]) {
 .vidu-hello,
 .vidu-panel {
   transform-origin: bottom right;
-  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+  transition: opacity 0.18s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
 }
 .vidu-hello[data-open="false"],
 .vidu-panel[data-open="false"] {
@@ -757,7 +765,8 @@ body:has(dialog[open]) {
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
 }
 @media (min-width: 768px) {
-  .vidu-hello, .vidu-panel { right: 1.25rem; bottom: 7.5rem; }
+  .vidu-panel { right: 1.25rem; bottom: 7.5rem; }
+  .vidu-hello { right: 7.25rem; bottom: 2.25rem; }
   .vidu-panel { height: min(32rem, calc(100dvh - 9rem)); }
 }
 .vidu-log {
@@ -848,7 +857,6 @@ body:has(dialog[open]) {
     transform-origin: bottom center;
   }
   .vidu-panel[data-open="false"] { transform: translateY(100%); }
-  .vidu-hello { bottom: 5.25rem; max-width: min(15rem, calc(100vw - 1.5rem)); }
   /* the sheet has its own close button, so the robot makes room */
   #vidu.is-open .vidu-toggle { visibility: hidden; }
   .vidu-chips button { min-height: 2.5rem; }
