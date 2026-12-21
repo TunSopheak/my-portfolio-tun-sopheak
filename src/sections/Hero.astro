@@ -133,6 +133,8 @@ const sparkleStyle = (s: Record<string, string>) =>
               decoding="async"
               class="h-full w-full object-cover"
             />
+            <!-- a scan line turns the photo into 0101 and back (scripts/binary-face.ts) -->
+            <canvas data-binary-face class="pointer-events-none absolute inset-0 h-full w-full"></canvas>
           </div>
 
           {sparkles.map((s, i) => (
@@ -147,6 +149,7 @@ const sparkleStyle = (s: Record<string, string>) =>
 <script>
   import { getLang } from "../scripts/ui";
   import "../scripts/particle-sphere";
+  import "../scripts/binary-face";
   import "../scripts/activity-helix";
   import "../scripts/activity-dialog";
 
