@@ -2,7 +2,8 @@
 // Built from three.js shapes (no model file). The canvas is transparent, so the page background stays as it is.
 // When the section comes into view the sword rises and spins once; after that it only sways.
 // Dragging sideways spins it along its length; three full turns the same way release its power (burning blade, sparks,
-// lightning). Dragging up or down lays it flat, from any state, and it swings back upright when let go.
+// lightning). Dragging up or down turns it in the page, all the way round, and a throw keeps it going; once it
+// has stopped it swings back upright.
 
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -106,6 +107,111 @@ export async function createKhan(box: HTMLElement) {
     ),
   );
 
+  // a turning circle on the ground under the sword while it stands, drawn in fine gold lines:
+  // an outer band of rings, ticks, dots and small diamonds, and an inner pair of turning stars
+  const fineMap = (draw: (g: CanvasRenderingContext2D) => void) => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 1024;
+    const g = c.getContext("2d")!;
+    g.translate(512, 512);
+    g.strokeStyle = g.fillStyle = "#e08600";
+    g.shadowColor = "#ffb020";
+    g.shadowBlur = 16; // a glow, then the same lines again sharp on top
+    draw(g);
+    g.shadowBlur = 3;
+    draw(g);
+    const texture = new THREE.CanvasTexture(c);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    return texture;
+  };
+  const ring = (g: CanvasRenderingContext2D, r: number, width: number) => {
+    g.lineWidth = width;
+    g.beginPath();
+    g.arc(0, 0, r, 0, Math.PI * 2);
+    g.stroke();
+  };
+  const polygon = (g: CanvasRenderingContext2D, points: number, step: number, r: number, turn = -Math.PI / 2) => {
+    g.beginPath();
+    for (let i = 0; i <= points; i++) {
+      const a = turn + ((i * step) / points) * Math.PI * 2;
+      g.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+    }
+    g.closePath();
+    g.stroke();
+  };
+  const outer = fineMap((g) => {
+    ring(g, 500, 3);
+    ring(g, 484, 1.2);
+    ring(g, 404, 1.2);
+    ring(g, 392, 2.5);
+    for (let i = 0; i < 144; i++) {
+      const a = (i / 144) * Math.PI * 2;
+      const long = i % 12 === 0;
+      const mid = i % 4 === 0;
+      g.lineWidth = long ? 2.5 : 1;
+      g.beginPath();
+      g.moveTo(Math.cos(a) * 404, Math.sin(a) * 404);
+      g.lineTo(Math.cos(a) * (long ? 440 : mid ? 428 : 418), Math.sin(a) * (long ? 440 : mid ? 428 : 418));
+      g.stroke();
+    }
+    for (let i = 0; i < 72; i++) {
+      const a = ((i + 0.5) / 72) * Math.PI * 2;
+      g.beginPath();
+      g.arc(Math.cos(a) * 463, Math.sin(a) * 463, 2.6, 0, Math.PI * 2);
+      g.fill();
+    }
+    for (let i = 0; i < 12; i++) {
+      g.save();
+      g.rotate((i / 12) * Math.PI * 2);
+      g.translate(0, -463);
+      g.rotate(Math.PI / 4);
+      g.lineWidth = 1.6;
+      g.strokeRect(-8, -8, 16, 16);
+      g.restore();
+    }
+    g.lineWidth = 1.2;
+    polygon(g, 12, 5, 392); // a twelve-pointed star inside the band
+    ring(g, 300, 1.2);
+    ring(g, 290, 2);
+  });
+  const inner = fineMap((g) => {
+    ring(g, 480, 2.5);
+    ring(g, 470, 1);
+    g.lineWidth = 1.8;
+    polygon(g, 3, 1, 470);
+    polygon(g, 3, 1, 470, Math.PI / 2);
+    g.lineWidth = 1.2;
+    polygon(g, 8, 3, 470);
+    polygon(g, 6, 1, 235);
+    polygon(g, 6, 1, 235, 0);
+    ring(g, 235, 1.4);
+    ring(g, 120, 2);
+    ring(g, 108, 1);
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      g.beginPath();
+      g.arc(Math.cos(a) * 470, Math.sin(a) * 470, 5, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.beginPath();
+    g.arc(0, 0, 10, 0, Math.PI * 2);
+    g.fill();
+  });
+  const circles = [
+    [outer, 1.55],
+    [inner, 1.05],
+  ].map(([map, radius]) => {
+    const circle = new THREE.Mesh(
+      new THREE.PlaneGeometry((radius as number) * 2, (radius as number) * 2),
+      new THREE.MeshBasicMaterial({ map: map as THREE.Texture, transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, opacity: 0 }),
+    );
+    circle.rotation.x = -Math.PI / 2 + 0.5; // lying down, tipped towards the viewer
+    circle.position.y = -5.55;
+    scene.add(circle);
+    return circle;
+  });
+
   // the power, shown while it is turned fast: a burning edge, sparks and small lightning
   const edge = new THREE.MeshBasicMaterial({ color: "#ff7a00", side: THREE.BackSide, transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
   for (const geometry of [bladeGeometry, sleeveGeometry]) add(geometry, edge).scale.set(1.12, 1.004, 2.5);
@@ -160,7 +266,8 @@ export async function createKhan(box: HTMLElement) {
 
   // drag to turn the sword
   let yaw = 0; // spin along its length
-  let tilt = 0; // laid over: 0 upright … ±90° flat
+  let tilt = 0; // turned in the page: 0 upright, ±90° flat, 180° upside down, and on round
+  let tiltSpeed = 0; // keeps it turning after a throw
   let freeSince = 0; // when it was let go
   let velocity = 0; // keeps spinning a little after a throw
   let dragging = false;
@@ -170,6 +277,7 @@ export async function createKhan(box: HTMLElement) {
     dragging = true;
     velocity = 0;
     turned = 0;
+    tiltSpeed = 0;
     last = { x: event.clientX, y: event.clientY };
     place(); // the page may have moved since
     box.setPointerCapture(event.pointerId);
@@ -179,7 +287,8 @@ export async function createKhan(box: HTMLElement) {
     velocity = (event.clientX - last.x) * SPIN;
     yaw += velocity;
     spun(velocity);
-    tilt = THREE.MathUtils.clamp(tilt + (event.clientY - last.y) * 0.012, -Math.PI / 2, Math.PI / 2);
+    tiltSpeed = (event.clientY - last.y) * 0.012;
+    tilt += tiltSpeed;
     last = { x: event.clientX, y: event.clientY };
     if (still) draw(0);
   });
@@ -210,8 +319,12 @@ export async function createKhan(box: HTMLElement) {
     const powered = now < powerUntil;
     // the turns so far show as a faint glow; the power itself is the full glow
     heat = THREE.MathUtils.damp(heat, powered ? 1 : Math.min(1, Math.abs(turned) / (TURNS * Math.PI * 2)) * 0.4, 5, delta);
-    if (dragging) velocity *= 0.9; // a pause while still holding means it is not being turned
-    else {
+    if (dragging) {
+      velocity *= 0.9; // a pause while still holding means it is not being turned
+      tiltSpeed *= 0.9;
+    } else {
+      tilt += tiltSpeed;
+      tiltSpeed *= 0.97;
       yaw += velocity;
       spun(velocity);
       velocity *= 0.94;
@@ -220,8 +333,16 @@ export async function createKhan(box: HTMLElement) {
         yaw -= Math.round(yaw / (Math.PI * 2)) * Math.PI * 2; // a whole turn looks the same
         yaw = THREE.MathUtils.damp(yaw, 0, 0.8, delta);
       }
-      if (now - freeSince > 1500) tilt = THREE.MathUtils.damp(tilt, 0, 1.2, delta); // swings back upright
+      if (now - freeSince > 1500 && Math.abs(tiltSpeed) < 0.01) {
+        tilt -= Math.round(tilt / (Math.PI * 2)) * Math.PI * 2; // the nearest upright, however many turns it made
+        tilt = THREE.MathUtils.damp(tilt, 0, 1.2, delta); // and swings back to it
+      }
     }
+    // the circle shows while the sword stands, and turns faster when the power is out
+    circles.forEach((circle, i) => {
+      circle.rotation.z = time * (powered ? 1.4 : 0.35) * (i ? -1.6 : 1);
+      circle.material.opacity = jump * Math.max(0, Math.cos(tilt)) ** 2 * (powered ? 1 : 1);
+    });
     // it spins once as it rises, then only sways
     sword.rotation.y = Math.sin(time * 0.6) * 0.4 + jump * Math.PI * 2 + yaw;
     rig.rotation.set(0, 0, tilt);
@@ -257,13 +378,16 @@ export async function createKhan(box: HTMLElement) {
     renderer.render(scene, camera);
   };
 
-  // the canvas covers the whole row and a little more; keep the sword over its box at the right
+  // the canvas covers the row and room below it for the circle; the sword is scaled to the row and kept over its box
   const place = () => {
     const { clientWidth: width, clientHeight: height } = canvas;
-    if (!width || !height) return;
-    const shot = canvas.getBoundingClientRect();
     const here = box.getBoundingClientRect();
-    camera.position.x = (shot.left + width / 2 - (here.left + here.width / 2)) * (HEIGHT / height);
+    if (!width || !height || !here.height) return;
+    const shot = canvas.getBoundingClientRect();
+    const unitsPerPixel = HEIGHT / here.height;
+    camera.position.x = (shot.left + width / 2 - (here.left + here.width / 2)) * unitsPerPixel;
+    camera.position.y = -(shot.top + height / 2 - (here.top + here.height / 2)) * unitsPerPixel;
+    camera.position.z = (height * unitsPerPixel) / (2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)));
   };
   const resize = () => {
     const { clientWidth: width, clientHeight: height } = canvas;
@@ -272,7 +396,6 @@ export async function createKhan(box: HTMLElement) {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     place();
-    camera.position.z = HEIGHT / (2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)));
     camera.updateProjectionMatrix();
     if (still) draw(0);
   };

@@ -1067,8 +1067,8 @@ html:not([lang="km"]) .lang-list [data-set-lang="en"]::after {
     top: 0;
     left: 0;
     z-index: 5;
-    width: calc(100% + 4rem); /* a little past the right edge, so a sword laid over is never cut */
-    height: 100%;
+    width: calc(100% + 10rem); /* a little past the right edge, so a sword laid over is never cut */
+    height: calc(100% + 10rem); /* and room below for the circle under the sword */
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.4s ease;
