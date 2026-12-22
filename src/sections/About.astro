@@ -8,6 +8,7 @@ import { t } from "../i18n";
 
 const paragraphs: { en: string[]; km: string[] } = t("about.paragraphs");
 import { photoBadge } from "../data/profile";
+import { features, images } from "../data/site";
 import { highlight } from "../lib/highlight";
 
 interface Props {
@@ -37,7 +38,7 @@ const { soft = false } = Astro.props;
       <div class="reveal order-first flex w-full shrink-0 justify-center md:order-none md:w-auto md:justify-center">
         <div class="about-frame group relative w-full max-w-sm md:w-[22rem]">
           <img
-            src="/assets/images/sopheak-dream-img.webp"
+            src={images.aboutPhoto}
             alt={t("site.name").en}
             data-alt-en={t("site.name").en}
             data-alt-km={t("site.name").km}
@@ -57,7 +58,7 @@ const { soft = false } = Astro.props;
       </div>
 
       <!-- A 3D Khmer sword stands beside the photo, on its right once three.js runs (scripts/khan-scene.ts) -->
-      <div class="khan" aria-hidden="true"><canvas></canvas></div>
+      {features.sword && <div class="khan" aria-hidden="true"><canvas></canvas></div>}
     </div>
   </div>
 </section>

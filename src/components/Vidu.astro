@@ -2,6 +2,7 @@
 // Vidū chat: floating button, greeting bubble and question panel.
 // Knowledge: lib/vidu.js. Behaviour: scripts/vidu.ts.
 import { aria } from "../i18n";
+import { owner } from "../data/site";
 import { vidu } from "../lib/vidu";
 import T from "./T.astro";
 import Icon from "./Icon.astro";
@@ -24,7 +25,7 @@ const data = JSON.stringify(vidu).replace(/</g, "\\u003c");
       <ViduAvatar class="h-12 w-12" />
       <div class="min-w-0 flex-1">
         <h2 id="vidu-title" class="text-base font-bold">Vidū · វិទូ</h2>
-        <p class="text-xs text-text-muted"><T en="Sopheak's avatar" km="អវតាររបស់សុភ័ក្ខ" /></p>
+        <p class="text-xs text-text-muted"><T en={`${owner.en}'s avatar`} km={`អវតាររបស់${owner.km}`} /></p>
       </div>
       <button type="button" data-vidu-close class="btn-icon" {...aria("aria.close")}>
         <Icon name="close" class="h-5 w-5" />
@@ -79,3 +80,7 @@ const data = JSON.stringify(vidu).replace(/</g, "\\u003c");
 
   <script type="application/json" id="vidu-data" set:html={data} />
 </div>
+
+<script>
+  import "../scripts/vidu";
+</script>

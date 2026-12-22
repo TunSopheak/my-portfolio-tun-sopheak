@@ -3,6 +3,7 @@ import { aria } from "../i18n";
 import T from "./T.astro";
 import Icon from "./Icon.astro";
 import { navLinks } from "../lib/sections";
+import { images } from "../data/site";
 ---
 
 <header id="site-header" class="sticky top-0 z-50 border-b border-border bg-surface/85 backdrop-blur-lg transition-shadow duration-300 data-[scrolled=true]:shadow-md">
@@ -12,7 +13,7 @@ import { navLinks } from "../lib/sections";
     <!-- Logo -->
     <a href="/" class="group flex min-h-11 items-center gap-2.5" {...aria("aria.home")}>
       <span class="h-10 w-10 shrink-0 overflow-hidden rounded-full ring-2 ring-primary/30 transition group-hover:ring-primary/60 md:h-11 md:w-11">
-        <img src="/assets/images/logo.webp" alt="" width="44" height="44" class="h-full w-full object-cover" />
+        <img src={images.logo} alt="" width="44" height="44" class="h-full w-full object-cover" />
       </span>
       <!-- on very small phones (< 360px) only the logo shows, so the header fits -->
       <span class="text-lg font-bold text-text-primary transition-colors group-hover:text-primary max-[359px]:sr-only md:text-xl"><T k="site.name" /></span>

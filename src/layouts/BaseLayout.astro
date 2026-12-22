@@ -7,6 +7,9 @@ import BackToTop from "../components/BackToTop.astro";
 import T from "../components/T.astro";
 import FileViewer from "../components/FileViewer.astro";
 import Vidu from "../components/Vidu.astro";
+import { features, images, moreLinks, owner, twitter, url as siteUrl } from "../data/site";
+import { socials } from "../data/profile";
+import { visible } from "../lib/visible";
 import interUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import khmerUrl from "@fontsource/battambang/files/battambang-khmer-400-normal.woff2?url";
 
@@ -32,12 +35,12 @@ const {
   titleKm = t("meta.home.title").km,
   description = t("meta.home.description").en,
   descriptionKm = t("meta.home.description").km,
-  image = "/assets/images/tun-sopheak-profile.jpg",
+  image = images.share,
   url = Astro.url.href,
   type = "website",
   publishedTime,
   modifiedTime,
-  author = "Tun Sopheak",
+  author = owner.fullEn,
   tags = [],
   noIndex = false,
 } = Astro.props;
@@ -48,17 +51,10 @@ const fullTitle = title.includes(siteTitle) ? title : `${title} | ${siteTitle}`;
 const siteTitleKm = t("site.brand").km;
 const fullTitleKm = titleKm.includes(siteTitleKm) ? titleKm : `${titleKm} | ${siteTitleKm}`;
 const canonicalURL = url;
-const ogImage = image.startsWith("http") ? image : `https://tun-sopheak-portfolio.vercel.app${image}`;
+const ogImage = image.startsWith("http") ? image : `${siteUrl}${image}`;
 
-// Social links
-const socialLinks = [
-  "https://www.facebook.com/Mr.TunSopheak",
-  "https://www.linkedin.com/in/tun-sopheak/",
-  "https://t.me/TUN_SOPHEAK",
-  "https://www.youtube.com/@Sopheak-TUN-Channel",
-  "https://www.instagram.com/tunsopheak.cs",
-  "https://x.com/sopheak_tun",
-];
+// Social links: the buttons from profile.js (except email) plus the extra ones in site.js
+const socialLinks = [...new Set([...visible(socials).filter((s) => s.id !== "email").map((s) => s.href), ...moreLinks])];
 
 // Structured data (JSON-LD)
 const structuredData = {
@@ -153,13 +149,13 @@ const structuredData = {
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:site" content="@sopheak_tun" />
-    <meta name="twitter:creator" content="@sopheak_tun" />
+    <meta name="twitter:site" content={twitter} />
+    <meta name="twitter:creator" content={twitter} />
 
     <meta
       name="keywords"
       content={[
-        "Tun Sopheak",
+        owner.fullEn,
         "backend developer",
         "Java developer",
         "Spring Boot",
@@ -176,8 +172,8 @@ const structuredData = {
     <meta name="author" content={author} />
 
     <!-- Icons -->
-    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/logoo-192.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/logoo-192.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href={images.icon} />
+    <link rel="apple-touch-icon" sizes="180x180" href={images.icon} />
 
     <!-- JSON-LD -->
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
@@ -199,12 +195,11 @@ const structuredData = {
     <Footer />
     <BackToTop />
     <FileViewer />
-    <Vidu />
+    {features.vidu && <Vidu />}
 
     <script>
       import "../scripts/ui";
       import "../scripts/motion";
-      import "../scripts/vidu";
     </script>
   </body>
 </html>

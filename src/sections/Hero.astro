@@ -5,6 +5,7 @@ import { t } from "../i18n";
 import { orbitSkills } from "../data/skills";
 import { cvFile, cvPreview, featuredSocials } from "../data/profile";
 import { visible } from "../lib/visible";
+import { features, images, owner } from "../data/site";
 
 const rings = [0, 1].map((ring) => {
   const items = visible(orbitSkills).filter((s) => s.ring === ring);
@@ -40,7 +41,7 @@ const streaks = [
 <section id="hero" class="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden py-12 md:py-16">
   <div class="pointer-events-none absolute inset-0 -z-20 overflow-hidden" aria-hidden="true">
     <img
-      src="/assets/images/khmer-bg.webp"
+      src={images.heroBackground}
       alt=""
       width="1920"
       height="1080"
@@ -52,9 +53,11 @@ const streaks = [
     <div class="absolute inset-0 bg-gradient-to-b from-bg/40 via-bg/60 to-bg lg:bg-gradient-to-r lg:from-bg lg:via-bg/70 lg:to-bg/20"></div>
 
     <!-- night: thin shooting stars, one at a time -->
-    <div class="sky sky-night">
-      {streaks.map((s) => <i class="streak" style={style(s)}></i>)}
-    </div>
+    {features.nightSky && (
+      <div class="sky sky-night">
+        {streaks.map((s) => <i class="streak" style={style(s)}></i>)}
+      </div>
+    )}
   </div>
 
   <div class="container-x relative">
@@ -62,7 +65,7 @@ const streaks = [
       <!-- Text -->
       <div class="hero-text hero-in rounded-2xl border border-border bg-surface/80 p-6 text-center shadow-lg backdrop-blur-md md:p-8 lg:text-left" style="--i:0">
         <img
-          src="/assets/images/sopheak-cutout.webp"
+          src={images.heroCutout}
           alt=""
           width="416"
           height="773"
@@ -97,7 +100,7 @@ const streaks = [
             <T k="hero.viewProjects" />
             <Icon name="arrow" class="h-5 w-5 transition-transform group-hover/btn:translate-x-1" />
           </a>
-          <a href={cvPreview} data-viewer data-page data-download={cvFile} data-title-en="CV — Tun Sopheak" data-title-km="CV — ទុន សុភ័ក្ខ" target="_blank" rel="noopener noreferrer" class="btn btn-outline !px-7 !py-3">
+          <a href={cvPreview} data-viewer data-page data-download={cvFile} data-title-en={`CV — ${owner.fullEn}`} data-title-km={`CV — ${owner.fullKm}`} target="_blank" rel="noopener noreferrer" class="btn btn-outline !px-7 !py-3">
             <Icon name="file" class="h-5 w-5" />
             <T k="hero.viewCv" />
           </a>
@@ -139,7 +142,7 @@ const streaks = [
           <!-- Profile photo = the sun -->
           <div class="absolute inset-[15%] z-20 overflow-hidden rounded-full bg-soft-bg shadow-[0_0_60px_rgba(251,191,36,0.3)] ring-2 ring-primary/70">
             <img
-              src="/assets/images/tun-sopheak-profile.webp"
+              src={images.heroPortrait}
               alt={t("site.name").en}
               data-alt-en={t("site.name").en}
               data-alt-km={t("site.name").km}
