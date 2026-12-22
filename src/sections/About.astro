@@ -20,7 +20,7 @@ const { soft = false } = Astro.props;
   <div class="container-x">
     <SectionHeading section="about" />
 
-    <div class="flex flex-col items-center gap-10 md:flex-row md:items-center md:gap-8">
+    <div class="about-row flex flex-col items-center gap-10 md:flex-row md:items-center md:gap-8">
       <div class="reveal about-card relative w-full flex-1 rounded-2xl border border-border bg-surface p-6 shadow-lg md:p-8">
         <div class="about-text body-justify space-y-5 text-base leading-relaxed">
           {paragraphs.en.map((en, i) => (
@@ -55,6 +55,30 @@ const { soft = false } = Astro.props;
           </div>
         </div>
       </div>
+
+      <!-- A 3D Khmer sword stands beside the photo, on its right once three.js runs (scripts/khan-scene.ts) -->
+      <div class="khan" aria-hidden="true"><canvas></canvas></div>
     </div>
   </div>
 </section>
+
+<script>
+  // three.js is only downloaded when the section is near
+  const box = document.querySelector<HTMLElement>("#about .khan");
+  if (box) {
+    const near = new IntersectionObserver(
+      async ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        try {
+          const { createKhan } = await import("../scripts/khan-scene");
+          await createKhan(box);
+        } catch {
+          box.classList.remove("is-3d"); // no WebGL: the framed photo stays
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    near.observe(box);
+  }
+</script>
